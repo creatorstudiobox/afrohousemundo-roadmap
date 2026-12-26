@@ -882,11 +882,11 @@
       const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
-    if (sessionStorage.getItem(AUTH_KEY) === "1") document.getElementById("lock-screen").classList.add("unlocked");
+    if (localStorage.getItem(AUTH_KEY) === "1") document.getElementById("lock-screen").classList.add("unlocked");
     document.getElementById("lock-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (await sha256Hex(document.getElementById("pin-input").value.trim()) === PIN_HASH) {
-        sessionStorage.setItem(AUTH_KEY, "1");
+        localStorage.setItem(AUTH_KEY, "1");
         document.getElementById("lock-screen").classList.add("unlocked");
         document.getElementById("lock-err").textContent = "";
       } else {
@@ -894,7 +894,7 @@
       }
     });
     document.getElementById("lock-btn").addEventListener("click", () => {
-      sessionStorage.removeItem(AUTH_KEY);
+      localStorage.removeItem(AUTH_KEY);
       document.getElementById("pin-input").value = "";
       document.getElementById("lock-screen").classList.remove("unlocked");
     });
