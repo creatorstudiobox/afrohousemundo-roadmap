@@ -478,10 +478,38 @@
       gap: 11px;
     }
 
-    /* APPROVAL PANEL VIEW */
-    #approvals-view { display: none; }
-    #approvals-view.active { display: block; }
+    /* APPROVAL & PREVIEWS VIEWS */
+    #approvals-view, #previews-view { display: none; }
+    #approvals-view.active, #previews-view.active { display: block; }
     #kanban-view.hidden { display: none; }
+
+    .bible-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .car-card { background: var(--col-bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .car-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .car-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .car-pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(245,158,11,.15); color: #fbbf24; border: 1px solid rgba(245,158,11,.35); }
+    .car-pill.cta { background: rgba(34,197,94,.14); color: #4ade80; border-color: rgba(34,197,94,.35); }
+    .car-stage { position: relative; width: 100%; aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; background: #0a0a0c; border: 1px solid var(--border); }
+    .car-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .car-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; background: rgba(15,17,22,.86); border: 1px solid rgba(255,255,255,.22); color: #fff; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .car-nav:hover { background: var(--accent); color: #111; }
+    .car-prev { left: 10px; } .car-next { right: 10px; }
+    .car-counter { position: absolute; top: 10px; right: 10px; background: rgba(12,14,18,.86); color: #fbbf24; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(245,158,11,.4); }
+    .car-dots { display: flex; gap: 6px; justify-content: center; }
+    .car-dot { width: 28px; height: 6px; border-radius: 999px; background: rgba(255,255,255,.16); border: none; cursor: pointer; padding: 0; }
+    .car-dot.active { background: var(--accent); }
+    .car-note { font-size: 12.5px; color: var(--muted); background: rgba(0,0,0,.22); padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.06); }
+    .bible-sec-title { font-size: 15px; font-weight: 800; margin: 22px 0 12px; display: flex; align-items: center; gap: 8px; color: var(--text); }
+    .cta-matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 24px; }
+    .cta-box-ref { background: var(--col-bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .cta-box-ref h4 { font-size: 13px; margin-bottom: 4px; color: #fbbf24; }
+    .cta-box-ref p { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .reels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .reel-card { background: var(--col-bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; gap: 12px; padding: 12px; align-items: center; }
+    .reel-card img { width: 88px; height: 148px; object-fit: cover; border-radius: 8px; flex-shrink: 0; border: 1px solid rgba(245,158,11,.35); }
+    .reel-info h4 { font-size: 14px; margin-bottom: 4px; }
+    .reel-info .rc { font-size: 11px; color: #fbbf24; font-family: monospace; margin-bottom: 6px; display: block; }
+    .reel-info p { font-size: 12px; color: var(--muted); line-height: 1.4; }
 
     .approval-banner {
       background: var(--col-bg);
@@ -661,7 +689,8 @@
 
     <div class="view-switch">
       <button class="view-btn active" data-view="kanban">📋 Kanban SOP</button>
-      <button class="view-btn" data-view="approvals">🔔 Painel de Confirmação <span class="badge-alert" id="approval-badge">0</span></button>
+      <button class="view-btn" data-view="previews">🎨 Biblioteca &amp; Prévias <span class="pill-stat" style="margin-left:4px;">2 Carrosséis + 3D</span></button>
+      <button class="view-btn" data-view="approvals">🔔 Confirmação <span class="badge-alert" id="approval-badge">0</span></button>
     </div>
 
     <div class="top-actions">
@@ -815,7 +844,61 @@
       </details>
     </div>
 
-    <!-- VIEW 2: PAINEL DE CONFIRMAÇÃO -->
+    <!-- VIEW 2: BIBLIOTECA & PRÉVIAS (CENTRAL DE VERDADE VISUAL) -->
+    <section id="previews-view">
+      <div class="approval-banner">
+        <div>
+          <h2 style="font-size:17px; margin-bottom:4px;">🎨 Biblioteca Visual &amp; Prévias Completas (Nossa Bíblia)</h2>
+          <p style="font-size:13px; color:var(--muted);">
+            Navegue slide a slide pelos carrosséis completos (Capa → Desenvolvimento com fotos HD → Slide Final de CTA), veja a Matriz de CTAs e os 3 estilos de vídeo 3D sem precisar caçar arquivos no chat.
+          </p>
+        </div>
+        <button class="btn" onclick="switchView('kanban')">← Voltar ao Kanban</button>
+      </div>
+
+      <div class="bible-sec-title">🖼️ Carrosséis Completos Prontos para Prévia (Swipe Slide a Slide)</div>
+      <div class="bible-grid" id="carousel-previews-grid"></div>
+
+      <div class="bible-sec-title">🎯 Matriz Oficial de CTAs (Slide Final de Todo Carrossel)</div>
+      <div class="cta-matrix">
+        <div class="cta-box-ref"><h4>🎧 cta_playlist</h4><p><strong>Objetivo:</strong> Crescer a playlist <em>Afro House - Essencial</em> no Spotify.<br><strong>Quando usar:</strong> Friday Picks, New Singles, Artist Story.</p></div>
+        <div class="cta-box-ref"><h4>💬 cta_comment</h4><p><strong>Objetivo:</strong> Explodir comentários + DM automática (ManyChat/IG).<br><strong>Quando usar:</strong> Listas, Rankings, Dossiês ("Comente AFRO").</p></div>
+        <div class="cta-box-ref"><h4>📰 cta_blog</h4><p><strong>Objetivo:</strong> Tráfego IG → Blog SEO + AdSense em <code>afrohousemundo.com.br</code>.<br><strong>Quando usar:</strong> Análises, História, Notícias do Radar.</p></div>
+        <div class="cta-box-ref"><h4>✉️ cta_newsletter</h4><p><strong>Objetivo:</strong> Capturar inscritos na Newsletter IA (Beehiiv).<br><strong>Quando usar:</strong> Resumo semanal, Bastidores da Indústria.</p></div>
+        <div class="cta-box-ref"><h4>💼 cta_partner</h4><p><strong>Objetivo:</strong> Enviar leads para o Funil <code>partners.html</code> / Fillout.<br><strong>Quando usar:</strong> Lançamentos de artistas, Eventos &amp; Festivais.</p></div>
+        <div class="cta-box-ref"><h4>🔖 cta_save_share</h4><p><strong>Objetivo:</strong> Alcance orgânico puro (Salvamentos + Envios).<br><strong>Quando usar:</strong> Quotes, Cultura, Contrastes VS, Memes da cena.</p></div>
+      </div>
+
+      <div class="bible-sec-title">🧊 3 Estilos de Reels 3D Registrados na Máquina de Reels (Medidos de AHM-CONTENTTYPE)</div>
+      <div class="reels-grid">
+        <div class="reel-card">
+          <img src="previews/reels/afro-monolith-3d.jpg" alt="Afro Monolith 3D" />
+          <div class="reel-info">
+            <h4>Afro Monolith 3D</h4>
+            <span class="rc">estilos/afro-monolith-3d • 24fps • Three.js</span>
+            <p>Escultura/totem/vinil dourado girando em luz golden hour com poeira atmosférica. Ideal para <strong>Tours, Festivais, Teasers de DJ Mix e Campanhas Partner</strong>.</p>
+          </div>
+        </div>
+        <div class="reel-card">
+          <img src="previews/reels/afro-tracklist-reel.jpg" alt="Afro Tracklist Reel" />
+          <div class="reel-info">
+            <h4>Afro Tracklist Reel</h4>
+            <span class="rc">estilos/afro-tracklist-reel • 30fps • 16.7 cortes/min</span>
+            <p>Atmosfera club dark red/âmbar com lista numerada de faixas + vinil/waveform 3D. Ideal para <strong>Friday Playlist, New Singles e Chart Room</strong>.</p>
+          </div>
+        </div>
+        <div class="reel-card">
+          <img src="previews/reels/afro-viral-listicle.jpg" alt="Afro Viral Listicle" />
+          <div class="reel-info">
+            <h4>Afro Viral Listicle</h4>
+            <span class="rc">estilos/afro-viral-listicle • 30fps • Loop 7–15s</span>
+            <p>Lista centralizada de leitura rápida que gera replay automático no feed. Ideal para <strong>Trial Reels (--trial), Show Reposts e Dados Rápidos</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PAINEL DE CONFIRMAÇÃO -->
     <section id="approvals-view">
       <div class="approval-banner">
         <div>
@@ -1409,8 +1492,86 @@
     window.switchView = function(view) {
       document.querySelectorAll(".view-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
       document.getElementById("kanban-view").classList.toggle("hidden", view !== "kanban");
+      document.getElementById("previews-view").classList.toggle("active", view === "previews");
       document.getElementById("approvals-view").classList.toggle("active", view === "approvals");
     };
+
+    const CAROUSEL_PREVIEWS = [
+      {
+        id: "car-01",
+        pillar: "POST 07 • Artist / Music Story",
+        ctaLabel: "🎧 CTA: Playlist Spotify",
+        title: "Black Coffee: De Durban ao Topo do Afro House",
+        subtitle: "6 slides completos • Magazine Spotlight + Grid + Quote + Music Tribute + CTA Playlist",
+        slides: [
+          { img: "previews/full_01_artist_story/slide_01.jpg", note: "Slide 1/6 (Capa — Magazine Spotlight): Foto HD Black Coffee + Mini-Player 'Drive'." },
+          { img: "previews/full_01_artist_story/slide_02.jpg", note: "Slide 2/6 (Origem): Raiz em Durban & pioneiros sul-africanos (Oskido, DJ Christos, Vinny Da Vinci)." },
+          { img: "previews/full_01_artist_story/slide_03.jpg", note: "Slide 3/6 (Virada Global): 'Drive' com David Guetta + capa HD oficial." },
+          { img: "previews/full_01_artist_story/slide_04.jpg", note: "Slide 4/6 (Editorial Quote): Frase de impacto + Grammy 2022 / Hï Ibiza / MSG 2023." },
+          { img: "previews/full_01_artist_story/slide_05.jpg", note: "Slide 5/6 (Music Tribute): Nova geração aberta por esse legado (Keinemusik, Caiiro, Shimza)." },
+          { img: "previews/full_01_artist_story/slide_06.jpg", note: "Slide 6/6 (CTA Final — cta_playlist): Direcionando direto para a playlist Afro House - Essencial." }
+        ]
+      },
+      {
+        id: "car-02",
+        pillar: "POST 08 • Behind the Industry",
+        ctaLabel: "💬 CTA: Comentário + Blog SEO",
+        title: "Como o Afro House virou o gênero que mais cresce (+778%)",
+        subtitle: "6 slides completos • Breaking Alert + Dados IMS/Splice + Split Contrast + Top 5 Ranking + CTA DM",
+        slides: [
+          { img: "previews/full_02_industry_boom/slide_01.jpg", note: "Slide 1/6 (Capa — Mundo Radar): Foto HD Keinemusik + selo 🟢 VERIFICADO + card +778%." },
+          { img: "previews/full_02_industry_boom/slide_02.jpg", note: "Slide 2/6 (Dados Auditados V6): US$ 15,1B (IMS 2026), +778% Splice, +437% Chartmetric + 'Thandaza'." },
+          { img: "previews/full_02_industry_boom/slide_03.jpg", note: "Slide 3/6 (Split Contrast): Alemanha #1 (Berlim) + Polo Istambul/Dubai/Tel Aviv." },
+          { img: "previews/full_02_industry_boom/slide_04.jpg", note: "Slide 4/6 (Festivais 2026): Tomorrowland Palco Melodia 100% Afro House + 'Osama' (Zakes Bantwini & Kasango)." },
+          { img: "previews/full_02_industry_boom/slide_05.jpg", note: "Slide 5/6 (Dark Ranking Top 5): 5 pilares globais com fotos e capas HD reais." },
+          { img: "previews/full_02_industry_boom/slide_06.jpg", note: "Slide 6/6 (CTA Final — cta_comment): Comente 'AFRO' para receber dossiê + link afrohousemundo.com.br." }
+        ]
+      }
+    ];
+    const carIdx = { "car-01": 0, "car-02": 0 };
+
+    window.stepCar = function(id, delta) {
+      const car = CAROUSEL_PREVIEWS.find(c => c.id === id);
+      if (!car) return;
+      carIdx[id] = (carIdx[id] + delta + car.slides.length) % car.slides.length;
+      renderPreviews();
+    };
+    window.jumpCar = function(id, idx) {
+      carIdx[id] = idx;
+      renderPreviews();
+    };
+
+    function renderPreviews() {
+      const grid = document.getElementById("carousel-previews-grid");
+      if (!grid) return;
+      grid.innerHTML = CAROUSEL_PREVIEWS.map(car => {
+        const i = carIdx[car.id] || 0;
+        const sl = car.slides[i];
+        const dots = car.slides.map((_, di) => `<button class="car-dot ${di === i ? 'active' : ''}" onclick="jumpCar('${car.id}', ${di})" title="Slide ${di+1}"></button>`).join("");
+        return `
+          <div class="car-card">
+            <div class="car-head">
+              <div>
+                <div class="car-badges">
+                  <span class="car-pill">${car.pillar}</span>
+                  <span class="car-pill cta">${car.ctaLabel}</span>
+                </div>
+                <h3 style="font-size:16px; margin-bottom:3px;">${car.title}</h3>
+                <div style="font-size:12px; color:var(--muted);">${car.subtitle}</div>
+              </div>
+            </div>
+            <div class="car-stage">
+              <img src="${sl.img}" alt="${car.title} slide ${i+1}" />
+              <span class="car-counter">${i+1} / ${car.slides.length}</span>
+              <button class="car-nav car-prev" onclick="stepCar('${car.id}', -1)" title="Anterior">‹</button>
+              <button class="car-nav car-next" onclick="stepCar('${car.id}', 1)" title="Próximo">›</button>
+            </div>
+            <div class="car-dots">${dots}</div>
+            <div class="car-note">${sl.note}</div>
+          </div>
+        `;
+      }).join("");
+    }
 
     window.openSop = function(id) {
       const c = cards.find(x => x.id === id);
@@ -1585,6 +1746,7 @@
 
       renderToday();
       renderApprovals();
+      renderPreviews();
     }
 
     // Drag & drop targets (2 active cols + done drawer)
