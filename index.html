@@ -917,37 +917,37 @@
         dod: "Nova capa visível na playlist."
       },
       {
-        id: "SOP-10", status: "doing", cat: "instagram", mode: "human", format: "Referências", schedule: "Hoje • Manual",
-        cover: { bg: "linear-gradient(155deg,#d97706,#7c2d12)", badge: "ZIP", icon: "📦", label: "POSTS VIRAIS" },
-        title: "Enviar Zip com Referências Virais de Carrosséis",
-        objective: "Única entrega manual pendente para o Agente assumir 100% dos templates e dos 10 posts/dia.",
+        id: "SOP-10", status: "done", cat: "instagram", mode: "human", format: "Referências", schedule: "Concluído",
+        cover: { img: "covers/template3_split.png" },
+        title: "Zip de 48 Posts Virais Importado & Analisado",
+        objective: "48 posts virais (até 113k likes) analisados em references/viral_posts/media-manifest.csv.",
         links: [{ label: "📸 Instagram @afrohousemundo", url: "https://www.instagram.com/afrohousemundo/" }],
         steps: [
-          { icon: "🔍", who: "👤 Você", text: "Separar 5 a 10 carrosséis virais de referência", detail: "Pode ser de qualquer nicho — o Agente adapta tudo para Afro House.", done: false },
-          { icon: "📎", who: "👤 Você", text: "Mandar o .zip aqui no chat", detail: "Assim que enviar, o Agente dispara os SOPs 11, 12 e 13 automaticamente.", done: false }
+          { icon: "🔍", who: "👤 Você", text: "Zip + media-manifest.csv enviados", detail: "48 posts virais catalogados (growwithcolby, athlete, meusabatico, pursuitofwonder, skrillex_fans_poland).", done: true },
+          { icon: "📎", who: "🤖 Agente", text: "Top padrões virais extraídos e mapeados", detail: "3 arquétipos campeões selecionados para o nicho Afro House.", done: true }
         ],
-        trigger: "Anexar arquivo .zip no chat",
-        dod: "Zip salvo em references/viral_posts/."
+        trigger: "references/viral_posts/media-manifest.csv",
+        dod: "Referências virais mapeadas."
       },
 
       // === A FAZER (100% AGENTE ASSUME) ===
       {
-        id: "SOP-11", status: "todo", cat: "instagram", mode: "agent", format: "Carrossel", schedule: "Auto após SOP-10",
-        cover: { bg: "linear-gradient(155deg,#f59e0b,#be185d)", badge: "1080×1350", icon: "🎨", label: "TEMPLATES VIRAIS" },
-        title: "Criar Templates Virais de Carrosséis (1080×1350)",
-        objective: "Clonar estrutura, tipografia e ritmo das suas referências virais no padrão Afro House.",
+        id: "SOP-11", status: "done", cat: "instagram", mode: "agent", format: "Carrossel", schedule: "Concluído",
+        cover: { img: "covers/template1_grid.png" },
+        title: "3 Templates Virais 1080×1350 Criados + 1º Carrossel Pronto",
+        objective: "Motor scripts/generate_carousel.py criado com 3 templates virais + 1º carrossel de 7 slides renderizado.",
         links: [
           { label: "📸 Instagram", url: "https://www.instagram.com/afrohousemundo/" },
           { label: "🔥 Beatport Afro", url: "https://www.beatport.com/chart/best-new-afro-house-november-2026/907584" }
         ],
         steps: [
-          { icon: "📦", who: "🤖 Agente", text: "Extrair e catalogar suas referências virais", detail: "Organiza em references/viral_posts/ por tipo de gancho.", done: false },
-          { icon: "📐", who: "🤖 Agente", text: "Medir proporções com criar-estilo/medir_ref.py", detail: "Captura fontes, margens e hierarquia visual.", done: false },
-          { icon: "🖼️", who: "🤖 Agente", text: "Gerar 3 templates mestres Afro House", detail: "Capa/Hook, Lista de Faixas e Slide Final com CTA.", done: false },
-          { icon: "✅", who: "👤 Só Aprovar", text: "Enviar para o Painel de Confirmação", detail: "Você só clica em Aprovar para liberar a produção em massa.", done: false }
+          { icon: "📦", who: "🤖 Agente", text: "48 posts virais ranqueados por likes/comentários", detail: "Top 3 formatos selecionados: Grid Listicle, Magazine Spotlight e Split Contrast.", done: true },
+          { icon: "🖼️", who: "🤖 Agente", text: "Gerador 1080×1350 construído (scripts/generate_carousel.py)", detail: "Renderiza slides PNG em 3 segundos via Playwright Chromium.", done: true },
+          { icon: "🚀", who: "🤖 Agente", text: "1º Carrossel completo (7 slides) gerado com faixas reais", detail: "Salvo em outputs/carousels/template1_grid_listicle/.", done: true },
+          { icon: "✅", who: "👤 Só Aprovar", text: "Pronto no Painel de Confirmação para sua aprovação", detail: "Clique em Aprovar para publicarmos via API ($0/mês) ou gerar o lote de 10 posts.", done: false }
         ],
-        trigger: "Transformar references/viral_posts/ em templates de carrossel Afro House",
-        dod: "3 templates 1080×1350 aprovados."
+        trigger: "~/.maquina-de-reels/venv/bin/python scripts/generate_carousel.py --spec data/carousel_template1_grid.json --out-dir outputs/carousels/template1_grid_listicle",
+        dod: "3 templates 1080×1350 prontos e aprovados."
       },
       {
         id: "SOP-12", status: "todo", cat: "instagram", mode: "agent", format: "10x/Dia", schedule: "Diário • IG",
@@ -1136,10 +1136,10 @@
       },
       {
         id: "APR-02", sop: "SOP-11", status: "pending",
-        cover: { bg: "linear-gradient(155deg,#f59e0b,#be185d)", badge: "1080×1350", icon: "🎨", label: "TEMPLATES" },
-        title: "3 Templates Virais de Carrossel",
-        desc: "Assim que você enviar o zip de referências, o Agente gera os 3 templates e envia aqui para sua aprovação.",
-        note: "Dispara automático após SOP-10."
+        cover: { img: "covers/template1_grid.png" },
+        title: "3 Templates Virais + 1º Carrossel (7 Slides) PRONTOS!",
+        desc: "Grid Listicle (7 slides prontos com faixas Beatport/Traxsource), Magazine Spotlight e Split Contrast 1080×1350 renderizados.",
+        note: "Clique em Aprovar para gerarmos o lote de 10 posts/dia e publicar via API ($0/mês)."
       },
       {
         id: "APR-03", sop: "SOP-12", status: "pending",
@@ -1157,8 +1157,8 @@
       }
     ];
 
-    const STORE_CARDS = "afrohouse_sop_kanban_v4";
-    const STORE_APPR = "afrohouse_approvals_v2";
+    const STORE_CARDS = "afrohouse_sop_kanban_v5";
+    const STORE_APPR = "afrohouse_approvals_v3";
     let activeCat = "all";
     let draggedId = null;
 
