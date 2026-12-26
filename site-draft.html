@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AfroHouseMundo - Radar Global do Afro House</title>
+  <style>
+    :root {
+      --ink: #0a0607;
+      --wine: #4b1726;
+      --wine-2: #751f37;
+      --cream: #f5efe6;
+      --paper: #fffaf3;
+      --gold: #f1c988;
+      --muted: #b9aaa3;
+      --line: rgba(255,255,255,.14);
+      --dark-line: rgba(10,6,7,.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--ink);
+      color: #fff;
+      line-height: 1.45;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 12px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .button.primary {
+      background: #fff;
+      border-color: #fff;
+      color: var(--ink);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(10,6,7,.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: -.06em;
+      line-height: .84;
+    }
+    .navlinks {
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 70% 20%, rgba(117,31,55,.72), transparent 34%),
+        linear-gradient(135deg, #0a0607 0%, #220d14 62%, #4b1726 100%);
+      padding: 74px 0 56px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 48px;
+      align-items: center;
+    }
+    h1 {
+      margin: 18px 0 18px;
+      max-width: 760px;
+      font-size: clamp(52px, 8vw, 108px);
+      line-height: .86;
+      letter-spacing: -.075em;
+      text-transform: uppercase;
+    }
+    .lead {
+      max-width: 610px;
+      color: #e6d8cf;
+      font-size: 18px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .hero-card {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      padding: 18px;
+      border-radius: 18px;
+    }
+    .hero-card h2 {
+      margin: 0 0 14px;
+      font-size: 16px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .radar-item {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 16px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+    .radar-item span { color: var(--muted); font-size: 12px; font-weight: 900; }
+    .radar-item strong { display: block; }
+
+    section { padding: 72px 0; }
+    .cream { background: var(--cream); color: var(--ink); }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 70px);
+      line-height: .9;
+      letter-spacing: -.065em;
+      text-transform: uppercase;
+    }
+    .section-head p {
+      max-width: 430px;
+      margin: 0;
+      color: #6b5e58;
+      font-size: 14px;
+    }
+
+    .embed-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .embed-card {
+      overflow: hidden;
+      border: 1px solid var(--dark-line);
+      border-radius: 18px;
+      background: var(--paper);
+    }
+    .embed-copy {
+      padding: 18px;
+      border-bottom: 1px solid var(--dark-line);
+    }
+    .embed-copy h3 { margin: 8px 0 6px; font-size: 26px; letter-spacing: -.04em; }
+    .embed-copy p { margin: 0; color: #6b5e58; font-size: 14px; }
+    iframe { display: block; width: 100%; border: 0; }
+    .placeholder {
+      min-height: 352px;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      color: #7a6d66;
+      background:
+        linear-gradient(135deg, rgba(10,6,7,.08), rgba(117,31,55,.12));
+      text-align: center;
+    }
+    .placeholder code {
+      display: block;
+      margin-top: 10px;
+      color: #3d272d;
+      font-size: 12px;
+      word-break: break-all;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .step {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      background: rgba(255,255,255,.06);
+      min-height: 210px;
+    }
+    .step b {
+      display: block;
+      color: var(--gold);
+      font-size: 42px;
+      line-height: 1;
+      letter-spacing: -.08em;
+    }
+    .step h3 { margin: 18px 0 8px; font-size: 24px; letter-spacing: -.04em; }
+    .step p { margin: 0; color: #d8c9c1; font-size: 14px; }
+
+    .submit-box {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 28px;
+      align-items: start;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      background: rgba(255,255,255,.05);
+    }
+    form {
+      display: grid;
+      gap: 12px;
+    }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 14px;
+      background: rgba(255,255,255,.08);
+      color: #fff;
+      padding: 14px;
+      font: inherit;
+    }
+    textarea { min-height: 112px; resize: vertical; }
+    option { color: #111; }
+
+    .code-blocks {
+      display: grid;
+      gap: 14px;
+    }
+    details {
+      border: 1px solid var(--dark-line);
+      border-radius: 14px;
+      background: var(--paper);
+      overflow: hidden;
+    }
+    summary {
+      cursor: pointer;
+      padding: 16px;
+      font-weight: 900;
+    }
+    pre {
+      margin: 0;
+      padding: 16px;
+      overflow: auto;
+      background: #130b0e;
+      color: #f7e8dd;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .channels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .channel {
+      border-top: 1px solid var(--dark-line);
+      padding-top: 14px;
+    }
+    .channel strong { display: block; font-size: 18px; }
+    .channel span { color: #6b5e58; font-size: 13px; }
+
+    footer {
+      padding: 38px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .navlinks { display: none; }
+      .hero-grid, .embed-grid, .submit-box { grid-template-columns: 1fr; }
+      .steps, .channels { grid-template-columns: 1fr; }
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#">Afro<br />House<br />Mundo</a>
+      <div class="navlinks">
+        <a href="#embeds">Embeds</a>
+        <a href="#editorial">Editorial</a>
+        <a href="#enviar">Enviar</a>
+        <a href="#codigo">Código</a>
+      </div>
+      <a class="button primary" href="#enviar">Enviar fonte</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill">Radar global do Afro House</span>
+          <h1>A cena, os sons e as fontes em um lugar.</h1>
+          <p class="lead">
+            AfroHouseMundo é uma plataforma editorial para acompanhar lançamentos,
+            artistas, DJs, produtores, playlists e movimentos culturais do Afro House,
+            sempre com curadoria, contexto e revisão humana.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#embeds">Ouvir agora</a>
+            <a class="button" href="#editorial">Ver linha editorial</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <h2>Agora no radar</h2>
+          <div class="radar-item"><span>01</span><strong>Playlist Afro House - Hits 2026</strong></div>
+          <div class="radar-item"><span>02</span><strong>Novos artistas e DJs importados para revisão</strong></div>
+          <div class="radar-item"><span>03</span><strong>Fontes pendentes para checagem editorial</strong></div>
+          <div class="radar-item"><span>04</span><strong>Conteúdos por artista → música → cena → impacto</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="cream" id="embeds">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Ouça e acompanhe</h2>
+          <p>Os embeds abaixo já estão no HTML. Os links privados ficam como checklist, não como embed público.</p>
+        </div>
+
+        <div class="embed-grid">
+          <article class="embed-card">
+            <div class="embed-copy">
+              <span class="pill">Spotify</span>
+              <h3>AfroHouseMundo Playlist</h3>
+              <p>Embed público possível. Troque o ID se mudar a playlist principal.</p>
+            </div>
+            <iframe style="border-radius:0" src="https://open.spotify.com/embed/playlist/4KtSXxHf8Vhma3XwNJyQXT?utm_source=generator" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          </article>
+
+          <article class="embed-card">
+            <div class="embed-copy">
+              <span class="pill">Deezer</span>
+              <h3>Playlist no Deezer</h3>
+              <p>Embed via widget público do Deezer.</p>
+            </div>
+            <iframe title="deezer-widget" src="https://widget.deezer.com/widget/dark/playlist/15831993761" height="352" allow="encrypted-media; clipboard-write"></iframe>
+          </article>
+
+          <article class="embed-card">
+            <div class="embed-copy">
+              <span class="pill">SoundCloud</span>
+              <h3>Canal AfroHouseMundo</h3>
+              <p>Embed do perfil/canal oficial. Pode ser trocado por uma track ou playlist específica.</p>
+            </div>
+            <iframe height="352" scrolling="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/afro-house-mundo&color=%23751f37&auto_play=false&hide_related=false&show_comments=false&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+          </article>
+
+          <article class="embed-card">
+            <div class="embed-copy">
+              <span class="pill">YouTube</span>
+              <h3>Vídeo ou playlist pública</h3>
+              <p>O link atual é YouTube Studio, então precisa trocar por link público do canal, vídeo ou playlist.</p>
+            </div>
+            <div class="placeholder">
+              <div>
+                <strong>Adicionar embed público do YouTube</strong>
+                <code>&lt;iframe src="https://www.youtube.com/embed/VIDEO_ID"&gt;&lt;/iframe&gt;</code>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="editorial">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Linha editorial</h2>
+          <p>Essa parte é o coração da landing: deixa claro que AfroHouseMundo não é só playlist, é curadoria com contexto.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <b>01</b>
+            <h3>Artista</h3>
+            <p>Quem está movimentando a cena? Nome, perfil, aliases e fontes antes de publicar.</p>
+          </article>
+          <article class="step">
+            <b>02</b>
+            <h3>Música</h3>
+            <p>Faixa, remix, set ou lançamento que merece entrar no radar editorial.</p>
+          </article>
+          <article class="step">
+            <b>03</b>
+            <h3>Cena</h3>
+            <p>Conexão com cidade, país, label, comunidade ou movimento cultural, sempre com evidência.</p>
+          </article>
+          <article class="step">
+            <b>04</b>
+            <h3>Impacto</h3>
+            <p>Por que importa agora? Ângulo para notícia, feed, reels, stories ou playlist.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cream">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Canais oficiais</h2>
+          <p>Lista simples para navegação pública e para você revisar o que ainda precisa de link público.</p>
+        </div>
+        <div class="channels">
+          <a class="channel" href="https://www.instagram.com/afrohousemundo/" target="_blank" rel="noreferrer"><strong>Instagram</strong><span>@afrohousemundo</span></a>
+          <a class="channel" href="https://www.tiktok.com/@afrohousemundo?lang=en" target="_blank" rel="noreferrer"><strong>TikTok</strong><span>@afrohousemundo</span></a>
+          <a class="channel" href="https://x.com/afrohousemundo" target="_blank" rel="noreferrer"><strong>X / Twitter</strong><span>@afrohousemundo</span></a>
+          <a class="channel" href="https://www.facebook.com/profile.php?id=61595169776801" target="_blank" rel="noreferrer"><strong>Facebook</strong><span>Página oficial</span></a>
+          <a class="channel" href="https://soundcloud.com/afro-house-mundo" target="_blank" rel="noreferrer"><strong>SoundCloud</strong><span>Canal oficial</span></a>
+          <a class="channel" href="https://music.apple.com/br/new" target="_blank" rel="noreferrer"><strong>Apple Music</strong><span>Trocar por playlist específica depois</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="enviar">
+      <div class="wrap submit-box">
+        <div>
+          <span class="pill">Enviar para revisão</span>
+          <h2 style="font-size:clamp(34px,5vw,72px);line-height:.9;letter-spacing:-.065em;text-transform:uppercase;margin:18px 0;">Mande música, fonte ou correção.</h2>
+          <p style="color:#d8c9c1;margin:0;">
+            Este formulário é visual por enquanto. Para funcionar de verdade, conectar com Formspree,
+            Tally, Airtable, Google Forms ou uma rota do próprio HAUX.
+          </p>
+        </div>
+        <form onsubmit="event.preventDefault(); alert('Formulário visual. Conectar a um backend ou ferramenta de formulário.');">
+          <input required placeholder="Seu nome" />
+          <input required type="email" placeholder="Seu e-mail" />
+          <select>
+            <option>Música / lançamento</option>
+            <option>Fonte / notícia</option>
+            <option>Correção editorial</option>
+            <option>Artista / DJ / label</option>
+          </select>
+          <input placeholder="Link principal" />
+          <textarea placeholder="Contexto, observação ou fonte"></textarea>
+          <button class="button primary" type="submit">Enviar para revisão</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="cream" id="codigo">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>O que conectar</h2>
+          <p>Esses são os códigos/links que faltam para deixar a página 100% operacional.</p>
+        </div>
+        <div class="code-blocks">
+          <details open>
+            <summary>Spotify embed já conectado</summary>
+            <pre>&lt;iframe src="https://open.spotify.com/embed/playlist/4KtSXxHf8Vhma3XwNJyQXT?utm_source=generator" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"&gt;&lt;/iframe&gt;</pre>
+          </details>
+          <details>
+            <summary>Deezer embed já conectado</summary>
+            <pre>&lt;iframe src="https://widget.deezer.com/widget/dark/playlist/15831993761" height="352" allow="encrypted-media; clipboard-write"&gt;&lt;/iframe&gt;</pre>
+          </details>
+          <details>
+            <summary>SoundCloud embed já conectado</summary>
+            <pre>&lt;iframe height="352" scrolling="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/afro-house-mundo&color=%23751f37"&gt;&lt;/iframe&gt;</pre>
+          </details>
+          <details>
+            <summary>YouTube: precisa trocar Studio por link público</summary>
+            <pre>Use um destes formatos:
+Canal público: https://www.youtube.com/@SEU_CANAL
+Vídeo: https://www.youtube.com/watch?v=VIDEO_ID
+Embed: &lt;iframe src="https://www.youtube.com/embed/VIDEO_ID"&gt;&lt;/iframe&gt;</pre>
+          </details>
+          <details>
+            <summary>Formulário: precisa conectar</summary>
+            <pre>Opções fáceis:
+1. Tally: criar formulário e colar o embed.
+2. Google Forms: usar Enviar → Incorporar HTML.
+3. Formspree: trocar o action do form.
+4. HAUX: criar rota /api/submissions para salvar no banco.</pre>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <strong>AfroHouseMundo</strong>
+      <span>Curadoria, fontes e contexto para a cena Afro House.</span>
+    </div>
+  </footer>
+</body>
+</html>
