@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="covers/logo_ahm.png" />
   <title>Afro House Mundo — Central SOP & Aprovações</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,6 +94,7 @@
     }
 
     .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(245,158,11,.45); }
     .brand h1 { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
     .pill-stat {
       font-size: 12px;
@@ -510,6 +512,18 @@
     .reel-info h4 { font-size: 14px; margin-bottom: 4px; }
     .reel-info .rc { font-size: 11px; color: #fbbf24; font-family: monospace; margin-bottom: 6px; display: block; }
     .reel-info p { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .reel-player-wrap { background: var(--col-bg); border: 1px solid rgba(245,158,11,.4); border-radius: 14px; padding: 16px; display: grid; grid-template-columns: 230px 1fr; gap: 18px; align-items: center; margin-bottom: 22px; }
+    .reel-player-wrap video { width: 100%; aspect-ratio: 9/16; border-radius: 12px; background: #000; border: 1px solid var(--border); }
+    @media (max-width: 720px) { .reel-player-wrap { grid-template-columns: 1fr; } }
+    .radar-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 10px; margin-bottom: 24px; }
+    .radar-item { background: var(--col-bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--text); }
+    .radar-item:hover { border-color: var(--accent); }
+    .radar-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+    .radar-badge { font-weight: 800; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; }
+    .radar-badge.ok { background: rgba(34,197,94,.16); color: #4ade80; }
+    .radar-badge.warn { background: rgba(245,158,11,.15); color: #fbbf24; }
+    .radar-title { font-size: 13px; font-weight: 700; line-height: 1.35; }
+    .cap-box { margin-top: 6px; background: #0b0d11; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 12px; color: #d6d3d1; white-space: pre-wrap; line-height: 1.45; }
 
     .approval-banner {
       background: var(--col-bg);
@@ -668,14 +682,14 @@
   <!-- Top Bar -->
   <header class="topbar">
     <div class="brand">
-      <span style="font-size:18px;">🌍</span>
+      <img src="covers/logo_ahm.png" class="brand-logo" alt="Afro House Mundo" />
       <h1>Afro House Mundo</h1>
       <span class="pill-stat" id="progress-pill">0%</span>
     </div>
 
     <div class="view-switch">
       <button class="view-btn active" data-view="kanban">📋 Kanban SOP</button>
-      <button class="view-btn" data-view="previews">🎨 Biblioteca &amp; Prévias <span class="pill-stat" style="margin-left:4px;">2 Carrosséis + 3D</span></button>
+      <button class="view-btn" data-view="previews">🎨 Biblioteca &amp; Prévias <span class="pill-stat" style="margin-left:4px;">4 Carrosséis + 3D + Radar</span></button>
       <button class="view-btn" data-view="approvals">🔔 Confirmação <span class="badge-alert" id="approval-badge">0</span></button>
     </div>
 
@@ -841,8 +855,33 @@
         <button class="btn" onclick="switchView('kanban')">← Voltar ao Kanban</button>
       </div>
 
-      <div class="bible-sec-title">🖼️ Carrosséis Completos Prontos para Prévia (Swipe Slide a Slide)</div>
+      <div class="bible-sec-title">🎬 1º Reel 3D Renderizado (Afro Monolith 3D — Pronto para Instagram &amp; TikTok)</div>
+      <div class="reel-player-wrap">
+        <video src="previews/reels/reel_01_afro_monolith_3d.mp4" controls autoplay muted loop playsinline></video>
+        <div>
+          <div class="car-badges">
+            <span class="car-pill">🧊 Three.js 1080×1920 • 24fps</span>
+            <span class="car-pill cta">🎧 CTA: Playlist Spotify</span>
+            <span class="car-pill">🦁 Logo Oficial Brandkit</span>
+          </div>
+          <h3 style="font-size:18px; margin:8px 0 6px;">Afro House - Essencial (Teaser Monolith 3D)</h3>
+          <p style="font-size:13px; color:var(--muted); line-height:1.5; margin-bottom:12px;">
+            Renderizado 100% localmente ($0/mês) no estilo <code>afro-monolith-3d</code> com Three.js + ACES tone mapping + logo oficial do seu Brandkit + áudio pulse integrado. Pronto para subir via <code>scripts/ig_publish.py</code> assim que você aprovar!
+          </p>
+          <div class="cap-box">🌍 20 faixas que definem o som do Afro House agora — curadoria semanal atualizada com Beatport &amp; Traxsource.
+
+🎧 Ouça a playlist oficial "Afro House - Essencial" no link da bio e salva esse Reel pro seu próximo set!
+
+#afrohouse #afrohousemusic #afrohousemundo #amapiano #electronicmusic</div>
+        </div>
+      </div>
+
+      <div class="bible-sec-title">🖼️ 1º Lote Diário — 4 Carrosséis Completos (6 Slides + Logo Oficial + CTA)</div>
       <div class="bible-grid" id="carousel-previews-grid"></div>
+
+      <div class="bible-sec-title">📡 Radar Automático de Notícias Afro House (Ao Vivo • <code>scripts/news_radar.py</code>)</div>
+      <div id="radar-status" style="font-size:12px; color:var(--muted); margin-bottom:10px;">Carregando notícias verificadas...</div>
+      <div class="radar-list" id="news-radar-list"></div>
 
       <div class="bible-sec-title">🎯 Matriz Oficial de CTAs (Slide Final de Todo Carrossel)</div>
       <div class="cta-matrix">
@@ -1024,20 +1063,20 @@
         dod: "8 templates 1080×1350 prontos e aprovados."
       },
       {
-        id: "SOP-22", status: "doing", cat: "instagram", mode: "human", format: "Brandkit", schedule: "Agora",
-        cover: { bg: "linear-gradient(155deg,#d97706,#1c1917)", badge: "BRANDKIT", icon: "🦁", label: "LOGOS & ID" },
-        title: "Salvar Brandkit & Logos Oficiais (I.D+LOGO.AHM)",
-        objective: "Importar os arquivos de identidade visual e logos para assets/brandkit/ e aplicar automaticamente nos carrosséis, capas e site afrohousemundo.com.br.",
+        id: "SOP-22", status: "done", cat: "instagram", mode: "agent", format: "Brandkit OK", schedule: "Concluído",
+        cover: { img: "covers/logo_ahm.png" },
+        title: "Brandkit & Logos Oficiais Salvos e Aplicados (I.D+LOGO.AHM)",
+        objective: "Logo branco+dourado transparente, ícone preto e ícones de plataformas salvos em assets/brandkit/official/ e aplicados automaticamente no Dashboard, Carrosséis e Reels 3D.",
         links: [
           { label: "🌐 afrohousemundo.com.br", url: "https://afrohousemundo.com.br/" },
           { label: "✨ Mini Media Kit", url: "partners.html" }
         ],
         steps: [
-          { icon: "📁", who: "👤 Você", text: "Soltar o ZIP/pasta I.D+LOGO.AHM em assets/brandkit/drop_zip_here/", detail: "Novo caminho criado no projeto: AntiGravity/assets/brandkit/drop_zip_here/ (ou arraste o ZIP direto no chat).", done: false },
-          { icon: "🎨", who: "🤖 Agente", text: "Extrair, catalogar e aplicar logos/paleta oficial em tudo", detail: "Atualiza scripts/generate_carousel.py, partners.html, website/index.html e Beehiiv com o logo oficial.", done: false }
+          { icon: "📁", who: "👤 Você", text: "ZIP I.D+LOGO.AHM enviado e extraído em assets/brandkit/official/", detail: "Logos oficial dark/light + ícones Deezer, Apple Music, SoundCloud, Beatport e WhatsApp.", done: true },
+          { icon: "🎨", who: "🤖 Agente", text: "Logo oficial integrado automaticamente em generate_carousel.py, render_3d_reel.py e Dashboard", detail: "Cor ouro oficial #C58F36 registrada na memória permanente.", done: true }
         ],
-        trigger: "Colocar ZIP em assets/brandkit/drop_zip_here/ e avisar o Agente",
-        dod: "Logos e paleta oficial salvos em assets/brandkit/ e aplicados nos templates."
+        trigger: "Aplicado automaticamente em todo novo carrossel e Reel 3D",
+        dod: "Brandkit oficial ativo em todo o sistema."
       },
       {
         id: "SOP-12", status: "todo", cat: "instagram", mode: "agent", format: "9–10x/Dia", schedule: "Diário • IG",
@@ -1058,21 +1097,20 @@
         dod: "9–10 peças aprovadas no Painel de Confirmação."
       },
       {
-        id: "SOP-21", status: "todo", cat: "automacao", mode: "agent", format: "News Radar", schedule: "Diário • Auto",
-        cover: { bg: "linear-gradient(155deg,#0f766e,#111827)", badge: "RADAR", icon: "📡", label: "NOTÍCIAS AHM" },
-        title: "Criar Radar de Notícias Afro House (Auto-Pauta → Posts & Site)",
-        objective: "Construir um radar automatizado de notícias da cena Afro House (baseado no modelo Claude Artifact) para monitorar fontes oficiais, atualizar diariamente e transformar notícias verificadas em posts e matérias SEO.",
+        id: "SOP-21", status: "done", cat: "automacao", mode: "agent", format: "Radar Ativo", schedule: "Concluído",
+        cover: { bg: "linear-gradient(155deg,#0f766e,#111827)", badge: "AO VIVO", icon: "📡", label: "RADAR NOTÍCIAS" },
+        title: "Radar Automático de Notícias Afro House Ativo ($0/mês)",
+        objective: "Script scripts/news_radar.py monitora notícias de Afro House/Amapiano/Festivais em tempo real, separa 🟢 VERIFICADO (Beatportal, Complex, Music In Africa, We Rave You) e publica direto na aba Biblioteca & Prévias.",
         links: [
           { label: "📡 Referência Radar (Claude Artifact)", url: "https://claude.ai/artifact/ESx2usnkhQKf62cNhcBahp" },
           { label: "🌐 afrohousemundo.com.br", url: "https://afrohousemundo.com.br/" }
         ],
         steps: [
-          { icon: "🔍", who: "🤖 Agente", text: "Mapear fontes oficiais & feeds (Resident Advisor, Mixmag, DJ Mag, Beatport, labels & artistas V6)", detail: "Segue hierarquia de fontes do CAL_EDITORIAL.md e marca 🟢 VERIFICADO / 🟡 EM VERIFICAÇÃO.", done: false },
-          { icon: "📡", who: "🤖 Agente", text: "Criar painel/script do Radar de Notícias integrado ao projeto", detail: "Gera briefing diário de notícias filtradas dentro dos 96 tópicos oficiais.", done: false },
-          { icon: "⚡", who: "🤖 Agente", text: "Conectar Radar → Templates de Carrossel + Artigos SEO no site", detail: "1 clique para transformar notícia do radar em Breaking Alert (Template 8) ou artigo no afrohousemundo.com.br.", done: false }
+          { icon: "🔍", who: "🤖 Agente", text: "Script scripts/news_radar.py criado e testado (28 notícias coletadas)", detail: "Filtra pelos 96 tópicos oficiais e classifica por pilar editorial.", done: true },
+          { icon: "📡", who: "🤖 Agente", text: "Feed conectado ao vivo na aba 🎨 Biblioteca & Prévias", detail: "Salvo em data/news_radar.json e roadmap/data/news_radar.json.", done: true }
         ],
-        trigger: "Construir Radar de Notícias Afro House baseado na referência Claude",
-        dod: "Radar de notícias ativo gerando pautas prontas para Instagram e site."
+        trigger: "python3 scripts/news_radar.py",
+        dod: "Radar ao vivo gerando pautas diárias no dashboard."
       },
       {
         id: "SOP-13", status: "todo", cat: "instagram", mode: "agent", format: "API $0/mês", schedule: "100 posts/24h",
@@ -1346,8 +1384,8 @@
       }
     ];
 
-    const STORE_CARDS = "afrohouse_sop_kanban_v9";
-    const STORE_APPR = "afrohouse_approvals_v5";
+    const STORE_CARDS = "afrohouse_sop_kanban_v10";
+    const STORE_APPR = "afrohouse_approvals_v6";
     let activeCat = "all";
     let draggedId = null;
 
@@ -1489,9 +1527,63 @@
           { img: "previews/full_02_industry_boom/slide_05.jpg", note: "Slide 5/6 (Dark Ranking Top 5): 5 pilares globais com fotos e capas HD reais." },
           { img: "previews/full_02_industry_boom/slide_06.jpg", note: "Slide 6/6 (CTA Final — cta_comment): Comente 'AFRO' para receber dossiê + link afrohousemundo.com.br." }
         ]
+      },
+      {
+        id: "car-03",
+        pillar: "POST 09 • Culture & Scene",
+        ctaLabel: "📰 CTA: Blog SEO (afrohousemundo.com.br)",
+        title: "A Rota Global do Afro House: África do Sul → Berlim → Brasil",
+        subtitle: "6 slides completos • Spotlight Caiiro + Raízes + Berlim #1 + Split Ibiza/Brasil + Quote + CTA Blog",
+        slides: [
+          { img: "previews/full_03_culture_scene/slide_01.jpg", note: "Slide 1/6 (Capa — Magazine Spotlight): Caiiro HD + Mini-Player 'The Akan'." },
+          { img: "previews/full_03_culture_scene/slide_02.jpg", note: "Slide 2/6 (Berço): África do Sul (Joanesburgo, Soweto, Durban) + Shimza 'Darling'." },
+          { img: "previews/full_03_culture_scene/slide_03.jpg", note: "Slide 3/6 (Europa): Alemanha #1 e Berlim como novo epicentro + Keinemusik 'Thandaza'." },
+          { img: "previews/full_03_culture_scene/slide_04.jpg", note: "Slide 4/6 (Split Contrast): Ibiza & Mykonos → Brasil & Diáspora." },
+          { img: "previews/full_03_culture_scene/slide_05.jpg", note: "Slide 5/6 (Editorial Quote): O groove em 120 BPM atravessando fronteiras." },
+          { img: "previews/full_03_culture_scene/slide_06.jpg", note: "Slide 6/6 (CTA Final — cta_blog): Fluxo IG → Matéria completa SEO em afrohousemundo.com.br." }
+        ]
+      },
+      {
+        id: "car-04",
+        pillar: "POST 10 • Friday Picks / Educational",
+        ctaLabel: "✉️ CTA: Newsletter IA (Beehiiv)",
+        title: "5 Faixas Obrigatórias de Afro House pro Seu Set",
+        subtitle: "6 slides completos • Capa Colagem 3 Capas HD + 4 Mini-Players + CTA Newsletter",
+        slides: [
+          { img: "previews/full_04_friday_picks/slide_01.jpg", note: "Slide 1/6 (Capa — Colagem 3D): 3 capas HD reais sobrepostas (Drive, Thandaza, Osama) + Logo oficial." },
+          { img: "previews/full_04_friday_picks/slide_02.jpg", note: "Slide 2/6 (#01): Black Coffee & David Guetta — Drive (120 BPM)." },
+          { img: "previews/full_04_friday_picks/slide_03.jpg", note: "Slide 3/6 (#02): Keinemusik & Alan Dixon — Thandaza (122 BPM)." },
+          { img: "previews/full_04_friday_picks/slide_04.jpg", note: "Slide 4/6 (#03): Zakes Bantwini & Kasango — Osama (120 BPM)." },
+          { img: "previews/full_04_friday_picks/slide_05.jpg", note: "Slide 5/6 (#04 & #05): Caiiro — The Akan & Shimza — Darling (121 BPM)." },
+          { img: "previews/full_04_friday_picks/slide_06.jpg", note: "Slide 6/6 (CTA Final — cta_newsletter): Captura semanal para a Newsletter IA no Beehiiv." }
+        ]
       }
     ];
-    const carIdx = { "car-01": 0, "car-02": 0 };
+    const carIdx = { "car-01": 0, "car-02": 0, "car-03": 0, "car-04": 0 };
+
+    async function loadNewsRadar() {
+      const box = document.getElementById("news-radar-list");
+      const st = document.getElementById("radar-status");
+      if (!box) return;
+      try {
+        const r = await fetch("data/news_radar.json");
+        const d = await r.json();
+        st.textContent = `Atualizado em ${d.updated_at} • ${d.total} notícias rastreadas (${d.verified_count} fontes verificadas 🟢) — clique em qualquer card para abrir a fonte original.`;
+        box.innerHTML = (d.stories || []).slice(0, 12).map(s => `
+          <a class="radar-item" href="${s.url}" target="_blank">
+            <div class="radar-meta">
+              <span class="radar-badge ${s.verified ? 'ok' : 'warn'}">${s.status}</span>
+              <span>${s.source}</span>
+            </div>
+            <div class="radar-title">${s.title}</div>
+            <div class="radar-meta"><span>${s.pillar}</span><span>Template: ${s.suggested_template} ↗</span></div>
+          </a>
+        `).join("");
+      } catch (e) {
+        st.textContent = "Execute python3 scripts/news_radar.py para atualizar o feed.";
+      }
+    }
+    loadNewsRadar();
 
     window.stepCar = function(id, delta) {
       const car = CAROUSEL_PREVIEWS.find(c => c.id === id);
