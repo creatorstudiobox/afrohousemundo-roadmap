@@ -3,549 +3,942 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Afro House Mundo — Kanban Dashboard</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Afro House Mundo — SOP Kanban</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0c0a09;
-      --surface: #161311;
-      --surface-2: #1f1b18;
-      --border: rgba(255, 224, 178, 0.12);
-      --text: #faf5ef;
-      --muted: #a89f95;
+      --bg: #0f1115;
+      --col-bg: #151820;
+      --card-bg: #1c202a;
+      --card-hover: #222735;
+      --border: #282e3d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --dim: #64748b;
       --accent: #f59e0b;
-      --accent-2: #ea580c;
       --green: #22c55e;
-      --blue: #38bdf8;
-      --purple: #c084fc;
-      --pink: #f472b6;
-      --radius: 16px;
+      --blue: #3b82f6;
+      --purple: #a855f7;
+      --pink: #ec4899;
+      --cyan: #06b6d4;
+      --radius: 10px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background:
-        radial-gradient(900px 500px at 85% -10%, rgba(234, 88, 12, 0.16), transparent 60%),
-        radial-gradient(700px 450px at 10% 0%, rgba(245, 158, 11, 0.11), transparent 55%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
       line-height: 1.5;
       min-height: 100vh;
-      padding: 24px 18px 64px;
     }
 
-    .container { max-width: 1280px; margin: 0 auto; }
+    /* Lock Screen */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    #lock-screen.unlocked { display: none; }
 
-    /* Header */
-    header {
-      background: linear-gradient(135deg, rgba(31, 27, 24, 0.94), rgba(22, 19, 17, 0.94));
+    .lock-box {
+      background: var(--col-bg);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px 24px;
-      margin-bottom: 18px;
+      border-radius: 14px;
+      padding: 28px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
     }
+    .lock-box h1 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .lock-box p { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .lock-box input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      text-align: center;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    .lock-box input:focus { outline: none; border-color: var(--accent); }
+    .lock-err { color: #f87171; font-size: 12px; min-height: 18px; margin-bottom: 6px; }
 
-    .header-top {
+    /* Top Bar */
+    .topbar {
+      background: var(--col-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(245, 158, 11, 0.13);
-      border: 1px solid rgba(245, 158, 11, 0.32);
-      color: var(--accent);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(22px, 3vw, 32px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .kpi-row {
-      display: flex;
-      flex-wrap: wrap;
       gap: 12px;
-      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
-    .kpi {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 14px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .kpi strong {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 16px;
-      color: var(--text);
-      margin-right: 4px;
-    }
-
-    .bar-bg {
-      height: 8px;
-      background: rgba(255,255,255,0.07);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 14px;
-    }
-
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--green));
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    /* Quick Dock */
-    .dock {
+    .brand {
       display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 16px;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .brand h1 { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.05);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
 
-    .dock a {
-      text-decoration: none;
-      color: var(--text);
-      background: var(--surface);
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .btn {
+      background: var(--card-bg);
       border: 1px solid var(--border);
-      padding: 6px 11px;
-      border-radius: 10px;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 7px;
       font-size: 12.5px;
       font-weight: 500;
-      transition: all 0.15s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--card-hover); border-color: #3b4459; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111;
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: #fbbf24; border-color: #fbbf24; }
+
+    /* Collapsible All Links Bar */
+    #links-panel {
+      display: none;
+      background: #12151c;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+    }
+    #links-panel.open { display: block; }
+
+    .links-grid {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
     }
 
-    .dock a:hover {
-      border-color: rgba(245, 158, 11, 0.55);
-      background: var(--surface-2);
+    .link-group h3 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+      margin-bottom: 8px;
+    }
+    .link-group ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .link-group a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 7px;
+      border-radius: 6px;
+    }
+    .link-group a:hover { background: var(--card-bg); color: var(--accent); }
+    .link-muted { color: var(--muted) !important; }
+
+    /* Main Container */
+    .main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 20px 60px;
     }
 
-    /* Toolbar */
-    .toolbar {
+    /* Filter Bar */
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .filters { display: flex; flex-wrap: wrap; gap: 7px; }
-
-    .filter-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab {
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--muted);
-      padding: 7px 12px;
-      border-radius: 999px;
+      padding: 5px 10px;
+      border-radius: 6px;
       font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-
-    .filter-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
-    .filter-btn.active {
-      background: rgba(245, 158, 11, 0.16);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .actions { display: flex; gap: 8px; }
-
-    .btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+    .tab:hover { color: var(--text); background: var(--col-bg); }
+    .tab.active {
       color: var(--text);
-      padding: 7px 13px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
+      background: var(--card-bg);
+      border-color: var(--border);
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-2), var(--accent));
-      border: none;
-      color: #140c05;
-    }
+    .hint { font-size: 12px; color: var(--dim); }
 
-    .btn:hover { opacity: 0.92; }
-
-    /* Kanban Grid */
+    /* Classic 3-Column Kanban */
     .board {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
       align-items: start;
     }
-
-    @media (max-width: 920px) {
+    @media (max-width: 960px) {
       .board { grid-template-columns: 1fr; }
     }
 
-    .column {
-      background: rgba(22, 19, 17, 0.85);
+    .col {
+      background: var(--col-bg);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
-      min-height: 260px;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      padding: 12px;
+      min-height: 360px;
     }
+    .col.drag-over { border-color: var(--accent); }
 
-    .column.drag-over {
-      border-color: var(--accent);
-      background: rgba(245, 158, 11, 0.06);
-    }
-
-    .col-header {
+    .col-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 4px 12px;
+      padding: 2px 4px 12px;
       margin-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
-
-    .col-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
+    .col-head-left {
       display: flex;
       align-items: center;
       gap: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
     }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-todo { background: var(--blue); }
+    .dot-doing { background: var(--accent); }
+    .dot-done { background: var(--green); }
 
     .col-count {
-      background: rgba(255,255,255,0.06);
-      color: var(--muted);
       font-size: 12px;
-      font-weight: 600;
-      padding: 2px 9px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.05);
+      padding: 1px 8px;
       border-radius: 999px;
+      font-weight: 600;
     }
 
-    .cards {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .col-cards { display: flex; flex-direction: column; gap: 9px; }
 
+    /* Classic Trello/Linear Card */
     .card {
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 224, 178, 0.1);
-      border-radius: 13px;
-      padding: 13px 14px;
-      cursor: grab;
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
     }
+    .card:hover { background: var(--card-hover); border-color: #3a4256; }
+    .card.dragging { opacity: 0.4; }
 
-    .card:hover {
-      border-color: rgba(245, 158, 11, 0.45);
-      transform: translateY(-1px);
-    }
-
-    .card.dragging { opacity: 0.45; }
-
-    .card-meta {
+    .card-top {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
-    .cat-pill {
+    .sop-id {
       font-size: 11px;
       font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
+      color: var(--dim);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    .cat-conexoes { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; }
-    .cat-spotify  { background: rgba(34, 197, 94, 0.14); color: #86efac; }
-    .cat-captacao { background: rgba(192, 132, 252, 0.15); color: #d8b4fe; }
-    .cat-instagram { background: rgba(244, 114, 182, 0.15); color: #f9a8d4; }
-    .cat-tiktok   { background: rgba(251, 191, 36, 0.15); color: #fcd34d; }
-    .cat-automacao { background: rgba(234, 88, 12, 0.18); color: #fdba74; }
-
-    .owner-tag {
-      font-size: 10.5px;
-      color: var(--muted);
-      font-weight: 500;
+    .cat-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 4px;
     }
+    .cat-conexoes  { background: rgba(59, 130, 246, 0.15); color: #93c5fd; }
+    .cat-spotify   { background: rgba(34, 197, 94, 0.15);  color: #86efac; }
+    .cat-captacao  { background: rgba(168, 85, 247, 0.15); color: #d8b4fe; }
+    .cat-instagram { background: rgba(236, 72, 153, 0.15); color: #f9a8d4; }
+    .cat-tiktok    { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
+    .cat-automacao { background: rgba(6, 182, 212, 0.15);  color: #67e8f9; }
 
     .card-title {
+      font-size: 13.5px;
       font-weight: 600;
-      font-size: 14px;
-      margin-bottom: 4px;
       color: var(--text);
+      margin-bottom: 5px;
     }
 
-    .card-desc {
-      font-size: 12.5px;
+    .card-summary {
+      font-size: 12px;
       color: var(--muted);
-      line-height: 1.45;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    .card-footer {
+    .card-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 10px;
-      padding-top: 8px;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--dim);
       border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 8px;
     }
 
-    .card-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .card-link:hover { text-decoration: underline; }
-
-    .move-btns { display: flex; gap: 4px; margin-left: auto; }
-
-    .move-btn {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
+    .card-badges { display: flex; align-items: center; gap: 8px; }
+    .move-group { display: flex; gap: 4px; }
+    .mini-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
       color: var(--muted);
+      border-radius: 5px;
+      padding: 2px 6px;
       font-size: 11px;
-      padding: 3px 7px;
-      border-radius: 7px;
       cursor: pointer;
     }
-    .move-btn:hover { color: var(--text); border-color: var(--accent); }
+    .mini-btn:hover { color: var(--text); border-color: var(--accent); }
 
-    /* Modal */
-    .modal-backdrop {
+    /* SOP Drawer / Modal */
+    .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.72);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-      z-index: 50;
+      padding: 16px;
+      z-index: 60;
     }
-    .modal-backdrop.open { display: flex; }
+    .overlay.open { display: flex; }
 
-    .modal {
-      background: var(--surface);
+    .sop-modal {
+      background: var(--col-bg);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
+      border-radius: 12px;
       width: 100%;
-      max-width: 440px;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px 24px;
     }
 
-    .modal h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 19px;
-      margin-bottom: 14px;
+    .sop-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
     }
+    .sop-head h2 { font-size: 18px; font-weight: 700; margin-top: 4px; }
 
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      background: var(--surface-2);
+    .sop-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .sop-meta-row select {
+      background: var(--card-bg);
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-family: inherit;
-      font-size: 13.5px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
     }
 
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .sop-section { margin-bottom: 16px; }
+    .sop-section h4 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+      margin-bottom: 7px;
+    }
+    .sop-section p { font-size: 13px; color: var(--muted); }
 
-    footer {
-      text-align: center;
-      margin-top: 28px;
-      color: var(--muted);
-      font-size: 12.5px;
+    .sop-links { display: flex; flex-wrap: wrap; gap: 7px; }
+    .sop-links a {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .sop-links a:hover { border-color: var(--accent); }
+
+    .sop-steps { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .sop-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+    .sop-step input { margin-top: 3px; accent-color: var(--green); cursor: pointer; }
+    .sop-step.checked span { text-decoration: line-through; color: var(--dim); }
+
+    .code-box {
+      background: #0b0d11;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      word-break: break-all;
+    }
+
+    /* New Card Form */
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="header-top">
-        <div>
-          <span class="brand-badge">🌍 Afro House Mundo • Kanban</span>
-          <h1 style="margin-top:8px;">Painel de Controle — @afrohousemundo</h1>
-        </div>
-        <div class="kpi-row">
-          <div class="kpi"><strong id="kpi-done" style="color:var(--green)">0</strong> Feitos</div>
-          <div class="kpi"><strong id="kpi-doing" style="color:var(--accent)">0</strong> Agora</div>
-          <div class="kpi"><strong id="kpi-todo" style="color:var(--blue)">0</strong> A Fazer</div>
-          <div class="kpi"><strong id="kpi-pct">0%</strong> Concluído</div>
-        </div>
-      </div>
-      <div class="bar-bg"><div class="bar-fill" id="bar-fill"></div></div>
-    </header>
 
-    <nav class="dock" aria-label="Acessos Rápidos">
-      <a href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank">🎵 Spotify Playlist</a>
-      <a href="https://www.instagram.com/afrohousemundo/" target="_blank">📸 Instagram</a>
-      <a href="https://business.facebook.com/latest/content_calendar?business_id=1413126493544911&asset_id=1340873519110138" target="_blank">📅 Meta Planner</a>
-      <a href="https://www.tiktok.com/tiktokstudio/upload" target="_blank">🎬 TikTok Studio</a>
-      <a href="https://studio.youtube.com" target="_blank">▶️ YouTube Studio</a>
-      <a href="https://kit-de-lancamento.fillout.com/t/8NHz7W7Xjqus" target="_blank">📝 Fillout Kit</a>
-      <a href="https://quero-divulgar-meu-evento.zite.so/" target="_blank">🎟️ Zite Eventos</a>
-      <a href="https://www.dropbox.com/request/n379i60qof2fhrugn3o8" target="_blank">📦 Dropbox Envios</a>
-      <a href="https://www.beatport.com/chart/best-new-afro-house-november-2026/907584" target="_blank">🔥 Beatport</a>
-      <a href="https://www.traxsource.com/genre/27/afro-house/top" target="_blank">💿 Traxsource</a>
-    </nav>
-
-    <div class="toolbar">
-      <div class="filters">
-        <button class="filter-btn active" data-cat="all">Todas</button>
-        <button class="filter-btn" data-cat="conexoes">🔌 Conexões</button>
-        <button class="filter-btn" data-cat="spotify">🎵 Spotify & DJ Mix</button>
-        <button class="filter-btn" data-cat="captacao">📩 Captação</button>
-        <button class="filter-btn" data-cat="instagram">📸 Instagram (10x/dia)</button>
-        <button class="filter-btn" data-cat="tiktok">🎬 TikTok & YT</button>
-        <button class="filter-btn" data-cat="automacao">🤖 Automação</button>
-      </div>
-      <div class="actions">
-        <button class="btn btn-primary" id="open-modal">+ Novo Card</button>
-        <button class="btn" id="reset-btn">Resetar</button>
-      </div>
+  <!-- Private PIN Gate -->
+  <div id="lock-screen">
+    <div class="lock-box">
+      <div style="font-size:26px; margin-bottom:8px;">🔒</div>
+      <h1>Afro House Mundo — SOP Hub</h1>
+      <p>Painel interno protegido. Digite a senha de acesso para entrar.</p>
+      <form id="lock-form">
+        <input type="password" id="pin-input" placeholder="Digite a senha" autocomplete="current-password" autofocus />
+        <div class="lock-err" id="lock-err"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:9px;">Desbloquear</button>
+      </form>
     </div>
-
-    <main class="board">
-      <section class="column" data-status="done">
-        <div class="col-header">
-          <div class="col-title">✅ Feito</div>
-          <span class="col-count" id="count-done">0</span>
-        </div>
-        <div class="cards" id="col-done"></div>
-      </section>
-
-      <section class="column" data-status="doing">
-        <div class="col-header">
-          <div class="col-title">⚡ Em Andamento / Agora</div>
-          <span class="col-count" id="count-doing">0</span>
-        </div>
-        <div class="cards" id="col-doing"></div>
-      </section>
-
-      <section class="column" data-status="todo">
-        <div class="col-header">
-          <div class="col-title">📋 A Fazer</div>
-          <span class="col-count" id="count-todo">0</span>
-        </div>
-        <div class="cards" id="col-todo"></div>
-      </section>
-    </main>
-
-    <footer>
-      Afro House Mundo • Stack 100% Gratuita (R$ 0/mês) • Arraste os cards ou use as setas para mover • Salva automaticamente no navegador
-    </footer>
   </div>
 
-  <!-- Add Card Modal -->
-  <div class="modal-backdrop" id="modal">
-    <div class="modal">
-      <h2>Novo Card no Kanban</h2>
-      <div class="field">
-        <label>Título</label>
-        <input id="f-title" placeholder="Ex.: Criar 5 carrosséis de lançamentos" />
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>Afro House Mundo — SOP Kanban</h1>
+      <span id="progress-pill">0%</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="toggle-links">🔗 Todos os Links (19)</button>
+      <button class="btn btn-primary" id="open-new">+ Novo Card</button>
+      <button class="btn" id="reset-btn" title="Restaurar padrão">Resetar</button>
+      <button class="btn" id="lock-btn" title="Bloquear painel">🔒</button>
+    </div>
+  </header>
+
+  <!-- Complete Links Directory (ALL 19 Project Links) -->
+  <section id="links-panel">
+    <div class="links-grid">
+      <div class="link-group">
+        <h3>Canais & Marca</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/afrohousemundo/" target="_blank">📸 Instagram @afrohousemundo ↗</a></li>
+          <li><a href="https://www.tiktok.com/@afrohousemundo" target="_blank">🎬 TikTok @afrohousemundo ↗</a></li>
+          <li><a href="https://linkme.bio/portifoliodeman?utm_source=instagram" target="_blank">🔗 Link-in-Bio (linkme.bio) ↗</a></li>
+          <li><a href="mailto:afrohousemundo@gmail.com">📩 afrohousemundo@gmail.com ↗</a></li>
+        </ul>
       </div>
+      <div class="link-group">
+        <h3>Captação & Parcerias</h3>
+        <ul>
+          <li><a href="https://kit-de-lancamento.fillout.com/t/8NHz7W7Xjqus" target="_blank">📝 Fillout — Kit de Lançamento ↗</a></li>
+          <li><a href="https://quero-divulgar-meu-evento.zite.so/" target="_blank">🎟️ Zite — Divulgar Evento ↗</a></li>
+          <li><a href="https://www.dropbox.com/request/n379i60qof2fhrugn3o8" target="_blank">📦 Dropbox — Envio de Arquivos ↗</a></li>
+          <li><a href="https://api.whatsapp.com/send/?phone=5562981606557&text=Tem+interesse+em+fazer+uma+parceria%3F+Vamos+conversar%21+Clique+aqui+e+entre+em+contato.&type=phone_number&app_absent=0" target="_blank">💬 WhatsApp Parcerias ↗</a></li>
+        </ul>
+      </div>
+      <div class="link-group">
+        <h3>Playlists & Charts</h3>
+        <ul>
+          <li><a href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank">🎵 Spotify — Afro House Essencial ↗</a></li>
+          <li><a href="https://www.beatport.com/chart/best-new-afro-house-november-2026/907584" target="_blank">🔥 Beatport — Best New Afro House ↗</a></li>
+          <li><a href="https://www.beatport.com/chart/best-new-amapiano-november-2026/907285" target="_blank">🥁 Beatport — Best New Amapiano ↗</a></li>
+          <li><a href="https://www.traxsource.com/genre/27/afro-house/top" target="_blank">💿 Traxsource — Afro House Top ↗</a></li>
+          <li><a href="https://trackify.am/tools/playlist-image-maker" target="_blank">🖼️ Trackify — Playlist Cover Maker ↗</a></li>
+        </ul>
+      </div>
+      <div class="link-group">
+        <h3>Publicação Grátis ($0/mês) & API</h3>
+        <ul>
+          <li><a href="https://business.facebook.com/latest/content_calendar?business_id=1413126493544911&asset_id=1340873519110138" target="_blank">📅 Meta Business Suite (Planner) ↗</a></li>
+          <li><a href="https://developers.facebook.com/apps/2271970293715738/" target="_blank">⚙️ Meta Developers (IG API App) ↗</a></li>
+          <li><a href="https://www.tiktok.com/tiktokstudio/upload" target="_blank">⚡ TikTok Studio (Upload) ↗</a></li>
+          <li><a href="https://studio.youtube.com" target="_blank">▶️ YouTube Studio ↗</a></li>
+        </ul>
+      </div>
+      <div class="link-group">
+        <h3>Pausados / Opcionais</h3>
+        <ul>
+          <li><a class="link-muted" href="https://maquina.brandsdecoded.com.br/#/studio/gra1qKv0igrc2vajAgbb/0" target="_blank">🎨 BrandsDecoded Studio (pausado) ↗</a></li>
+          <li><a class="link-muted" href="https://app.metricool.com/planner/calendar?blogId=7989598&userId=6270372" target="_blank">📊 Metricool Planner (opcional) ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="main">
+    <div class="filter-bar">
+      <div class="tabs">
+        <button class="tab active" data-cat="all">Todas</button>
+        <button class="tab" data-cat="instagram">Instagram 10x/dia</button>
+        <button class="tab" data-cat="tiktok">TikTok & YouTube</button>
+        <button class="tab" data-cat="spotify">Spotify & DJ Mix</button>
+        <button class="tab" data-cat="captacao">Captação</button>
+        <button class="tab" data-cat="conexoes">Conexões</button>
+        <button class="tab" data-cat="automacao">Automação</button>
+      </div>
+      <span class="hint">Clique em qualquer card para abrir o SOP passo a passo • Arraste para mover</span>
+    </div>
+
+    <!-- Classic Kanban Order: To Do -> In Progress -> Done -->
+    <div class="board">
+      <section class="col" data-status="todo">
+        <div class="col-head">
+          <div class="col-head-left"><span class="status-dot dot-todo"></span>A Fazer</div>
+          <span class="col-count" id="count-todo">0</span>
+        </div>
+        <div class="col-cards" id="col-todo"></div>
+      </section>
+
+      <section class="col" data-status="doing">
+        <div class="col-head">
+          <div class="col-head-left"><span class="status-dot dot-doing"></span>Em Andamento</div>
+          <span class="col-count" id="count-doing">0</span>
+        </div>
+        <div class="col-cards" id="col-doing"></div>
+      </section>
+
+      <section class="col" data-status="done">
+        <div class="col-head">
+          <div class="col-head-left"><span class="status-dot dot-done"></span>Concluído</div>
+          <span class="col-count" id="count-done">0</span>
+        </div>
+        <div class="col-cards" id="col-done"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- SOP Detail Modal -->
+  <div class="overlay" id="sop-overlay">
+    <div class="sop-modal" id="sop-content"></div>
+  </div>
+
+  <!-- New Card Modal -->
+  <div class="overlay" id="new-overlay">
+    <div class="sop-modal" style="max-width:460px;">
+      <div class="sop-head">
+        <div>
+          <span class="sop-id">NOVO SOP</span>
+          <h2>Criar Card no Kanban</h2>
+        </div>
+        <button class="btn" id="close-new">✕</button>
+      </div>
+      <div class="field"><label>Título</label><input id="n-title" placeholder="Ex.: Criar 10 carrosséis de sexta" /></div>
       <div class="field">
         <label>Categoria</label>
-        <select id="f-cat">
-          <option value="instagram">📸 Instagram (10x/dia)</option>
-          <option value="tiktok">🎬 TikTok & YT</option>
-          <option value="spotify">🎵 Spotify & DJ Mix</option>
-          <option value="captacao">📩 Captação</option>
-          <option value="conexoes">🔌 Conexões</option>
-          <option value="automacao">🤖 Automação</option>
+        <select id="n-cat">
+          <option value="instagram">Instagram 10x/dia</option>
+          <option value="tiktok">TikTok & YouTube</option>
+          <option value="spotify">Spotify & DJ Mix</option>
+          <option value="captacao">Captação</option>
+          <option value="conexoes">Conexões</option>
+          <option value="automacao">Automação</option>
         </select>
       </div>
       <div class="field">
         <label>Coluna</label>
-        <select id="f-status">
-          <option value="todo">📋 A Fazer</option>
-          <option value="doing">⚡ Em Andamento / Agora</option>
-          <option value="done">✅ Feito</option>
+        <select id="n-status">
+          <option value="todo">A Fazer</option>
+          <option value="doing">Em Andamento</option>
+          <option value="done">Concluído</option>
         </select>
       </div>
-      <div class="field">
-        <label>Descrição</label>
-        <textarea id="f-desc" rows="3" placeholder="Detalhes rápidos..."></textarea>
-      </div>
-      <div class="modal-actions">
-        <button class="btn" id="close-modal">Cancelar</button>
-        <button class="btn btn-primary" id="save-card">Adicionar</button>
+      <div class="field"><label>Objetivo (SOP)</label><textarea id="n-obj" rows="2" placeholder="O que precisa ser entregue..."></textarea></div>
+      <div class="field"><label>Passos (1 por linha)</label><textarea id="n-steps" rows="3" placeholder="Passo 1&#10;Passo 2&#10;Passo 3"></textarea></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button class="btn" id="cancel-new">Cancelar</button>
+        <button class="btn btn-primary" id="save-new">Salvar Card</button>
       </div>
     </div>
   </div>
 
   <script>
+    // PIN Lock (SHA-256 of default PIN)
+    const PIN_HASH = "c6e6dbd5d8437a40aa975e16d676e01a8c8dd083d26193ace4c445aecca4a0f6";
+    const AUTH_KEY = "afrohouse_sop_unlocked";
+
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function checkUnlock() {
+      if (sessionStorage.getItem(AUTH_KEY) === "1") {
+        document.getElementById("lock-screen").classList.add("unlocked");
+      }
+    }
+
+    document.getElementById("lock-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const val = document.getElementById("pin-input").value.trim();
+      const hash = await sha256Hex(val);
+      if (hash === PIN_HASH) {
+        sessionStorage.setItem(AUTH_KEY, "1");
+        document.getElementById("lock-screen").classList.add("unlocked");
+        document.getElementById("lock-err").textContent = "";
+      } else {
+        document.getElementById("lock-err").textContent = "Senha incorreta. Tente novamente.";
+      }
+    });
+
+    document.getElementById("lock-btn").addEventListener("click", () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      document.getElementById("pin-input").value = "";
+      document.getElementById("lock-screen").classList.remove("unlocked");
+    });
+
+    checkUnlock();
+
     const CAT_LABELS = {
-      conexoes: "🔌 Conexões",
-      spotify: "🎵 Spotify & DJ Mix",
-      captacao: "📩 Captação",
-      instagram: "📸 Instagram",
-      tiktok: "🎬 TikTok & YT",
-      automacao: "🤖 Automação"
+      conexoes: "Conexões",
+      spotify: "Spotify & DJ Mix",
+      captacao: "Captação",
+      instagram: "Instagram 10x/dia",
+      tiktok: "TikTok & YouTube",
+      automacao: "Automação"
     };
 
     const DEFAULT_CARDS = [
-      // FEITO
-      { id: "c1", status: "done", cat: "conexoes", owner: "🤖 + 🙋", title: "Instagram Graph API Oficial ($0/mês)", desc: "App Afro House Mundo API + System-User Token que não expira. Cota verificada: 100 posts/24h (Reels, Carrosséis e Trial Reels via ig_publish.py)." },
-      { id: "c2", status: "done", cat: "conexoes", owner: "🙋", title: "Meta Business Suite Conectado", desc: "Portfólio Afro House Mundo + Página + @afrohousemundo verificados com Planner ativo.", link: "https://business.facebook.com/latest/content_calendar?business_id=1413126493544911&asset_id=1340873519110138" },
-      { id: "c3", status: "done", cat: "conexoes", owner: "🙋", title: "TikTok Studio & YouTube Studio Logados", desc: "@afrohousemundo ativo no TikTok Studio e afrohousemundo@gmail.com autenticado no YouTube Studio." },
-      { id: "c4", status: "done", cat: "conexoes", owner: "🤖", title: "Fillout/Zite, Dropbox e Gmail Conectados", desc: "Kit-de-lançamento (8NHz7W7Xjqus), File Request Dropbox (n379i60qof2fhrugn3o8) e Gmail/Drive verificados." },
-      { id: "c5", status: "done", cat: "spotify", owner: "🤖", title: "Spotify Playlist Atualizada (10 → 20 músicas)", desc: "10 faixas inéditas de Beatport e Traxsource adicionadas na Afro House - Essencial (1h 46m) sem precisar de Premium.", link: "https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" },
-      { id: "c6", status: "done", cat: "spotify", owner: "🤖", title: "Nova Capa 1:1 Gerada + Pipeline DJ Mix", desc: "Capa afro_house_essencial_cover.jpg criada e script djmix_package.py pronto para YouTube + 5 cortes verticais." },
-      { id: "c7", status: "done", cat: "captacao", owner: "🤖", title: "Primeira Triagem de Artistas Concluída", desc: "Fillout, Dropbox e Gmail escaneados e tracker submissions_tracker.json inicializado." },
-      { id: "c8", status: "done", cat: "instagram", owner: "🤖", title: "Máquina de Reels 3D Instalada & Testada", desc: "Motor Python + Chromium + Whisper PT-BR + FFmpeg aprovados no autoteste e perfil.md configurado para @afrohousemundo." },
-      { id: "c9", status: "done", cat: "automacao", owner: "🤖", title: "4 Agentes Reutilizáveis Salvos", desc: "Curador de Playlist, Triagem de Artistas, Editorial/Agendador 10x/dia e Empacotador de DJ Mix prontos no projeto." },
+      // === A FAZER ===
+      {
+        id: "SOP-11", status: "todo", cat: "instagram", owner: "Agente",
+        title: "Criar Templates Virais de Carrosséis (1080×1350)",
+        objective: "Transformar as referências virais enviadas em templates replicáveis com a identidade do @afrohousemundo.",
+        links: [
+          { label: "Instagram @afrohousemundo", url: "https://www.instagram.com/afrohousemundo/" },
+          { label: "Beatport Afro House", url: "https://www.beatport.com/chart/best-new-afro-house-november-2026/907584" }
+        ],
+        steps: [
+          { text: "Extrair zip de referências em references/viral_posts/", done: false },
+          { text: "Rodar criar-estilo/medir_ref.py da Máquina de Reels nos padrões virais", done: false },
+          { text: "Gerar 3 templates mestres (Capa/Hook, Lista de Faixas, CTA Link-in-Bio)", done: false },
+          { text: "Aprovar visual final antes da produção em escala", done: false }
+        ],
+        trigger: "Transformar references/viral_posts/ em templates de carrossel Afro House",
+        dod: "3 templates 1080×1350 aprovados e prontos para gerar carrosséis em menos de 2 min."
+      },
+      {
+        id: "SOP-12", status: "todo", cat: "instagram", owner: "Agente + Você",
+        title: "Produzir 1º Lote Diário (10 posts/dia no Instagram)",
+        objective: "Montar 1 dia completo de alta frequência: 3–4 Carrosséis virais + 3–4 Reels originais + 2–3 Reels de teste/republicação.",
+        links: [
+          { label: "Meta Business Suite Planner", url: "https://business.facebook.com/latest/content_calendar?business_id=1413126493544911&asset_id=1340873519110138" },
+          { label: "Link-in-Bio", url: "https://linkme.bio/portifoliodeman?utm_source=instagram" }
+        ],
+        steps: [
+          { text: "Usar as 25 faixas de data/latest_charts.json como pauta", done: false },
+          { text: "Gerar legendas PT-BR + hashtags + CTAs para os 10 posts", done: false },
+          { text: "Renderizar animações 3D na Máquina de Reels para os vídeos", done: false },
+          { text: "Revisar e aprovar o lote completo antes de publicar", done: false }
+        ],
+        trigger: "Montar lote de 10 posts de hoje para o Instagram @afrohousemundo",
+        dod: "10 peças (mídia + legenda + horário espaçado a cada 1h30–2h) aprovadas."
+      },
+      {
+        id: "SOP-13", status: "todo", cat: "instagram", owner: "Agente",
+        title: "Testar Publicação Automática ($0/mês via ig_publish.py)",
+        objective: "Validar publicação 100% gratuita pela API oficial da Meta (Reels, Carrosséis e Trial Reels) usando Dropbox como host.",
+        links: [
+          { label: "Meta Developers App", url: "https://developers.facebook.com/apps/2271970293715738/" },
+          { label: "Dropbox Envios", url: "https://www.dropbox.com/request/n379i60qof2fhrugn3o8" }
+        ],
+        steps: [
+          { text: "Subir 1 vídeo/imagem de teste no Dropbox e pegar link público (?dl=1)", done: false },
+          { text: "Executar ig_publish.py reel ou carousel com aprovação do usuário", done: false },
+          { text: "Confirmar post ao vivo no perfil @afrohousemundo", done: false },
+          { text: "Quando atingir mínimo de seguidores, ativar flag --trial (SS_PERFORMANCE)", done: false }
+        ],
+        trigger: "python3 scripts/ig_publish.py reel --video-url <DROPBOX_DL1> --caption '...'",
+        dod: "Primeiro post publicado via API sem custo e confirmado no feed/Reels."
+      },
+      {
+        id: "SOP-14", status: "todo", cat: "tiktok", owner: "Agente",
+        title: "Replicar Lote de Vídeos no TikTok Studio",
+        objective: "Reaproveitar todos os Reels/cortes verticais do Instagram no @afrohousemundo no TikTok sem marca d'água.",
+        links: [
+          { label: "TikTok Studio Upload", url: "https://www.tiktok.com/tiktokstudio/upload" },
+          { label: "TikTok @afrohousemundo", url: "https://www.tiktok.com/@afrohousemundo" }
+        ],
+        steps: [
+          { text: "Selecionar os vídeos verticais aprovados do lote diário", done: false },
+          { text: "Abrir TikTok Studio no Chrome (logado como @afrohousemundo)", done: false },
+          { text: "Adaptar legenda curta + hashtags TikTok e agendar (até 10 dias)", done: false }
+        ],
+        trigger: "Agendar vídeos aprovados de hoje no TikTok Studio",
+        dod: "Vídeos agendados nativamente no TikTok Studio."
+      },
+      {
+        id: "SOP-15", status: "todo", cat: "tiktok", owner: "Agente",
+        title: "Empacotar & Agendar 1º DJ Mix no YouTube",
+        objective: "Transformar um DJ Mix completo em vídeo SEO com capítulos clicáveis + 5 cortes verticais 9:16.",
+        links: [
+          { label: "YouTube Studio", url: "https://studio.youtube.com" },
+          { label: "Spotify Playlist", url: "https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" }
+        ],
+        steps: [
+          { text: "Salvar tracklist com timestamps (MM:SS Artista - Faixa)", done: false },
+          { text: "Rodar scripts/djmix_package.py para gerar títulos, descrição, tags e cortes", done: false },
+          { text: "Gerar thumbnail 16:9 e trocar canal ativo no YouTube Studio para Afro House Mundo", done: false },
+          { text: "Agendar vídeo longo + 5 YouTube Shorts", done: false }
+        ],
+        trigger: "python3 scripts/djmix_package.py --title 'Afro House Sunset Vol. 01' --tracklist data/mix.txt",
+        dod: "DJ Mix agendado no canal Afro House Mundo + 5 cortes prontos."
+      },
+      {
+        id: "SOP-16", status: "todo", cat: "automacao", owner: "Você + Agente",
+        title: "Ativar Rotina Semanal Automática (/schedule)",
+        objective: "Colocar a descoberta de músicas e a triagem de artistas/eventos no piloto automático toda semana.",
+        links: [
+          { label: "Fillout Kit", url: "https://kit-de-lancamento.fillout.com/t/8NHz7W7Xjqus" },
+          { label: "Zite Eventos", url: "https://quero-divulgar-meu-evento.zite.so/" }
+        ],
+        steps: [
+          { text: "Escolher dia/horário fixo (sugestão: sexta-feira às 10h BRT)", done: false },
+          { text: "Digitar /schedule no chat para rodar afrohouse-playlist-curator + afrohouse-intake-manager", done: false },
+          { text: "Receber resumo pronto semanal apenas para aprovar", done: false }
+        ],
+        trigger: "/schedule toda sexta às 10h rodar curadoria da playlist e triagem de artistas",
+        dod: "Automação recorrente criada e ativa."
+      },
 
-      // EM ANDAMENTO / AGORA
-      { id: "c10", status: "doing", cat: "spotify", owner: "🙋 Você (5s)", title: "Salvar Capa Nova na Playlist do Spotify", desc: "Clicar em Choose photo → afro_house_essencial_cover.jpg → Save no modal aberto no Chrome.", link: "https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" },
-      { id: "c11", status: "doing", cat: "instagram", owner: "🙋 Você", title: "Enviar Zip de Referências Virais de Carrosséis", desc: "Baixar e enviar os posts virais de referência para transformarmos em templates 1080×1350 do nicho Afro House." },
+      // === EM ANDAMENTO ===
+      {
+        id: "SOP-09", status: "doing", cat: "spotify", owner: "Você (5 seg)",
+        title: "Salvar Nova Capa 1:1 na Playlist do Spotify",
+        objective: "Aplicar a arte afro_house_essencial_cover.jpg gerada na playlist Afro House - Essencial.",
+        links: [
+          { label: "Spotify Playlist", url: "https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" },
+          { label: "Trackify (alternativo)", url: "https://trackify.am/tools/playlist-image-maker" }
+        ],
+        steps: [
+          { text: "Gerar capa 1:1 luxo Afro House (664 KB JPEG)", done: true },
+          { text: "Abrir modal Edit details no Chrome", done: true },
+          { text: "Clicar em Choose photo → assets/covers/afro_house_essencial_cover.jpg → Save", done: false }
+        ],
+        trigger: "Manual no Chrome (modal Edit details já aberto)",
+        dod: "Capa nova visível no topo da playlist no Spotify."
+      },
+      {
+        id: "SOP-10", status: "doing", cat: "instagram", owner: "Você",
+        title: "Baixar & Enviar Zip de Referências Virais",
+        objective: "Reunir prints/templates de posts virais para modelar os carrosséis do @afrohousemundo.",
+        links: [
+          { label: "Instagram @afrohousemundo", url: "https://www.instagram.com/afrohousemundo/" }
+        ],
+        steps: [
+          { text: "Selecionar 5–10 carrosséis virais de referência", done: false },
+          { text: "Compactar em .zip e enviar no chat do Antigravity", done: false }
+        ],
+        trigger: "Anexar arquivo .zip no chat",
+        dod: "Referências salvas em references/viral_posts/ prontas para o SOP-11."
+      },
 
-      // A FAZER
-      { id: "c12", status: "todo", cat: "instagram", owner: "🤖 Agente", title: "Criar Templates Replicáveis de Carrosséis", desc: "Modelar estrutura, tipografia e hooks das referências virais + estilos 3D da Máquina de Reels." },
-      { id: "c13", status: "todo", cat: "instagram", owner: "🤖 + 🙋", title: "Produzir 1º Lote Diário (10 posts/dia)", desc: "Mix de Carrosséis virais + Reels originais + Reels de teste/republicação em PT-BR com os charts de Afro House." },
-      { id: "c14", status: "todo", cat: "instagram", owner: "🤖 Agente", title: "Testar Publicação Automática via ig_publish.py", desc: "Subir mídia no Dropbox (?dl=1) e publicar 1 Reel/Carrossel pela API oficial gratuita ($0/mês) para validar o fluxo." },
-      { id: "c15", status: "todo", cat: "tiktok", owner: "🤖 Agente", title: "Replicar Lote de Vídeos no TikTok Studio", desc: "Subir e agendar os melhores Reels/cortes verticais direto no TikTok Studio (@afrohousemundo).", link: "https://www.tiktok.com/tiktokstudio/upload" },
-      { id: "c16", status: "todo", cat: "tiktok", owner: "🤖 Agente", title: "Empacotar & Agendar 1º DJ Mix no YouTube", desc: "Rodar djmix_package.py na tracklist do próximo mix → capítulos, SEO, thumbnail 16:9 e 5 cortes verticais." },
-      { id: "c17", status: "todo", cat: "automacao", owner: "🙋 + 🤖", title: "Ativar Rotina Semanal Automática (/schedule)", desc: "Agendar varredura automática toda sexta (charts Beatport/Traxsource + novos envios no Fillout/Dropbox/Gmail)." }
+      // === CONCLUÍDO ===
+      {
+        id: "SOP-01", status: "done", cat: "conexoes", owner: "Agente + Você",
+        title: "Instagram Graph API Oficial Ativa ($0/mês)",
+        objective: "Conectar publicação direta pela API da Meta sem pagar ferramentas externas.",
+        links: [
+          { label: "Meta Developers App", url: "https://developers.facebook.com/apps/2271970293715738/" }
+        ],
+        steps: [
+          { text: "Criar App Afro House Mundo API (ID 2271970293715738)", done: true },
+          { text: "Vincular @afrohousemundo (IG_USER_ID 17841416491939624)", done: true },
+          { text: "Gerar System-User Token (não expira) e salvar em .env", done: true },
+          { text: "Validar cota oficial: 100 posts / 24h via ig_publish.py verify", done: true }
+        ],
+        trigger: "python3 scripts/ig_publish.py verify",
+        dod: "API respondendo 200 OK com 100 posts/24h liberados."
+      },
+      {
+        id: "SOP-02", status: "done", cat: "conexoes", owner: "Você + Agente",
+        title: "Meta Business Suite + TikTok + YouTube Conectados",
+        objective: "Garantir acesso gratuito nos 3 estúdios nativos no Chrome.",
+        links: [
+          { label: "Meta Planner", url: "https://business.facebook.com/latest/content_calendar?business_id=1413126493544911&asset_id=1340873519110138" },
+          { label: "TikTok Studio", url: "https://www.tiktok.com/tiktokstudio/upload" },
+          { label: "YouTube Studio", url: "https://studio.youtube.com" }
+        ],
+        steps: [
+          { text: "Verificar Meta Business Suite no portfólio Afro House Mundo", done: true },
+          { text: "Verificar TikTok Studio como @afrohousemundo", done: true },
+          { text: "Verificar YouTube Studio (afrohousemundo@gmail.com no seletor)", done: true }
+        ],
+        trigger: "Sessões autenticadas no Chrome",
+        dod: "Todos os 3 estúdios acessíveis sem bloqueio."
+      },
+      {
+        id: "SOP-03", status: "done", cat: "conexoes", owner: "Agente",
+        title: "Fillout/Zite + Dropbox + Gmail Conectados",
+        objective: "Conectar todos os canais de entrada de artistas, eventos e parcerias.",
+        links: [
+          { label: "Fillout Kit", url: "https://kit-de-lancamento.fillout.com/t/8NHz7W7Xjqus" },
+          { label: "Zite Eventos", url: "https://quero-divulgar-meu-evento.zite.so/" },
+          { label: "Dropbox Envios", url: "https://www.dropbox.com/request/n379i60qof2fhrugn3o8" },
+          { label: "WhatsApp Parcerias", url: "https://api.whatsapp.com/send/?phone=5562981606557&text=Tem+interesse+em+fazer+uma+parceria%3F+Vamos+conversar%21+Clique+aqui+e+entre+em+contato.&type=phone_number&app_absent=0" }
+        ],
+        steps: [
+          { text: "Validar API Fillout/Zite (form 8NHz7W7Xjqus)", done: true },
+          { text: "Validar Dropbox MCP (File Request n379i60qof2fhrugn3o8)", done: true },
+          { text: "Validar Gmail & Google Drive (afrohousemundo@gmail.com)", done: true }
+        ],
+        trigger: "python3 scripts/fillout_submissions.py submissions",
+        dod: "3 canais respondendo sem erros."
+      },
+      {
+        id: "SOP-04", status: "done", cat: "spotify", owner: "Agente",
+        title: "Curadoria Spotify — 10 Faixas Adicionadas (Total: 20)",
+        objective: "Atualizar Afro House - Essencial sem precisar de Spotify Premium.",
+        links: [
+          { label: "Spotify Playlist", url: "https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" },
+          { label: "Beatport Afro House", url: "https://www.beatport.com/chart/best-new-afro-house-november-2026/907584" },
+          { label: "Beatport Amapiano", url: "https://www.beatport.com/chart/best-new-amapiano-november-2026/907285" },
+          { label: "Traxsource Top", url: "https://www.traxsource.com/genre/27/afro-house/top" }
+        ],
+        steps: [
+          { text: "Extrair 25 faixas novas do Beatport (Afro House + Amapiano) e Traxsource", done: true },
+          { text: "Salvar snapshot em data/latest_charts.json", done: true },
+          { text: "Adicionar 10/10 faixas aprovadas no Spotify via Chrome", done: true }
+        ],
+        trigger: "Rodar curadoria semanal da playlist",
+        dod: "Playlist atualizada para 20 músicas (1h 46m)."
+      },
+      {
+        id: "SOP-05", status: "done", cat: "spotify", owner: "Agente",
+        title: "Pipeline DJ Mix Packager Criado",
+        objective: "Automatizar embalagem de DJ Mixes para YouTube + cortes verticais.",
+        links: [
+          { label: "YouTube Studio", url: "https://studio.youtube.com" }
+        ],
+        steps: [
+          { text: "Criar skill .agents/skills/afrohouse-djmix-packager/SKILL.md", done: true },
+          { text: "Criar CLI scripts/djmix_package.py (capítulos, SEO, tags, 5 cortes FFmpeg)", done: true }
+        ],
+        trigger: "python3 scripts/djmix_package.py --title '...' --tracklist ...",
+        dod: "Skill e script testados e prontos."
+      },
+      {
+        id: "SOP-06", status: "done", cat: "captacao", owner: "Agente",
+        title: "Primeira Triagem de Artistas & E-mails Concluída",
+        objective: "Consolidar todos os pedidos de divulgação em data/submissions_tracker.json.",
+        links: [
+          { label: "Fillout Kit", url: "https://kit-de-lancamento.fillout.com/t/8NHz7W7Xjqus" },
+          { label: "Dropbox Envios", url: "https://www.dropbox.com/request/n379i60qof2fhrugn3o8" }
+        ],
+        steps: [
+          { text: "Checar Fillout (0 novas), Dropbox (0 arquivos) e Gmail (0 pendentes)", done: true },
+          { text: "Inicializar data/submissions_tracker.json", done: true }
+        ],
+        trigger: "Checar novos envios de artistas e e-mails",
+        dod: "Tracker criado e zerado."
+      },
+      {
+        id: "SOP-07", status: "done", cat: "instagram", owner: "Agente",
+        title: "Máquina de Reels 3D Instalada & Configurada",
+        objective: "Deixar o motor de vídeos 3D e animações pronto para @afrohousemundo.",
+        links: [],
+        steps: [
+          { text: "Salvar e extrair 3D_2.0.zip em assets/3d-animation-kit/", done: true },
+          { text: "Configurar perfil.md (@afrohousemundo, #F59E0B, cinema-3d)", done: true },
+          { text: "Instalar Python/Chromium/Whisper/FFmpeg e aprovar autoteste", done: true }
+        ],
+        trigger: "Usar Máquina de Reels em assets/3d-animation-kit/extracted/maquina-de-reels/",
+        dod: "Autoteste finalizado com ✅ Máquina pronta."
+      },
+      {
+        id: "SOP-08", status: "done", cat: "automacao", owner: "Agente",
+        title: "4 Agentes Especializados Salvos no Workspace",
+        objective: "Reutilizar todos os fluxos em qualquer conversa futura.",
+        links: [],
+        steps: [
+          { text: "afrohouse-playlist-curator (Beatport/Traxsource → Spotify)", done: true },
+          { text: "afrohouse-intake-manager (Fillout + Dropbox + Gmail)", done: true },
+          { text: "afrohouse-social-scheduler (10x/dia IG API + TikTok + YouTube)", done: true },
+          { text: "afrohouse-djmix-packager (YouTube + 5 cortes verticais)", done: true }
+        ],
+        trigger: "Skills carregadas automaticamente em .agents/skills/",
+        dod: "4 skills ativas no projeto."
+      }
     ];
 
-    const STORAGE_KEY = "afrohouse_kanban_v1";
+    const STORAGE_KEY = "afrohouse_sop_kanban_v2";
     let activeCat = "all";
     let draggedId = null;
 
@@ -558,100 +951,177 @@
     }
 
     let cards = loadCards();
-
-    function saveCards() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
-    }
+    function saveCards() { localStorage.setItem(STORAGE_KEY, JSON.stringify(cards)); }
 
     function moveCard(id, newStatus) {
-      const card = cards.find(c => c.id === id);
-      if (!card) return;
-      card.status = newStatus;
+      const c = cards.find(x => x.id === id);
+      if (!c) return;
+      c.status = newStatus;
       saveCards();
       render();
     }
 
+    function openSop(id) {
+      const c = cards.find(x => x.id === id);
+      if (!c) return;
+      const box = document.getElementById("sop-content");
+
+      const linksHtml = (c.links && c.links.length)
+        ? `<div class="sop-section"><h4>Links & Ferramentas</h4><div class="sop-links">${c.links.map(l => `<a href="${l.url}" target="_blank">${l.label} ↗</a>`).join("")}</div></div>`
+        : "";
+
+      const stepsHtml = (c.steps || []).map((s, idx) => `
+        <li class="sop-step ${s.done ? "checked" : ""}">
+          <input type="checkbox" ${s.done ? "checked" : ""} data-step="${idx}" />
+          <span>${s.text}</span>
+        </li>
+      `).join("");
+
+      box.innerHTML = `
+        <div class="sop-head">
+          <div>
+            <span class="sop-id">${c.id} • ${CAT_LABELS[c.cat] || c.cat} • Responsável: ${c.owner || "—"}</span>
+            <h2>${c.title}</h2>
+          </div>
+          <button class="btn" id="close-sop">✕</button>
+        </div>
+
+        <div class="sop-meta-row">
+          <select id="sop-status">
+            <option value="todo" ${c.status === "todo" ? "selected" : ""}>📋 A Fazer</option>
+            <option value="doing" ${c.status === "doing" ? "selected" : ""}>⚡ Em Andamento</option>
+            <option value="done" ${c.status === "done" ? "selected" : ""}>✅ Concluído</option>
+          </select>
+        </div>
+
+        <div class="sop-section">
+          <h4>Objective (Objetivo)</h4>
+          <p>${c.objective || "—"}</p>
+        </div>
+
+        ${linksHtml}
+
+        <div class="sop-section">
+          <h4>Step-by-Step SOP (Passo a Passo)</h4>
+          <ul class="sop-steps">${stepsHtml || "<li class='sop-step'><span>Sem passos cadastrados.</span></li>"}</ul>
+        </div>
+
+        ${c.trigger ? `
+        <div class="sop-section">
+          <h4>Trigger / Comando do Agente</h4>
+          <div class="code-box">
+            <span id="cmd-text">${c.trigger}</span>
+            <button class="mini-btn" id="copy-cmd">Copiar</button>
+          </div>
+        </div>` : ""}
+
+        ${c.dod ? `
+        <div class="sop-section">
+          <h4>Definition of Done (Critério de Conclusão)</h4>
+          <p>${c.dod}</p>
+        </div>` : ""}
+      `;
+
+      document.getElementById("sop-overlay").classList.add("open");
+      document.getElementById("close-sop").addEventListener("click", () => {
+        document.getElementById("sop-overlay").classList.remove("open");
+      });
+      document.getElementById("sop-status").addEventListener("change", (e) => {
+        moveCard(c.id, e.target.value);
+      });
+      box.querySelectorAll("input[data-step]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const idx = Number(cb.dataset.step);
+          c.steps[idx].done = cb.checked;
+          cb.closest(".sop-step").classList.toggle("checked", cb.checked);
+          saveCards();
+          render();
+        });
+      });
+      const copyBtn = document.getElementById("copy-cmd");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          navigator.clipboard.writeText(c.trigger);
+          copyBtn.textContent = "Copiado!";
+          setTimeout(() => copyBtn.textContent = "Copiar", 1200);
+        });
+      }
+    }
+
     function render() {
       const cols = {
-        done: document.getElementById("col-done"),
+        todo: document.getElementById("col-todo"),
         doing: document.getElementById("col-doing"),
-        todo: document.getElementById("col-todo")
+        done: document.getElementById("col-done")
       };
       Object.values(cols).forEach(el => el.innerHTML = "");
 
-      const counts = { done: 0, doing: 0, todo: 0 };
-      const totals = { done: 0, doing: 0, todo: 0 };
+      const counts = { todo: 0, doing: 0, done: 0 };
+      let totalDone = 0;
 
       cards.forEach(c => {
-        totals[c.status]++;
+        if (c.status === "done") totalDone++;
         if (activeCat !== "all" && c.cat !== activeCat) return;
         counts[c.status]++;
+
+        const steps = c.steps || [];
+        const stepsDone = steps.filter(s => s.done).length;
 
         const el = document.createElement("article");
         el.className = "card";
         el.draggable = true;
-        el.dataset.id = c.id;
 
-        el.addEventListener("dragstart", () => {
-          draggedId = c.id;
-          el.classList.add("dragging");
-        });
-        el.addEventListener("dragend", () => {
-          draggedId = null;
-          el.classList.remove("dragging");
+        el.addEventListener("dragstart", () => { draggedId = c.id; el.classList.add("dragging"); });
+        el.addEventListener("dragend", () => { draggedId = null; el.classList.remove("dragging"); });
+        el.addEventListener("click", (e) => {
+          if (e.target.closest("button") || e.target.closest("a")) return;
+          openSop(c.id);
         });
 
-        const prevStatus = c.status === "todo" ? "doing" : c.status === "doing" ? "done" : null;
-        const nextStatus = c.status === "done" ? "doing" : c.status === "doing" ? "todo" : null;
+        const prev = c.status === "done" ? "doing" : c.status === "doing" ? "todo" : null;
+        const next = c.status === "todo" ? "doing" : c.status === "doing" ? "done" : null;
 
         el.innerHTML = `
-          <div class="card-meta">
-            <span class="cat-pill cat-${c.cat}">${CAT_LABELS[c.cat] || c.cat}</span>
-            <span class="owner-tag">${c.owner || ""}</span>
+          <div class="card-top">
+            <span class="sop-id">${c.id}</span>
+            <span class="cat-tag cat-${c.cat}">${CAT_LABELS[c.cat] || c.cat}</span>
           </div>
           <div class="card-title">${c.title}</div>
-          <div class="card-desc">${c.desc || ""}</div>
-          <div class="card-footer">
-            ${c.link ? `<a class="card-link" href="${c.link}" target="_blank">Abrir ↗</a>` : `<span></span>`}
-            <div class="move-btns">
-              ${prevStatus ? `<button class="move-btn" title="Mover para esquerda">←</button>` : ""}
-              ${nextStatus ? `<button class="move-btn" title="Mover para direita">→</button>` : ""}
+          <div class="card-summary">${c.objective || ""}</div>
+          <div class="card-bottom">
+            <div class="card-badges">
+              <span>☑ ${stepsDone}/${steps.length}</span>
+              ${(c.links && c.links.length) ? `<span>🔗 ${c.links.length}</span>` : ""}
+              <span>${c.owner || ""}</span>
+            </div>
+            <div class="move-group">
+              ${prev ? `<button class="mini-btn" data-move="${prev}" title="Mover à esquerda">←</button>` : ""}
+              ${next ? `<button class="mini-btn" data-move="${next}" title="Mover à direita">→</button>` : ""}
             </div>
           </div>
         `;
 
-        const btns = el.querySelectorAll(".move-btn");
-        if (prevStatus && nextStatus) {
-          btns[0].addEventListener("click", () => moveCard(c.id, prevStatus));
-          btns[1].addEventListener("click", () => moveCard(c.id, nextStatus));
-        } else if (prevStatus) {
-          btns[0].addEventListener("click", () => moveCard(c.id, prevStatus));
-        } else if (nextStatus) {
-          btns[0].addEventListener("click", () => moveCard(c.id, nextStatus));
-        }
+        el.querySelectorAll("[data-move]").forEach(b => {
+          b.addEventListener("click", (e) => {
+            e.stopPropagation();
+            moveCard(c.id, b.dataset.move);
+          });
+        });
 
         cols[c.status].appendChild(el);
       });
 
-      document.getElementById("count-done").textContent = counts.done;
-      document.getElementById("count-doing").textContent = counts.doing;
       document.getElementById("count-todo").textContent = counts.todo;
+      document.getElementById("count-doing").textContent = counts.doing;
+      document.getElementById("count-done").textContent = counts.done;
 
-      const allCount = cards.length || 1;
-      const pct = Math.round((totals.done / allCount) * 100);
-      document.getElementById("kpi-done").textContent = totals.done;
-      document.getElementById("kpi-doing").textContent = totals.doing;
-      document.getElementById("kpi-todo").textContent = totals.todo;
-      document.getElementById("kpi-pct").textContent = pct + "%";
-      document.getElementById("bar-fill").style.width = pct + "%";
+      const pct = Math.round((totalDone / (cards.length || 1)) * 100);
+      document.getElementById("progress-pill").textContent = `${pct}% • ${totalDone}/${cards.length} feitos`;
     }
 
-    // Column drag & drop
-    document.querySelectorAll(".column").forEach(col => {
-      col.addEventListener("dragover", e => {
-        e.preventDefault();
-        col.classList.add("drag-over");
-      });
+    // Drag & drop columns
+    document.querySelectorAll(".col").forEach(col => {
+      col.addEventListener("dragover", e => { e.preventDefault(); col.classList.add("drag-over"); });
       col.addEventListener("dragleave", () => col.classList.remove("drag-over"));
       col.addEventListener("drop", e => {
         e.preventDefault();
@@ -660,35 +1130,53 @@
       });
     });
 
-    // Filters
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCat = btn.dataset.cat;
+    // Category tabs
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeCat = tab.dataset.cat;
         render();
       });
     });
 
-    // Modal
-    const modal = document.getElementById("modal");
-    document.getElementById("open-modal").addEventListener("click", () => modal.classList.add("open"));
-    document.getElementById("close-modal").addEventListener("click", () => modal.classList.remove("open"));
-    document.getElementById("save-card").addEventListener("click", () => {
-      const title = document.getElementById("f-title").value.trim();
+    // Links drawer
+    document.getElementById("toggle-links").addEventListener("click", () => {
+      document.getElementById("links-panel").classList.toggle("open");
+    });
+
+    // Close overlays on backdrop click
+    document.getElementById("sop-overlay").addEventListener("click", (e) => {
+      if (e.target.id === "sop-overlay") e.target.classList.remove("open");
+    });
+
+    // New card modal
+    const newOv = document.getElementById("new-overlay");
+    document.getElementById("open-new").addEventListener("click", () => newOv.classList.add("open"));
+    document.getElementById("close-new").addEventListener("click", () => newOv.classList.remove("open"));
+    document.getElementById("cancel-new").addEventListener("click", () => newOv.classList.remove("open"));
+    document.getElementById("save-new").addEventListener("click", () => {
+      const title = document.getElementById("n-title").value.trim();
       if (!title) return;
+      const rawSteps = document.getElementById("n-steps").value.split("\n").map(s => s.trim()).filter(Boolean);
+      const nextNum = cards.length + 1;
       cards.unshift({
-        id: "c-" + Date.now(),
+        id: "SOP-" + String(nextNum).padStart(2, "0"),
         title,
-        cat: document.getElementById("f-cat").value,
-        status: document.getElementById("f-status").value,
-        desc: document.getElementById("f-desc").value.trim(),
-        owner: "🙋 Novo"
+        cat: document.getElementById("n-cat").value,
+        status: document.getElementById("n-status").value,
+        owner: "Você",
+        objective: document.getElementById("n-obj").value.trim(),
+        links: [],
+        steps: rawSteps.map(text => ({ text, done: false })),
+        trigger: "",
+        dod: ""
       });
       saveCards();
-      document.getElementById("f-title").value = "";
-      document.getElementById("f-desc").value = "";
-      modal.classList.remove("open");
+      document.getElementById("n-title").value = "";
+      document.getElementById("n-obj").value = "";
+      document.getElementById("n-steps").value = "";
+      newOv.classList.remove("open");
       render();
     });
 
