@@ -665,7 +665,7 @@
     </div>
 
     <div class="top-actions">
-      <button class="btn" id="toggle-links">🔗 Central de Links (28)</button>
+      <button class="btn" id="toggle-links">🔗 Central de Links (34)</button>
       <button class="btn btn-primary" id="open-new">+ Novo SOP</button>
       <button class="btn" id="reset-btn" title="Restaurar padrão">↺</button>
       <button class="btn" id="lock-btn" title="Bloquear">🔒</button>
@@ -730,8 +730,20 @@
         </ul>
       </div>
       <div class="link-group">
+        <h3>📰 Site, Newsletter IA &amp; Monetização</h3>
+        <ul>
+          <li><a href="https://hpanel.hostinger.com/websites" target="_blank">🖥️ Hostinger hPanel (Domínio &amp; Site) ↗</a></li>
+          <li><a href="https://search.google.com/search-console" target="_blank">🔎 Google Search Console (SEO) ↗</a></li>
+          <li><a href="https://adsense.google.com/start/" target="_blank">💸 Google AdSense ↗</a></li>
+          <li><a href="https://www.beehiiv.com/?via=eric-lam" target="_blank">✉️ Beehiiv — Newsletter com IA ↗</a></li>
+          <li><a href="https://sparkloop.app/" target="_blank">⚡ SparkLoop — Crescimento &amp; Patrocínio ↗</a></li>
+          <li><a href="https://moodboard.beehiiv.com/p/an-ai-stack-for-designing-your-brand" target="_blank">🧠 Guia AI Brand Stack (Beehiiv) ↗</a></li>
+        </ul>
+      </div>
+      <div class="link-group">
         <h3>⏸️ Pausados / Opcionais</h3>
         <ul>
+          <li><a class="link-muted" href="https://www.sanity.io/login/sign-up?origin=https%3A%2F%2Fwww.sanity.io%2Fget-started%3Fref%3Dpricing-free" target="_blank">🗂️ Sanity CMS (Opcional futuro) ↗</a></li>
           <li><a class="link-muted" href="https://maquina.brandsdecoded.com.br/#/studio/gra1qKv0igrc2vajAgbb/0" target="_blank">🎨 BrandsDecoded Studio ↗</a></li>
           <li><a class="link-muted" href="https://app.metricool.com/planner/calendar?blogId=7989598&userId=6270372" target="_blank">📊 Metricool Planner ↗</a></li>
         </ul>
@@ -975,10 +987,10 @@
           { label: "✨ Mini Media Kit", url: "partners.html" }
         ],
         steps: [
-          { icon: "📁", who: "👤 Você", text: "Enviar/arrastar a pasta I.D+LOGO.AHM (ou novo caminho)", detail: "A pasta @🦁1. AHM-[HQ] não estava mais no Desktop na última leitura — basta enviar o novo caminho ou ZIP no chat.", done: false },
-          { icon: "🎨", who: "🤖 Agente", text: "Salvar em assets/brandkit/ e registrar cores/fontes/logos na memória", detail: "Atualiza scripts/generate_carousel.py, partners.html e website/index.html com o logo oficial.", done: false }
+          { icon: "📁", who: "👤 Você", text: "Soltar o ZIP/pasta I.D+LOGO.AHM em assets/brandkit/drop_zip_here/", detail: "Novo caminho criado no projeto: AntiGravity/assets/brandkit/drop_zip_here/ (ou arraste o ZIP direto no chat).", done: false },
+          { icon: "🎨", who: "🤖 Agente", text: "Extrair, catalogar e aplicar logos/paleta oficial em tudo", detail: "Atualiza scripts/generate_carousel.py, partners.html, website/index.html e Beehiiv com o logo oficial.", done: false }
         ],
-        trigger: "Enviar pasta/ZIP I.D+LOGO.AHM no chat para salvar em assets/brandkit/",
+        trigger: "Colocar ZIP em assets/brandkit/drop_zip_here/ e avisar o Agente",
         dod: "Logos e paleta oficial salvos em assets/brandkit/ e aplicados nos templates."
       },
       {
@@ -1068,22 +1080,45 @@
         dod: "DJ Mix + 5 Shorts agendados."
       },
       {
-        id: "SOP-17", status: "todo", cat: "automacao", mode: "agent", format: "Site SEO + Ads", schedule: "Domínio Pronto",
-        cover: { bg: "linear-gradient(155deg,#e0531f,#111111)", badge: "DOMÍNIO OK", icon: "🌐", label: "AFROHOUSEMUNDO.COM.BR" },
-        title: "Publicar Portal SEO + Ad Sales no Domínio afrohousemundo.com.br",
-        objective: "Domínio afrohousemundo.com.br já garantido! Evoluir website/index.html com artigos SEO das 45 sub-pautas V6, Radar de Notícias e slots Partner conectados ao partners.html.",
+        id: "SOP-17", status: "todo", cat: "automacao", mode: "agent", format: "Site SEO + AdSense", schedule: "Hostinger + SEO",
+        cover: { img: "covers/okayafrica_ref.jpg" },
+        title: "Portal SEO afrohousemundo.com.br (Hostinger + Search Console + AdSense)",
+        objective: "Publicar portal editorial estilo OkayAfrica (grid 3 colunas + barra de newsletter) no domínio afrohousemundo.com.br via Hostinger, transformar cada carrossel IG em matéria SEO e monetizar com AdSense + slots Partner.",
         links: [
+          { label: "🖥️ Hostinger hPanel", url: "https://hpanel.hostinger.com/websites" },
           { label: "🌐 afrohousemundo.com.br", url: "https://afrohousemundo.com.br/" },
-          { label: "🧪 Preview Draft do Site", url: "site-draft.html" },
-          { label: "✨ Funil Pré-Qualificação", url: "partners.html" }
+          { label: "🔎 Search Console", url: "https://search.google.com/search-console" },
+          { label: "💸 Google AdSense", url: "https://adsense.google.com/start/" },
+          { label: "🧪 Preview Draft", url: "site-draft.html" }
         ],
         steps: [
-          { icon: "📰", who: "🤖 Agente", text: "Estruturar páginas SEO (Artigos, Chart Room, New Mundo Friday, Passport)", detail: "Usa as 45 sub-pautas fact-checked V6 + notícias do Radar com schema markup PT-BR/EN.", done: false },
-          { icon: "💰", who: "🤖 Agente", text: "Integrar slots comerciais identificados (Sponsored Post, Pinned, Banner, Newsletter)", detail: "Todos os CTAs de 'Anuncie / Partner' direcionam para o funil de pré-qualificação partners.html.", done: false },
-          { icon: "🚀", who: "🤖 Agente", text: "Conectar DNS do domínio afrohousemundo.com.br ($0/mês)", detail: "Deploy gratuito no Cloudflare Pages ou Vercel com SSL automático.", done: false }
+          { icon: "🖥️", who: "👤 Você", text: "Confirmar stack no Hostinger hPanel (WordPress vs HTML estático) + SSL ativo", detail: "Define como automatizamos o upload dos artigos SEO para o servidor.", done: false },
+          { icon: "📰", who: "🤖 Agente", text: "Criar páginas obrigatórias (Sobre, Contato, Privacidade) + grid estilo OkayAfrica", detail: "Referência visual salva em references/website/okayafrica_music_grid_ref.jpg com barra de captura Beehiiv no rodapé.", done: false },
+          { icon: "🔎", who: "🤖 Agente", text: "Configurar Google Search Console (DNS TXT + sitemap.xml) & fluxo IG → Blog", detail: "Cada carrossel vira artigo completo (texto + WebP + alt + links internos) com CTA 'leia na bio'.", done: false },
+          { icon: "💸", who: "🤖 Agente", text: "Publicar 15–20 artigos originais V6 → solicitar Google AdSense + ads.txt", detail: "Rascunhos com IA + curadoria real AfroHouseMundo (evita reprovação por conteúdo genérico).", done: false }
         ],
-        trigger: "Evoluir website/index.html para deploy no domínio afrohousemundo.com.br",
-        dod: "Portal SEO + slots Partner ao vivo em https://afrohousemundo.com.br/."
+        trigger: "Construir portal estilo OkayAfrica + primeiros artigos SEO para Hostinger",
+        dod: "Portal afrohousemundo.com.br no ar com Search Console, 15–20 artigos SEO e AdSense solicitado."
+      },
+      {
+        id: "SOP-23", status: "todo", cat: "automacao", mode: "agent", format: "Newsletter IA", schedule: "Semanal • Beehiiv",
+        cover: { bg: "linear-gradient(155deg,#16a34a,#052e16)", badge: "BEEHIIV IA", icon: "✉️", label: "NEWSLETTER + $$$" },
+        title: "Criar Newsletter com IA (Beehiiv Gratuito → Pago + SparkLoop & Afiliados)",
+        objective: "Lançar newsletter semanal AfroHouseMundo com apoio de IA + curadoria editorial V6 no Beehiiv, conectar formulário no site e monetizar via SparkLoop, afiliados sinalizados (CONAR) e assinatura paga.",
+        links: [
+          { label: "✉️ Criar conta Beehiiv", url: "https://www.beehiiv.com/?via=eric-lam" },
+          { label: "⚡ SparkLoop", url: "https://sparkloop.app/" },
+          { label: "▶️ Tutorial Beehiiv 1", url: "https://www.youtube.com/watch?v=n8XYlLZKiZM" },
+          { label: "▶️ Crescimento", url: "https://www.youtube.com/watch?v=fuuq9AFdBwU" },
+          { label: "▶️ Afiliados & IA", url: "https://www.youtube.com/watch?v=YyaVW1T1fdg" }
+        ],
+        steps: [
+          { icon: "⚙️", who: "👤 Você", text: "Criar publicação no Beehiiv (nome, logo do Brandkit e paleta oficial)", detail: "Começar gratuita com cadência semanal fixa; embedar o formulário na landing afrohousemundo.com.br.", done: false },
+          { icon: "🤖", who: "🤖 Agente", text: "Montar pipeline semanal de IA (Radar de Notícias + Charts + Lançamentos → Edição Beehiiv)", detail: "Gera rascunho semanal pronto em PT-BR/EN com revisão humana antes do disparo.", done: false },
+          { icon: "💰", who: "🤖 Agente", text: "Ativar SparkLoop + Links de Afiliado (DJ gear, fones, ingressos) + Tier Pago", detail: "Sinalizar toda publicidade/afiliado (CONAR) e ligar assinatura paga no Beehiiv após consolidar a base.", done: false }
+        ],
+        trigger: "Gerar estrutura e 1ª edição da Newsletter AfroHouseMundo para Beehiiv",
+        dod: "Newsletter Beehiiv ativa no site com 1ª edição pronta e trilha de monetização configurada."
       },
       {
         id: "SOP-16", status: "todo", cat: "automacao", mode: "agent", format: "Cron Semanal", schedule: "Sexta • 10:00",
@@ -1265,7 +1300,7 @@
       }
     ];
 
-    const STORE_CARDS = "afrohouse_sop_kanban_v8";
+    const STORE_CARDS = "afrohouse_sop_kanban_v9";
     const STORE_APPR = "afrohouse_approvals_v5";
     let activeCat = "all";
     let draggedId = null;
