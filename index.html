@@ -199,18 +199,10 @@
     .btn-green { background: rgba(34,197,94,.18); border-color: rgba(34,197,94,.45); color: #4ade80; }
 
     /* REEL 3D + CAROUSELS */
-    .reel-box {
-      background: var(--surface);
-      border: 1px solid rgba(245,158,11,.38);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: grid;
-      grid-template-columns: 210px 1fr;
-      gap: 18px;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-    .reel-box video { width: 100%; aspect-ratio: 9/16; border-radius: 10px; background: #000; border: 1px solid var(--border); }
+    .reel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .reel-card-v2 { background: var(--surface); border: 1px solid rgba(245,158,11,.35); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .reel-card-v2.approved { border-color: rgba(34,197,94,.6); }
+    .reel-card-v2 video { width: 100%; aspect-ratio: 9/16; border-radius: 10px; background: #000; border: 1px solid var(--border); }
     @media (max-width: 700px) { .reel-box { grid-template-columns: 1fr; } .task-row { grid-template-columns: 36px 1fr; } }
 
     .cap-box {
@@ -342,7 +334,7 @@
 
     <nav class="nav">
       <a href="#proximas" class="active"><span>🎯 Próximas Tarefas</span><span class="nav-badge">5</span></a>
-      <a href="#previas"><span>🎨 Prévias &amp; Aprovar</span><span class="nav-badge">5 peças</span></a>
+      <a href="#previas"><span>🎨 Lote Diário (5+5)</span><span class="nav-badge">10 peças</span></a>
       <a href="#radar"><span>📡 Radar de Notícias</span><span class="nav-badge green">Ao Vivo</span></a>
       <a href="#links"><span>🔗 Todos os Links</span><span class="nav-badge">34</span></a>
       <a href="#concluidos"><span>✅ Já Concluído</span><span class="nav-badge green">13</span></a>
@@ -436,34 +428,19 @@
       </div>
     </section>
 
-    <!-- 2. PRÉVIAS & APROVAÇÃO (REEL 3D + 4 CARROSSÉIS EM 1 SÓ LUGAR) -->
+    <!-- 2. LOTE DIÁRIO COMPLETO (5 VÍDEOS 3D NARRADOS + 5 CARROSSÉIS = 10 POSTS/DIA) -->
     <section class="sec" id="previas">
       <div class="sec-head">
         <div>
-          <h2>🎨 Prévias &amp; Aprovação (1º Lote Pronto com Logo Oficial)</h2>
-          <p>Passe os slides direto aqui e clique em <strong>✅ Aprovar</strong> no que você quer publicar primeiro.</p>
+          <h2>🎨 Lote Diário Completo — 5 Reels 3D (Narração + SFX + CTA) + 5 Carrosséis</h2>
+          <p>Clique no play para ouvir a narração PT-BR + sound design de cada Reel 3D, passe os slides dos 5 carrosséis e aprove o que vai ao ar.</p>
         </div>
       </div>
 
-      <!-- 1st Real 3D Reel -->
-      <div class="reel-box">
-        <video src="previews/reels/reel_01_afro_monolith_3d.mp4" controls autoplay muted loop playsinline></video>
-        <div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-            <span class="pill gold">🎬 1º REEL 3D REAL (Three.js 1080×1920)</span>
-            <span class="pill green">🟢 CTA PRONTO: Playlist Spotify</span>
-          </div>
-          <h3 style="font-size:17px;">Afro House - Essencial (Teaser Monolith 3D)</h3>
-          <div class="cap-box">🌍 20 faixas que definem o som do Afro House agora — curadoria semanal atualizada com Beatport &amp; Traxsource.
+      <h3 style="font-size:15px; color:var(--gold); margin-bottom:12px;">🎬 5 Vídeos 3D Narrados (Narração Neural PT-BR + SFX + Groove 120 BPM + CTA Final)</h3>
+      <div class="reel-grid" id="reel-grid"></div>
 
-🎧 Ouça a playlist oficial "Afro House - Essencial" no link da bio e salva esse Reel pro seu próximo set!
-
-#afrohouse #afrohousemusic #afrohousemundo #amapiano #electronicmusic</div>
-          <button class="btn btn-gold" id="approve-reel" onclick="toggleApprove('reel-01')">✅ Aprovar Reel 3D para Publicar</button>
-        </div>
-      </div>
-
-      <!-- 4 Complete 6-Slide Carousels -->
+      <h3 style="font-size:15px; color:var(--gold); margin:18px 0 12px;">🖼️ 5 Carrosséis Completos (6 Slides + Logo Oficial + CTA)</h3>
       <div class="car-grid" id="car-grid"></div>
 
       <!-- Clean Collapsible Reference Drawers (Closed by default = Zero Clutter!) -->
@@ -603,10 +580,18 @@
   </main>
 
   <script>
+    const REELS = [
+      { id: "reel-01", title: "01. Afro House Essencial (20 Faixas)", style: "Monolith 3D", cta: "🟢 PRONTO • CTA Spotify", video: "previews/reels_batch_01/reel_01_playlist_essencial.mp4" },
+      { id: "reel-02", title: "02. 5 Tracks pro Seu Set (120–122 BPM)", style: "Tracklist 3D", cta: "🟢 PRONTO • CTA Comente AFRO", video: "previews/reels_batch_01/reel_02_top5_tracklist.mp4" },
+      { id: "reel-03", title: "03. O Boom de +778% do Afro House", style: "Globe Data 3D", cta: "🟢 PRONTO • CTA Salvar/Enviar", video: "previews/reels_batch_01/reel_03_boom_778.mp4" },
+      { id: "reel-04", title: "04. Tomorrowland Palco Melodia", style: "Monolith 3D", cta: "🟢 PRONTO • CTA Comentar", video: "previews/reels_batch_01/reel_04_tomorrowland_melodia.mp4" },
+      { id: "reel-05", title: "05. É DJ ou Produtor? Envie Sua Track", style: "Globe Data 3D", cta: "🟢 PRONTO • CTA Parcerias", video: "previews/reels_batch_01/reel_05_envie_sua_musica.mp4" }
+    ];
+
     const CAROUSELS = [
       {
         id: "car-01",
-        title: "Black Coffee: De Durban ao Topo do Afro House",
+        title: "01. Black Coffee: De Durban ao Topo",
         ctaStatus: "🟢 PRONTO • CTA Spotify",
         ctaOk: true,
         slides: [
@@ -620,7 +605,7 @@
       },
       {
         id: "car-02",
-        title: "Alemanha #1 + Boom de +778% do Afro House",
+        title: "02. Alemanha #1 + Boom de +778%",
         ctaStatus: "🟢 PRONTO • CTA Comente AFRO",
         ctaOk: true,
         slides: [
@@ -633,8 +618,22 @@
         ]
       },
       {
+        id: "car-05",
+        title: "03. Envie Sua Música ou Evento",
+        ctaStatus: "🟢 PRONTO • CTA Parcerias/Fillout",
+        ctaOk: true,
+        slides: [
+          "previews/full_05_partner_intake/slide_01.jpg",
+          "previews/full_05_partner_intake/slide_02.jpg",
+          "previews/full_05_partner_intake/slide_03.jpg",
+          "previews/full_05_partner_intake/slide_04.jpg",
+          "previews/full_05_partner_intake/slide_05.jpg",
+          "previews/full_05_partner_intake/slide_06.jpg"
+        ]
+      },
+      {
         id: "car-03",
-        title: "África do Sul → Berlim, Ibiza e Brasil",
+        title: "04. África do Sul → Berlim, Ibiza e Brasil",
         ctaStatus: "🟡 REQUER ARTIGO • CTA Blog",
         ctaOk: false,
         slides: [
@@ -648,7 +647,7 @@
       },
       {
         id: "car-04",
-        title: "5 Faixas Obrigatórias pro Seu Set",
+        title: "05. 5 Faixas Obrigatórias pro Seu Set",
         ctaStatus: "🟡 REQUER BEEHIIV • CTA Newsletter",
         ctaOk: false,
         slides: [
@@ -662,8 +661,8 @@
       }
     ];
 
-    const idxMap = { "car-01": 0, "car-02": 0, "car-03": 0, "car-04": 0 };
-    const APPROVED_KEY = "ahm_approved_items_v1";
+    const idxMap = { "car-01": 0, "car-02": 0, "car-03": 0, "car-04": 0, "car-05": 0 };
+    const APPROVED_KEY = "ahm_approved_items_v2";
     let approved = JSON.parse(localStorage.getItem(APPROVED_KEY) || "{}");
 
     window.stepCar = (id, delta) => {
@@ -675,13 +674,32 @@
     window.toggleApprove = (id) => {
       approved[id] = !approved[id];
       localStorage.setItem(APPROVED_KEY, JSON.stringify(approved));
+      renderReels();
       renderCars();
-      const rb = document.getElementById("approve-reel");
-      if (rb) {
-        rb.textContent = approved["reel-01"] ? "✅ Aprovado! Pronto para publicar" : "✅ Aprovar Reel 3D para Publicar";
-        rb.className = approved["reel-01"] ? "btn btn-green" : "btn btn-gold";
-      }
     };
+
+    function renderReels() {
+      const grid = document.getElementById("reel-grid");
+      grid.innerHTML = REELS.map(r => {
+        const isOk = !!approved[r.id];
+        return `
+          <div class="reel-card-v2 ${isOk ? 'approved' : ''}">
+            <div>
+              <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:5px;">
+                <span class="pill gold">${r.style}</span>
+                <span class="pill green">${r.cta}</span>
+              </div>
+              <h4 style="font-size:14px;">${r.title}</h4>
+            </div>
+            <video src="${r.video}" controls preload="metadata" playsinline></video>
+            <div class="car-foot">
+              <span style="font-size:11.5px; color:var(--muted);">🎙️ Narração + SFX + CTA</span>
+              <button class="btn ${isOk ? 'btn-green' : 'btn-gold'}" onclick="toggleApprove('${r.id}')">${isOk ? '✅ Aprovado' : 'Aprovar'}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
 
     function renderCars() {
       const grid = document.getElementById("car-grid");
@@ -726,8 +744,8 @@
       }
     }
 
+    renderReels();
     renderCars();
-    if (approved["reel-01"]) toggleApprove("reel-01") || toggleApprove("reel-01");
     loadRadar();
   </script>
 </body>
