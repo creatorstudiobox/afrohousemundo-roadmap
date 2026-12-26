@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afro House Mundo — Automation Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0a09;
+      --surface: #161311;
+      --surface-2: #1f1b18;
+      --border: rgba(255, 224, 178, 0.12);
+      --text: #faf5ef;
+      --muted: #a89f95;
+      --accent: #f59e0b;
+      --accent-2: #ea580c;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --purple: #c084fc;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(234, 88, 12, 0.18), transparent 60%),
+        radial-gradient(700px 450px at 10% 0%, rgba(245, 158, 11, 0.12), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 28px 18px 80px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, rgba(31, 27, 24, 0.92), rgba(22, 19, 17, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 640px;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-top: 22px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .progress-pct {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .bar-bg {
+      height: 10px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .stat-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    /* Quick Dock */
+    .dock {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .dock a {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dock a:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: var(--surface-2);
+      transform: translateY(-1px);
+    }
+
+    /* Filter Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+    .filter-btn.active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .reset-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+
+    /* Phase Cards */
+    .phase {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .phase-header {
+      padding: 18px 20px;
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .phase-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .phase-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .phase-count {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .task-list {
+      list-style: none;
+    }
+
+    .task {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: background 0.15s ease;
+    }
+
+    .task:last-child { border-bottom: none; }
+    .task:hover { background: rgba(255,255,255,0.02); }
+    .task.hidden { display: none; }
+
+    .task input[type="checkbox"] {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border: 2px solid rgba(255, 224, 178, 0.3);
+      border-radius: 6px;
+      margin-top: 2px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+      background: transparent;
+    }
+
+    .task input[type="checkbox"]:checked {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .task input[type="checkbox"]:checked::after {
+      content: "✓";
+      position: absolute;
+      color: #052e16;
+      font-size: 13px;
+      font-weight: 800;
+      left: 3px;
+      top: -1px;
+    }
+
+    .task-body { flex: 1; min-width: 0; }
+
+    .task-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .task-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .task.done .task-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .owner-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .owner-human {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .owner-agent {
+      background: rgba(56, 189, 248, 0.13);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .task-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .task-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-left: 6px;
+    }
+    .task-link:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-row">
+        <span class="brand-badge">🌍 Afro House Mundo • Automation Hub</span>
+        <span style="font-size:13px; color:var(--muted);">@afrohousemundo • $0/mo Stack</span>
+      </div>
+      <h1>Automation Roadmap & Control Center</h1>
+      <p class="subtitle">
+        Step-by-step operating plan connecting Spotify, Fillout/Zite, Dropbox, Gmail, and free native scheduling across Instagram, TikTok, and YouTube.
+      </p>
+
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="progress-label">Loading progress...</span>
+          <span class="progress-pct" id="progress-pct">0%</span>
+        </div>
+        <div class="bar-bg">
+          <div class="bar-fill" id="bar-fill"></div>
+        </div>
+        <div class="stats-row">
+          <span><span class="stat-dot" style="background:var(--green)"></span><strong id="stat-done">0</strong> completed</span>
+          <span><span class="stat-dot" style="background:#fbbf24"></span><strong id="stat-human">0</strong> remaining need your input</span>
+          <span><span class="stat-dot" style="background:#7dd3fc"></span><strong id="stat-agent">0</strong> remaining agent-driven</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="dock" aria-label="Quick Links">
+      <a href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank">🎵 Spotify Playlist</a>
+      <a href="https://www.instagram.com/afrohousemundo/" target="_blank">📸 Instagram</a>
+      <a href="https://www.tiktok.com/@afrohousemundo" target="_blank">🎬 TikTok</a>
+      <a href="https://business.facebook.com/latest/home" target="_blank">📅 Meta Business Suite</a>
+      <a href="https://www.tiktok.com/tiktokstudio" target="_blank">⚡ TikTok Studio</a>
+      <a href="https://studio.youtube.com" target="_blank">▶️ YouTube Studio</a>
+      <a href="https://kit-de-lancamento.fillout.com/t/8NHz7W7Xjqus" target="_blank">📝 Fillout Kit</a>
+      <a href="https://quero-divulgar-meu-evento.zite.so/" target="_blank">🎟️ Zite Events</a>
+      <a href="https://www.dropbox.com/request/n379i60qof2fhrugn3o8" target="_blank">📦 Dropbox Request</a>
+      <a href="https://www.beatport.com/chart/best-new-afro-house-november-2026/907584" target="_blank">🔥 Beatport Afro House</a>
+      <a href="https://www.traxsource.com/genre/27/afro-house/top" target="_blank">💿 Traxsource Top</a>
+      <a href="https://maquina.brandsdecoded.com.br/#/studio/gra1qKv0igrc2vajAgbb/0" target="_blank">🎨 BrandsDecoded</a>
+    </nav>
+
+    <div class="controls">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All Steps</button>
+        <button class="filter-btn" data-filter="human">🙋 Needs Your Input</button>
+        <button class="filter-btn" data-filter="agent">🤖 Agent Auto</button>
+        <button class="filter-btn" data-filter="pending">⏳ Pending Only</button>
+      </div>
+      <button class="reset-btn" id="reset-btn" title="Reset checkmarks to default state">Reset Progress</button>
+    </div>
+
+    <main id="phases"></main>
+
+    <footer>
+      Afro House Mundo • Built for autonomous curation &amp; $0/mo native publishing • Progress saves automatically in your browser
+    </footer>
+  </div>
+
+  <script>
+    const ROADMAP = [
+      {
+        id: "phase-1",
+        title: "Phase 1 — Connectors & Account Access",
+        tag: "Current Phase",
+        tasks: [
+          {
+            id: "p1-fillout",
+            name: "Fillout / Zite API Connected",
+            owner: "agent",
+            defaultDone: true,
+            desc: "Verified access to published form Kit-de-lançamento (8NHz7W7Xjqus) via api.zite.com/v1/api."
+          },
+          {
+            id: "p1-spotify",
+            name: "Spotify Browser Access Verified",
+            owner: "agent",
+            defaultDone: true,
+            desc: "Logged in as afrohousemundo with full edit access to Afro House - Essencial (no Premium needed)."
+          },
+          {
+            id: "p1-meta",
+            name: "Sign in to Meta Business Suite (Instagram)",
+            owner: "human",
+            defaultDone: false,
+            desc: "Sign in once on business.facebook.com so the agent can schedule Reels, Carousels, Posts & Stories for free.",
+            link: "https://business.facebook.com/latest/home"
+          },
+          {
+            id: "p1-tiktok",
+            name: "Sign in to TikTok Studio",
+            owner: "human",
+            defaultDone: false,
+            desc: "Agent opens TikTok Studio; you sign in once as @afrohousemundo to enable free native scheduling.",
+            link: "https://www.tiktok.com/tiktokstudio"
+          },
+          {
+            id: "p1-youtube",
+            name: "Sign in to YouTube Studio",
+            owner: "human",
+            defaultDone: false,
+            desc: "Agent opens YouTube Studio; you sign in once to schedule Shorts and full Afro House DJ mixes.",
+            link: "https://studio.youtube.com"
+          },
+          {
+            id: "p1-gmail",
+            name: "Connect Gmail Plugin (afrohousemundo@gmail.com)",
+            owner: "human",
+            defaultDone: false,
+            desc: "Install and sign in to the Gmail plugin card in Antigravity to read inquiries and draft replies."
+          },
+          {
+            id: "p1-dropbox",
+            name: "Connect Dropbox Plugin",
+            owner: "human",
+            defaultDone: false,
+            desc: "Install and sign in to the Dropbox plugin card to inspect artist promo kits and audio uploads."
+          },
+          {
+            id: "p1-landing",
+            name: "Publish Roadmap Landing Page Online",
+            owner: "agent",
+            defaultDone: false,
+            desc: "Deploy this page to a free public URL (Vercel, Cloudflare Pages, or GitHub Pages) so you can open it anywhere."
+          }
+        ]
+      },
+      {
+        id: "phase-2",
+        title: "Phase 2 — Playlists + DJ Mixes",
+        tasks: [
+          {
+            id: "p2-charts",
+            name: "Build Beatport & Traxsource Chart Fetcher",
+            owner: "agent",
+            defaultDone: false,
+            desc: "Automatically pull fresh Afro House & Amapiano chart releases every week."
+          },
+          {
+            id: "p2-curate",
+            name: "Weekly Spotify Playlist Curation",
+            owner: "agent",
+            defaultDone: false,
+            desc: "Agent deduplicates & shortlists new tracks → you approve the picks → agent adds them to Afro House - Essencial."
+          },
+          {
+            id: "p2-cover",
+            name: "Playlist Cover Art Automation",
+            owner: "agent",
+            defaultDone: false,
+            desc: "Generate or update cover art via Trackify or local templates for your approval."
+          },
+          {
+            id: "p2-djmix",
+            name: "DJ Mix Packaging (YouTube + Clips)",
+            owner: "agent",
+            defaultDone: false,
+            desc: "Generate timestamps, tracklists, YouTube descriptions, and vertical clip hooks from each mix."
+          }
+        ]
+      },
+      {
+        id: "phase-3",
+        title: "Phase 3 — Artist & Event Submissions Intake",
+        tasks: [
+          {
+            id: "p3-tracker",
+            name: "Unified Submissions Tracker",
+            owner: "agent",
+            defaultDone: false,
+            desc: "Pull Fillout release kits, Zite event promos, Dropbox files, and Gmail messages into one clean tracker."
+          },
+          {
+            id: "p3-replies",
+            name: "PT-BR Triage & Reply Drafts",
+            owner: "agent",
+            defaultDone: false,
+            desc: "Auto-draft approval emails, playlist placement notices, and WhatsApp partnership messages for your OK."
+          }
+        ]
+      },
+      {
+        id: "phase-4",
+        title: "Phase 4 — Editorial Content Creation",
+        tasks: [
+          {
+            id: "p4-pillars",
+            name: "Confirm Weekly Content Pillars & Cadence",
+            owner: "human",
+            defaultDone: false,
+            desc: "Choose your weekly mix (New Releases Radar, Top Charts, Artist Spotlight, Playlist Update, Event Promo)."
+          },
+          {
+            id: "p4-copy",
+            name: "Automated PT-BR Captions & Hashtags",
+            owner: "agent",
+            defaultDone: false,
+            desc: "Agent writes platform-tailored captions, artist tags, and link-in-bio CTAs for your approval."
+          },
+          {
+            id: "p4-visuals",
+            name: "Visual Asset Pipeline (Carousels & Reels)",
+            owner: "agent",
+            defaultDone: false,
+            desc: "Agent prepares templates via BrandsDecoded Studio or local HTML/image generators for your review."
+          }
+        ]
+      },
+      {
+        id: "phase-5",
+        title: "Phase 5 — Free Native Scheduling & Weekly Runs",
+        tasks: [
+          {
+            id: "p5-ig",
+            name: "Batch-Schedule Instagram (Meta Business Suite)",
+            owner: "agent",
+            defaultDone: false,
+            desc: "Agent uploads media, captions & dates natively in Meta Business Suite → you approve final schedule."
+          },
+          {
+            id: "p5-tt",
+            name: "Batch-Schedule TikTok (TikTok Studio)",
+            owner: "agent",
+            defaultDone: false,
+            desc: "Agent uploads vertical videos & schedules up to 10 days ahead in TikTok Studio → you approve."
+          },
+          {
+            id: "p5-yt",
+            name: "Batch-Schedule YouTube (YouTube Studio)",
+            owner: "agent",
+            defaultDone: false,
+            desc: "Agent uploads Shorts & full DJ mixes with titles, chapters & thumbnails → you approve."
+          },
+          {
+            id: "p5-cron",
+            name: "Recurring Weekly Automation (/schedule)",
+            owner: "agent",
+            defaultDone: false,
+            desc: "Set up an automatic weekly run to pull new charts and check fresh artist submissions every week."
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "afrohouse_roadmap_state_v1";
+    let currentFilter = "all";
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && typeof saved === "object") return saved;
+      } catch (_) {}
+      const defaults = {};
+      ROADMAP.forEach(p => p.tasks.forEach(t => { defaults[t.id] = !!t.defaultDone; }));
+      return defaults;
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function render() {
+      const container = document.getElementById("phases");
+      container.innerHTML = "";
+
+      let total = 0, done = 0, remHuman = 0, remAgent = 0;
+
+      ROADMAP.forEach(phase => {
+        let phaseTotal = phase.tasks.length;
+        let phaseDone = 0;
+        let visibleCount = 0;
+
+        const section = document.createElement("section");
+        section.className = "phase";
+
+        const ul = document.createElement("ul");
+        ul.className = "task-list";
+
+        phase.tasks.forEach(task => {
+          const isDone = !!state[task.id];
+          total++;
+          if (isDone) {
+            done++;
+            phaseDone++;
+          } else if (task.owner === "human") {
+            remHuman++;
+          } else {
+            remAgent++;
+          }
+
+          const matchesFilter =
+            currentFilter === "all" ||
+            (currentFilter === "human" && task.owner === "human") ||
+            (currentFilter === "agent" && task.owner === "agent") ||
+            (currentFilter === "pending" && !isDone);
+
+          if (matchesFilter) visibleCount++;
+
+          const li = document.createElement("li");
+          li.className = "task" + (isDone ? " done" : "") + (matchesFilter ? "" : " hidden");
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = isDone;
+          cb.id = task.id;
+          cb.addEventListener("change", () => {
+            state[task.id] = cb.checked;
+            saveState();
+            render();
+          });
+
+          const ownerBadge = task.owner === "human"
+            ? `<span class="owner-pill owner-human">🙋 Needs You</span>`
+            : `<span class="owner-pill owner-agent">🤖 Agent Auto</span>`;
+
+          const linkHtml = task.link
+            ? `<a class="task-link" href="${task.link}" target="_blank">Open ↗</a>`
+            : "";
+
+          const body = document.createElement("div");
+          body.className = "task-body";
+          body.innerHTML = `
+            <div class="task-top">
+              <label class="task-name" for="${task.id}">${task.name}</label>
+              ${ownerBadge}
+              ${linkHtml}
+            </div>
+            <p class="task-desc">${task.desc}</p>
+          `;
+
+          li.appendChild(cb);
+          li.appendChild(body);
+          ul.appendChild(li);
+        });
+
+        if (visibleCount === 0) return;
+
+        const header = document.createElement("div");
+        header.className = "phase-header";
+        header.innerHTML = `
+          <div class="phase-title">
+            <span>${phase.title}</span>
+            ${phase.tag ? `<span class="phase-tag">${phase.tag}</span>` : ""}
+          </div>
+          <span class="phase-count">${phaseDone} / ${phaseTotal} done</span>
+        `;
+
+        section.appendChild(header);
+        section.appendChild(ul);
+        container.appendChild(section);
+      });
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progress-pct").textContent = pct + "%";
+      document.getElementById("progress-label").textContent = `${done} of ${total} steps completed`;
+      document.getElementById("bar-fill").style.width = pct + "%";
+      document.getElementById("stat-done").textContent = done;
+      document.getElementById("stat-human").textContent = remHuman;
+      document.getElementById("stat-agent").textContent = remAgent;
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
