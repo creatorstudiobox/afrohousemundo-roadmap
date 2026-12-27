@@ -47,8 +47,8 @@
       "local_dir": "outputs/carousels/batch_v3_01_ranking_mercados",
       "caption": "Você sabia que a Alemanha virou o #1 mundial em streaming de Afro House em 2026? 📊🌍\n\nArrasta pro lado para ver o ranking dos 8 maiores polos da cena hoje — de Berlim e África do Sul até o crescimento acelerado no Brasil.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.",
       "approved": true,
-      "status": "APPROVED_SCHEDULED",
-      "ig_permalink": "",
+      "status": "PUBLISHED",
+      "ig_permalink": "https://www.instagram.com/p/Dhd80vvHPZ5/",
       "public_slide_urls": [
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_01_ranking_mercados/slide_01.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_01_ranking_mercados/slide_02.jpg",
@@ -56,7 +56,9 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_01_ranking_mercados/slide_04.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_01_ranking_mercados/slide_05.jpg"
       ],
-      "download_zip": "downloads/v3-01.zip"
+      "download_zip": "downloads/v3-01.zip",
+      "ig_media_id": "18121947148817933",
+      "published_at": "2026-12-27 18:59"
     },
     {
       "id": "jan_w1_01",
