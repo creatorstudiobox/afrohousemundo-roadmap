@@ -1203,9 +1203,11 @@
       "local_media": "outputs/reels/batch_01/reel_05_envie_sua_musica.mp4",
       "caption": "Lançou track nova de Afro House, 3-Step ou Amapiano — ou está produzindo um evento? 🎧🌍\n\nEnvio editorial gratuito para artistas independentes e pacotes Spotlight Partner para lançamentos, festas e marcas!\n\n💬 Comente \"PARCERIA\" ou \"ENVIAR\" aqui embaixo que eu mando no seu Direct o acesso direto para o Kit de Lançamento gratuito (artistas) e o Mini Media Kit 2026 (eventos & marcas)!\n\n🔗 Link na bio: linkme.bio/portifoliodeman",
       "approved": true,
-      "status": "APPROVED_SCHEDULED",
-      "ig_permalink": "",
-      "public_media_url": "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/reels_batch_01/reel_05_envie_sua_musica.mp4"
+      "status": "PUBLISHED",
+      "ig_permalink": "https://www.instagram.com/reel/DheDFsKo5cA/",
+      "public_media_url": "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/reels_batch_01/reel_05_envie_sua_musica.mp4",
+      "ig_media_id": "17966286498291711",
+      "published_at": "2026-12-27 19:54"
     },
     {
       "id": "c-05",
@@ -1230,8 +1232,8 @@
       "local_dir": "outputs/carousels/full_05_partner_intake",
       "caption": "Quer colocar sua faixa, evento ou marca na frente de fãs, DJs e produtores de Afro House? 🌍✨\n\nArrasta para ver como funciona o envio editorial gratuito e as campanhas Spotlight com 25% OFF Founding Partner.\n\n💬 Comente \"PARCERIA\" ou \"ENVIAR\" aqui embaixo que eu mando no seu Direct o acesso direto para o Kit de Lançamento gratuito (artistas) e o Mini Media Kit 2026 (eventos & marcas)!\n\n🔗 Link na bio: linkme.bio/portifoliodeman",
       "approved": true,
-      "status": "APPROVED_SCHEDULED",
-      "ig_permalink": "",
+      "status": "PUBLISHED",
+      "ig_permalink": "https://www.instagram.com/p/DheDNNIlROp/",
       "public_slide_urls": [
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/full_05_partner_intake/slide_01.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/full_05_partner_intake/slide_02.jpg",
@@ -1240,7 +1242,9 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/full_05_partner_intake/slide_05.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/full_05_partner_intake/slide_06.jpg"
       ],
-      "download_zip": "downloads/c-05.zip"
+      "download_zip": "downloads/c-05.zip",
+      "ig_media_id": "18674176990024161",
+      "published_at": "2026-12-27 19:54"
     },
     {
       "id": "jan_w1_13",
@@ -1272,10 +1276,12 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_13/slide_06.jpg"
       ],
       "approved": true,
-      "status": "APPROVED_SCHEDULED",
-      "ig_permalink": "",
+      "status": "PUBLISHED",
+      "ig_permalink": "https://www.instagram.com/p/DheDSZZlQ4_/",
       "caption": "Nova Geração: Produtores Para Ficar de Olho em 2027\n\nQuem está moldando a próxima virada sonora das pistas.\n\nArrasta pro lado para mergulhar nessa curadoria e descobrir novos sons para o seu set.\n\nComente \"AFRO\" aqui embaixo que eu te envio agora no Direct a playlist oficial Afro House - Essencial!\n\nLink na bio: linkme.bio/portifoliodeman",
-      "download_zip": "downloads/jan_w1_13.zip"
+      "download_zip": "downloads/jan_w1_13.zip",
+      "ig_media_id": "17961434946278565",
+      "published_at": "2026-12-27 19:54"
     },
     {
       "id": "v3-07",
@@ -1299,8 +1305,8 @@
       "local_dir": "outputs/carousels/batch_v3_07_lancamento_30d",
       "caption": "Produtor de Afro House: nunca mande só a Radio Edit para um DJ! 🎧💿\n\nSalva esse checklist prático para preparar sua Extended Mix, pitch no Spotify e envio para a cena.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.",
       "approved": true,
-      "status": "APPROVED_SCHEDULED",
-      "ig_permalink": "",
+      "status": "PUBLISHED",
+      "ig_permalink": "https://www.instagram.com/p/DheDWSvlVqJ/",
       "public_slide_urls": [
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_07_lancamento_30d/slide_01.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_07_lancamento_30d/slide_02.jpg",
@@ -1308,7 +1314,9 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_07_lancamento_30d/slide_04.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_07_lancamento_30d/slide_05.jpg"
       ],
-      "download_zip": "downloads/v3-07.zip"
+      "download_zip": "downloads/v3-07.zip",
+      "ig_media_id": "17993741507880458",
+      "published_at": "2026-12-27 19:54"
     },
     {
       "id": "v3-10",
