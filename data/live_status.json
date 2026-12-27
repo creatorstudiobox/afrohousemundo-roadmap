@@ -1,6 +1,6 @@
 {
-  "app_version": "2026.12.27-v3-exec",
-  "updated_at": "2026-12-27 20:03 BRT",
+  "app_version": "2026.12.27-v4-seo",
+  "updated_at": "2026-12-27 20:06 BRT",
   "autopilot_mode": "ACTIVE_FULL_PREAPPROVED",
   "health": "OK",
   "published_total": 1,
@@ -8,8 +8,7 @@
   "dms_sent_total": 0,
   "last_error": "",
   "pending_human_tasks": [
-    "Ativar conta Groover no Gmail (e-mail recebido)",
-    "Fixar os 5 Destaques no Instagram pelo celular",
+    "Fixar os 5 Destaques no Instagram pelo celular (3 min)",
     "SubmitHub Curador reabre em 04/01 (lembrete agendado)"
   ]
 }
