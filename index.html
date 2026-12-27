@@ -233,12 +233,14 @@
           <p style="font-size:12px; color:var(--muted);">Cada dia já tem seu pack organizado (Vídeos + Carrosséis). Clique na prévia para ampliar ou aprove o dia inteiro em 1 clique.</p>
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="pill blue" id="sync-badge">⏳ Conectando ao sistema...</span>
           <div class="filter-row" id="type-filters">
             <button class="fbtn active" onclick="setFilter('all', this)">Todos (30)</button>
             <button class="fbtn" onclick="setFilter('video', this)">🎬 Vídeos (8)</button>
             <button class="fbtn" onclick="setFilter('carousel', this)">🖼️ Carrosséis (20)</button>
             <button class="fbtn" onclick="setFilter('editorial', this)">📰 Blog &amp; Newsletter (2)</button>
           </div>
+          <button class="btn" onclick="copyApprovedBrief()">📋 Copiar Aprovados</button>
           <button class="btn btn-gold" onclick="approveAllVisible()">✅ Aprovar Todos</button>
         </div>
       </div>
@@ -429,10 +431,75 @@
     ];
 
     const KEY = "ahm_exec_approvals_v1";
+    const API_BASE = "http://127.0.0.1:8787";
+    let localBridgeLive = false;
+    let queueMeta = {};
     let approved = JSON.parse(localStorage.getItem(KEY) || "{}");
     let filter = "all";
     let dayFilter = "ALL";
     const slideIdx = {};
+
+    async function hydrateQueue() {
+      const badge = document.getElementById("sync-badge");
+      let loaded = null;
+      try {
+        const res = await fetch(API_BASE + "/api/queue", { cache: "no-store" });
+        if (res.ok) {
+          loaded = await res.json();
+          localBridgeLive = true;
+          if (badge) { badge.className = "pill green"; badge.textContent = "🟢 Conectado ao Sistema (Salva na fila real)"; }
+        }
+      } catch (e) {
+        localBridgeLive = false;
+      }
+      if (!loaded) {
+        try {
+          const r2 = await fetch("data/scheduled_queue.json", { cache: "no-store" });
+          if (r2.ok) loaded = await r2.json();
+        } catch (e) {}
+        if (badge) { badge.className = "pill gold"; badge.textContent = "☁️ Modo Nuvem (abre localhost:8787 p/ salvar direto)"; }
+      }
+      if (loaded && loaded.items) {
+        loaded.items.forEach(q => {
+          queueMeta[q.id] = q;
+          if (localBridgeLive) approved[q.id] = !!q.approved;
+          const it = ITEMS.find(x => x.id === q.id);
+          if (it) {
+            it.time = q.time;
+            it.caption = q.caption;
+            it.cta_keyword = q.cta_keyword;
+            it.channels = q.channels;
+            it.status = q.status;
+          }
+        });
+        localStorage.setItem(KEY, JSON.stringify(approved));
+        render();
+      }
+    }
+
+    async function syncToSystem(updatesObj) {
+      localStorage.setItem(KEY, JSON.stringify(approved));
+      if (!localBridgeLive) return;
+      const badge = document.getElementById("sync-badge");
+      try {
+        const res = await fetch(API_BASE + "/api/queue/update", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ updates: updatesObj })
+        });
+        if (res.ok) {
+          const j = await res.json();
+          if (badge) { badge.className = "pill green"; badge.textContent = `🟢 Salvo na fila real (${j.approved_total} agendados)`; }
+        }
+      } catch (e) {}
+    }
+
+    window.copyApprovedBrief = () => {
+      const list = ITEMS.filter(x => approved[x.id]).map(x => `${x.id} [${x.day} ${x.time||'10:00'} BRT] ${x.title}`);
+      const txt = list.length ? ("Aprovar e agendar no @afrohousemundo:\n" + list.join("\n")) : "Nenhum post aprovado ainda.";
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      alert(list.length ? `✅ ${list.length} post(s) copiados!\n\n${txt}` : "Aprove pelo menos 1 post primeiro.");
+    };
 
     window.setFilter = (f, btn) => {
       filter = f;
@@ -447,8 +514,9 @@
       render();
     };
     window.approveDay = (dayKey) => {
-      ITEMS.filter(x => x.day === dayKey).forEach(x => approved[x.id] = true);
-      localStorage.setItem(KEY, JSON.stringify(approved));
+      const upd = {};
+      ITEMS.filter(x => x.day === dayKey).forEach(x => { approved[x.id] = true; upd[x.id] = { approved: true }; });
+      syncToSystem(upd);
       render();
     };
     window.stepSlide = (id, d, e) => {
@@ -460,29 +528,51 @@
     window.toggleAppr = (id, e) => {
       if (e) e.stopPropagation();
       approved[id] = !approved[id];
-      localStorage.setItem(KEY, JSON.stringify(approved));
+      syncToSystem({ [id]: { approved: approved[id] } });
       render();
     };
     window.approveAllVisible = () => {
       const list = filter === "editorial" ? EDITORIAL_ITEMS : (filter === "all" ? [...ITEMS, ...EDITORIAL_ITEMS] : ITEMS.filter(x => x.type === filter));
-      list.forEach(x => approved[x.id] = true);
-      localStorage.setItem(KEY, JSON.stringify(approved));
+      const upd = {};
+      list.forEach(x => { approved[x.id] = true; upd[x.id] = { approved: true }; });
+      syncToSystem(upd);
       render();
+    };
+    window.savePostMeta = (id) => {
+      const it = ITEMS.find(x => x.id === id);
+      if (!it) return;
+      const tVal = document.getElementById("zm-time").value || it.time || "10:00";
+      const cVal = document.getElementById("zm-caption").value;
+      it.time = tVal;
+      it.caption = cVal;
+      syncToSystem({ [id]: { time: tVal, caption: cVal, approved: !!approved[id] } });
+      render();
+      const sb = document.getElementById("zm-save");
+      if (sb) { sb.textContent = "✅ Salvo!"; setTimeout(() => sb.textContent = "💾 Salvar Legenda & Horário", 1600); }
     };
     window.openZoom = (id) => {
       const it = ITEMS.find(x => x.id === id);
       if (!it) return;
-      document.getElementById("zm-title").textContent = it.title;
-      document.getElementById("zm-meta").textContent = `${it.tag} • ${it.sub}`;
+      document.getElementById("zm-title").textContent = `${it.day} • ${it.time || '10:00'} BRT — ${it.title}`;
+      document.getElementById("zm-meta").textContent = `${it.tag} • CTA: Comente "${it.cta_keyword || 'AFRO'}" • ${(it.channels || ['IG']).join(' + ')}`;
       const body = document.getElementById("zm-body");
-      if (it.type === "video") {
-        body.innerHTML = `<video class="modal-media" src="${it.media}" controls autoplay playsinline></video>`;
-      } else {
-        const i = slideIdx[id] || 0;
-        body.innerHTML = `<img class="modal-media" src="${it.slides[i]}" /><div style="display:flex;justify-content:center;gap:8px;margin-top:8px;"><button class="btn" onclick="stepSlide('${id}',-1,event);openZoom('${id}')">‹ Anterior</button><span style="font-size:12px;color:var(--muted);align-self:center;">Slide ${i+1}/${it.slides.length}</span><button class="btn" onclick="stepSlide('${id}',1,event);openZoom('${id}')">Próximo ›</button></div>`;
-      }
+      const mediaHtml = (it.type === "video")
+        ? `<video class="modal-media" src="${it.media}" controls autoplay playsinline></video>`
+        : `<img class="modal-media" src="${it.slides[slideIdx[id]||0]}" /><div style="display:flex;justify-content:center;gap:8px;margin-top:8px;"><button class="btn" onclick="stepSlide('${id}',-1,event);openZoom('${id}')">‹ Anterior</button><span style="font-size:12px;color:var(--muted);align-self:center;">Slide ${(slideIdx[id]||0)+1}/${it.slides.length}</span><button class="btn" onclick="stepSlide('${id}',1,event);openZoom('${id}')">Próximo ›</button></div>`;
+      const safeCap = (it.caption || "Carregando legenda pronta...").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      body.innerHTML = mediaHtml + `
+        <div style="margin-top:12px;background:#0e1015;border:1px solid var(--border);border-radius:10px;padding:12px;text-align:left;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong style="font-size:12px;color:var(--gold);">📝 Descrição Pronta + CTA (Fase 1)</strong>
+            <label style="font-size:11.5px;color:#d6d3d1;">⏰ Horário BRT: <input id="zm-time" type="time" value="${it.time || '10:00'}" style="background:#171a22;color:#fff;border:1px solid var(--border);border-radius:6px;padding:3px 7px;font-size:12px;" /></label>
+          </div>
+          <textarea id="zm-caption" rows="5" style="width:100%;background:#171a22;color:#f5f5f4;border:1px solid var(--border);border-radius:8px;padding:9px;font-size:12px;line-height:1.45;font-family:inherit;resize:vertical;">${safeCap}</textarea>
+          <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+            <button class="btn" id="zm-save" onclick="savePostMeta('${id}')">💾 Salvar Legenda &amp; Horário</button>
+          </div>
+        </div>`;
       const btn = document.getElementById("zm-approve");
-      btn.textContent = approved[id] ? "✅ Aprovado" : "✅ Aprovar";
+      btn.textContent = approved[id] ? "✅ Aprovado & Agendado" : "✅ Aprovar & Agendar";
       btn.className = approved[id] ? "btn btn-green" : "btn btn-gold";
       btn.onclick = () => { toggleAppr(id); openZoom(id); };
       document.getElementById("zoom-modal").classList.add("open");
@@ -491,6 +581,7 @@
       document.getElementById("zoom-modal").classList.remove("open");
       document.getElementById("zm-body").innerHTML = "";
     };
+    hydrateQueue();
 
     function render() {
       const allCount = ITEMS.length + EDITORIAL_ITEMS.length;
@@ -511,10 +602,10 @@
                 <span class="m-cnt">▶ Play</span>
               </div>
               <div class="m-title">${it.title}</div>
-              <div class="m-sub">${it.sub}</div>
+              <div class="m-sub">⏰ ${it.time || '10:00'} BRT • 💬 ${it.cta_keyword || 'AFRO'} • 📝 Legenda pronta</div>
               <div class="m-actions">
-                <button class="btn" onclick="openZoom('${it.id}')">🔍</button>
-                <button class="btn ${ok?'btn-green':'btn-gold'}" onclick="toggleAppr('${it.id}',event)">${ok?'✅ Ok':'Aprovar'}</button>
+                <button class="btn" onclick="openZoom('${it.id}')">🔍 Legenda</button>
+                <button class="btn ${ok?'btn-green':'btn-gold'}" onclick="toggleAppr('${it.id}',event)">${ok?'✅ Agendado':'Aprovar'}</button>
               </div>
             </div>`;
         }
@@ -529,10 +620,10 @@
               <button class="m-nav m-next" onclick="stepSlide('${it.id}',1,event)">›</button>
             </div>
             <div class="m-title">${it.title}</div>
-            <div class="m-sub">${it.sub}</div>
+            <div class="m-sub">⏰ ${it.time || '13:00'} BRT • 💬 ${it.cta_keyword || 'AFRO'} • 📝 Legenda pronta</div>
             <div class="m-actions">
-              <button class="btn" onclick="openZoom('${it.id}')">🔍</button>
-              <button class="btn ${ok?'btn-green':'btn-gold'}" onclick="toggleAppr('${it.id}',event)">${ok?'✅ Ok':'Aprovar'}</button>
+              <button class="btn" onclick="openZoom('${it.id}')">🔍 Legenda</button>
+              <button class="btn ${ok?'btn-green':'btn-gold'}" onclick="toggleAppr('${it.id}',event)">${ok?'✅ Agendado':'Aprovar'}</button>
             </div>
           </div>`;
       };
