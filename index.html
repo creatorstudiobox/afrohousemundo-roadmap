@@ -164,7 +164,7 @@
 
     <nav class="nav">
       <a href="#monitor" class="active"><span>📊 Visão 360°</span><span class="nb green">98%</span></a>
-      <a href="#aprovacao"><span>✅ Aprovar Semana</span><span class="nb" id="side-pending">45</span></a>
+      <a href="#aprovacao"><span>🚀 Fila Automática</span><span class="nb green" id="side-pending">ON</span></a>
       <a href="#plano-mensal"><span>📅 Janeiro 2027</span><span class="nb green">310</span></a>
       <a href="#automacoes"><span>🤖 Automações</span><span class="nb green">6/6</span></a>
       <a href="#roadmap-2027"><span>🗺️ Roadmap 2027</span><span class="nb green">90/180/365</span></a>
@@ -237,19 +237,18 @@
       <div id="live-alerts-bar" style="display:none;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.45);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:#fecaca;"></div>
       <div class="sec-head">
         <div>
-          <h3>✅ Aprovação Semanal — Packs Visuais, Tópicos &amp; Newsletter (Todas as Semanas)</h3>
-          <p style="font-size:12px; color:var(--muted);">Alterne entre Semana 1 a 5 de Janeiro para ver os slots diários (SEG–DOM), os tópicos de Artigos SEO e a edição da Newsletter Beehiiv da semana.</p>
+          <h3>🚀 Piloto Automático Semanal — Fila Pré-Aprovada (Todas as Semanas)</h3>
+          <p style="font-size:12px; color:var(--muted);">Tudo pré-aprovado e agendado no piloto automático (IG + Blog SEO + Newsletter Beehiiv). Clique em qualquer item apenas se quiser pausar, baixar ZIP/MP4 ou editar legenda.</p>
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <span class="pill blue" id="sync-badge">⏳ Conectando ao sistema...</span>
+          <span class="pill green" id="sync-badge">🟢 Piloto Automático Ativo</span>
           <div class="filter-row" id="type-filters">
             <button class="fbtn active" onclick="setFilter('all', this)">Todos</button>
             <button class="fbtn" onclick="setFilter('video', this)">🎬 Vídeos</button>
             <button class="fbtn" onclick="setFilter('carousel', this)">🖼️ Carrosséis</button>
             <button class="fbtn" onclick="setFilter('editorial', this)">📰 Tópicos &amp; Newsletter</button>
           </div>
-          <button class="btn" onclick="copyApprovedBrief()">📋 Copiar Aprovados</button>
-          <button class="btn btn-gold" onclick="approveAllVisible()">✅ Aprovar Semana</button>
+          <button class="btn" onclick="copyApprovedBrief()">📋 Copiar Fila</button>
         </div>
       </div>
 
@@ -605,8 +604,9 @@
     let localBridgeLive = false;
     let queueMeta = {};
     let approved = JSON.parse(localStorage.getItem(KEY) || "{}");
-    // Full Autopilot Pre-Approval: Blog SEO & Beehiiv Newsletter pre-approved by default (45/45!)
-    EDITORIAL_ITEMS.forEach(ed => { approved[ed.id] = true; });
+    // Full Autopilot Pre-Approval: Everything pre-approved by default (only pause manually if desired)
+    EDITORIAL_ITEMS.forEach(ed => { if (approved[ed.id] === undefined) approved[ed.id] = true; });
+    ITEMS.forEach(it => { if (approved[it.id] === undefined) approved[it.id] = true; });
     let filter = "all";
     let dayFilter = "ALL";
     let weekFilter = 1;
@@ -816,7 +816,7 @@
     };
     window.toggleAppr = (id, e) => {
       if (e) e.stopPropagation();
-      approved[id] = !approved[id];
+      approved[id] = approved[id] === false ? true : false;
       syncToSystem({ [id]: { approved: approved[id] } });
       render();
     };
@@ -908,9 +908,9 @@
 
     function render() {
       const allCount = ITEMS.length + EDITORIAL_ITEMS.length;
-      const doneCount = [...ITEMS, ...EDITORIAL_ITEMS].filter(x => approved[x.id]).length;
+      const doneCount = [...ITEMS, ...EDITORIAL_ITEMS].filter(x => approved[x.id] !== false).length;
       document.getElementById("kpi-approved").textContent = `${doneCount} / ${allCount}`;
-      document.getElementById("side-pending").textContent = allCount - doneCount;
+      document.getElementById("side-pending").textContent = `${doneCount}/${allCount}`;
 
       const grid = document.getElementById("approval-grid");
       const showVisual = filter === "all" || filter === "video" || filter === "carousel";
@@ -953,36 +953,36 @@
           </div>`;
       };
 
-      // Render Weekly Editorial Hub (SEO Topics + Beehiiv Newsletter + Hype Drop for selected week)
+      // Render Weekly Editorial Hub (Pre-approved Autopilot badges — click only to pause)
       const hub = document.getElementById("weekly-editorial-hub");
       const wp = WEEKLY_EDITORIAL_PACKS[weekFilter];
       if (hub && wp) {
-        const nlOk = !!approved[wp.newsletter.id];
+        const nlOk = approved[wp.newsletter.id] !== false;
         hub.innerHTML = `
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;">
             <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
                 <strong style="font-size:13px;color:var(--gold);">📰 Tópicos de Artigos SEO — ${wp.label}</strong>
-                <span class="pill blue">${wp.articles.length} artigos</span>
+                <span class="pill green">🟢 ${wp.articles.length} artigos pré-aprovados</span>
               </div>
               <div style="display:flex;flex-direction:column;gap:8px;">
                 ${wp.articles.map(a => {
-                  const aOk = !!approved[a.id];
-                  return `<div style="background:rgba(255,255,255,.025);border:1px solid ${aOk?'rgba(34,197,94,.45)':'var(--border)'};border-radius:9px;padding:9px 11px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                  const aOk = approved[a.id] !== false;
+                  return `<div style="background:rgba(255,255,255,.025);border:1px solid ${aOk?'rgba(34,197,94,.42)':'var(--border)'};border-radius:9px;padding:9px 11px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
                     <div>
                       <div style="font-size:10px;font-weight:800;color:var(--gold);letter-spacing:.06em;">${a.cat} • KW: ${a.kw}</div>
                       <div style="font-size:12.5px;font-weight:700;line-height:1.35;margin-top:2px;">${a.title}</div>
                     </div>
-                    <button class="btn ${aOk?'btn-green':'btn-gold'}" style="white-space:nowrap;font-size:11px;padding:5px 9px;" onclick="toggleAppr('${a.id}',event)">${aOk?'✅ Ok':'Aprovar'}</button>
+                    <button class="btn ${aOk?'btn-green':''}" style="white-space:nowrap;font-size:11px;padding:5px 9px;" onclick="toggleAppr('${a.id}',event)" title="Clique para pausar/reativar">${aOk?'🟢 Auto':'⏸️ Pausado'}</button>
                   </div>`;
                 }).join("")}
               </div>
             </div>
-            <div style="background:var(--card);border:1px solid ${nlOk?'rgba(34,197,94,.45)':'var(--border)'};border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+            <div style="background:var(--card);border:1px solid ${nlOk?'rgba(34,197,94,.42)':'var(--border)'};border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
               <div>
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
                   <strong style="font-size:13px;color:#38bdf8;">✉️ Newsletter Beehiiv — ${wp.newsletter.edition}</strong>
-                  <button class="btn ${nlOk?'btn-green':'btn-gold'}" style="font-size:11px;padding:5px 10px;" onclick="toggleAppr('${wp.newsletter.id}',event)">${nlOk?'✅ Aprovada':'Aprovar Newsletter'}</button>
+                  <button class="btn ${nlOk?'btn-green':''}" style="font-size:11px;padding:5px 10px;" onclick="toggleAppr('${wp.newsletter.id}',event)" title="Clique para pausar/reativar">${nlOk?'🟢 Agendada Auto':'⏸️ Pausada'}</button>
                 </div>
                 <div style="font-size:12.5px;font-weight:800;color:#fff;margin-bottom:8px;">Assunto: ${wp.newsletter.subject}</div>
                 <ul style="margin:0;padding-left:16px;font-size:11.5px;color:#d6d3d1;line-height:1.5;">
