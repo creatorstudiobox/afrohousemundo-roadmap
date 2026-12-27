@@ -1,7 +1,7 @@
 {
   "timezone": "America/Sao_Paulo (BRT)",
   "phase": "FASE 1 (CTA Linktree + Comente AFRO)",
-  "total": 28,
+  "total": 43,
   "items": [
     {
       "id": "st-01",
@@ -19,7 +19,7 @@
       "cta_keyword": "AFRO",
       "media": "previews/story_formats/story_01_4act_3d.mp4",
       "local_media": "outputs/reels/story_formats/story_01_4act_3d.mp4",
-      "caption": "De Durban e Soweto para o topo do mercado eletrônico global: a demanda por samples de Afro House saltou +778% segundo a Splice e a cena já movimenta bilhões.\n\nO groove africano deixou de ser tendência e virou o coração das maiores pistas do planeta. 🌍🥁\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "De Durban e Soweto para o topo do mercado eletrônico global: a demanda por samples de Afro House saltou +778% segundo a Splice e a cena já movimenta bilhões.\n\nO groove africano deixou de ser tendência e virou o coração das maiores pistas do planeta. 🌍🥁\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -45,7 +45,7 @@
         "previews/batch_v3_01_ranking_mercados/slide_05.jpg"
       ],
       "local_dir": "outputs/carousels/batch_v3_01_ranking_mercados",
-      "caption": "Você sabia que a Alemanha virou o #1 mundial em streaming de Afro House em 2026? 📊🌍\n\nArrasta pro lado para ver o ranking dos 8 maiores polos da cena hoje — de Berlim e África do Sul até o crescimento acelerado no Brasil.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "Você sabia que a Alemanha virou o #1 mundial em streaming de Afro House em 2026? 📊🌍\n\nArrasta pro lado para ver o ranking dos 8 maiores polos da cena hoje — de Berlim e África do Sul até o crescimento acelerado no Brasil.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -56,6 +56,36 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_01_ranking_mercados/slide_04.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_01_ranking_mercados/slide_05.jpg"
       ]
+    },
+    {
+      "id": "jan_w1_01",
+      "day": "SEG",
+      "time": "16:00",
+      "type": "carousel",
+      "tag": "🗓️ Janeiro • Único",
+      "channels": [
+        "IG Carrossel"
+      ],
+      "title": "Adam Port & o Minimalismo da Keinemusik",
+      "sub": "16:00 BRT • 4 slides • CTA AFRO",
+      "cta_keyword": "AFRO",
+      "slides": [
+        "previews/jan_w1_01/slide_01.jpg",
+        "previews/jan_w1_01/slide_02.jpg",
+        "previews/jan_w1_01/slide_03.jpg",
+        "previews/jan_w1_01/slide_04.jpg"
+      ],
+      "local_dir": "outputs/carousels/jan_w1_01",
+      "public_slide_urls": [
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_01/slide_01.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_01/slide_02.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_01/slide_03.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_01/slide_04.jpg"
+      ],
+      "approved": false,
+      "status": "PENDING",
+      "ig_permalink": "",
+      "caption": "Adam Port & o Minimalismo da Keinemusik\n\nComo menos elementos criam mais hipnose na pista.\n\nArrasta pro lado para mergulhar nessa curadoria e descobrir novos sons para o seu set.\n\nComente \"AFRO\" aqui embaixo que eu te envio agora no Direct a playlist oficial Afro House - Essencial!\n\nLink na bio: linkme.bio/portifoliodeman"
     },
     {
       "id": "v3-06",
@@ -77,7 +107,7 @@
         "previews/batch_v3_06_historia_durban/slide_05.jpg"
       ],
       "local_dir": "outputs/carousels/batch_v3_06_historia_durban",
-      "caption": "Antes de Ibiza, Berlim e Coachella, o Afro House nasceu nas ruas e pistas de Durban e Soweto nos anos 90 — bebendo direto do Kwaito e do House de Chicago. 🇿🇦📜\n\nArrasta para ver a linha do tempo completa que todo fã e DJ precisa conhecer.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "Antes de Ibiza, Berlim e Coachella, o Afro House nasceu nas ruas e pistas de Durban e Soweto nos anos 90 — bebendo direto do Kwaito e do House de Chicago. 🇿🇦📜\n\nArrasta para ver a linha do tempo completa que todo fã e DJ precisa conhecer.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -110,7 +140,7 @@
         "previews/full_01_artist_story/slide_06.jpg"
       ],
       "local_dir": "outputs/carousels/full_01_artist_story",
-      "caption": "De um acidente que mudou sua vida a primeiro DJ africano a vencer o Grammy e lotar o Madison Square Garden. 🏆🌍\n\nArrasta para entender como Black Coffee abriu as portas do planeta para o Afro House.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "De um acidente que mudou sua vida a primeiro DJ africano a vencer o Grammy e lotar o Madison Square Garden. 🏆🌍\n\nArrasta para entender como Black Coffee abriu as portas do planeta para o Afro House.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -122,6 +152,36 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/full_01_artist_story/slide_05.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/full_01_artist_story/slide_06.jpg"
       ]
+    },
+    {
+      "id": "jan_w1_02",
+      "day": "SEG",
+      "time": "22:00",
+      "type": "carousel",
+      "tag": "🗓️ Janeiro • Único",
+      "channels": [
+        "IG Carrossel"
+      ],
+      "title": "&ME: Os Timbres Analógicos de Berlim",
+      "sub": "22:00 BRT • 4 slides • CTA AFRO",
+      "cta_keyword": "AFRO",
+      "slides": [
+        "previews/jan_w1_02/slide_01.jpg",
+        "previews/jan_w1_02/slide_02.jpg",
+        "previews/jan_w1_02/slide_03.jpg",
+        "previews/jan_w1_02/slide_04.jpg"
+      ],
+      "local_dir": "outputs/carousels/jan_w1_02",
+      "public_slide_urls": [
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_02/slide_01.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_02/slide_02.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_02/slide_03.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_02/slide_04.jpg"
+      ],
+      "approved": false,
+      "status": "PENDING",
+      "ig_permalink": "",
+      "caption": "&ME: Os Timbres Analógicos de Berlim\n\nPor que o grave quente virou marca registrada do Afro House europeu.\n\nArrasta pro lado para mergulhar nessa curadoria e descobrir novos sons para o seu set.\n\nComente \"AFRO\" aqui embaixo que eu te envio agora no Direct a playlist oficial Afro House - Essencial!\n\nLink na bio: linkme.bio/portifoliodeman"
     },
     {
       "id": "r-03",
@@ -139,7 +199,7 @@
       "cta_keyword": "AFRO",
       "media": "previews/reels_batch_01/reel_03_boom_778.mp4",
       "local_media": "outputs/reels/batch_01/reel_03_boom_778.mp4",
-      "caption": "+778% de explosão em samples de Afro House no mundo todo (Splice x MIDiA) — e a indústria eletrônica já bate US$ 15,1 bilhões (IMS 2026). 📈🔥\n\nVocê está acompanhando essa virada de perto?\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "+778% de explosão em samples de Afro House no mundo todo (Splice x MIDiA) — e a indústria eletrônica já bate US$ 15,1 bilhões (IMS 2026). 📈🔥\n\nVocê está acompanhando essa virada de perto?\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -165,7 +225,7 @@
         "previews/radar_carousels/radar_02_black_coffee_lagos/slide_05.jpg"
       ],
       "local_dir": "outputs/carousels/radar_02_black_coffee_lagos",
-      "caption": "RADAR AFROHOUSEMUNDO 🟢 Black Coffee confirmado como headliner em Lagos com a turnê 'THIS IS ME' — conectando a potência sul-africana com o epicentro cultural da Nigéria! 🇿🇦🤝🇳🇬\n\nArrasta para entender por que essa ponte África do Sul + Oeste Africano muda o jogo.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "RADAR AFROHOUSEMUNDO 🟢 Black Coffee confirmado como headliner em Lagos com a turnê 'THIS IS ME' — conectando a potência sul-africana com o epicentro cultural da Nigéria! 🇿🇦🤝🇳🇬\n\nArrasta para entender por que essa ponte África do Sul + Oeste Africano muda o jogo.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -176,6 +236,36 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/radar_carousels/radar_02_black_coffee_lagos/slide_04.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/radar_carousels/radar_02_black_coffee_lagos/slide_05.jpg"
       ]
+    },
+    {
+      "id": "jan_w1_03",
+      "day": "TER",
+      "time": "16:00",
+      "type": "carousel",
+      "tag": "🗓️ Janeiro • Único",
+      "channels": [
+        "IG Carrossel"
+      ],
+      "title": "Ibiza & Festivais: A Nova Rota do Afro House",
+      "sub": "16:00 BRT • 4 slides • CTA AFRO",
+      "cta_keyword": "AFRO",
+      "slides": [
+        "previews/jan_w1_03/slide_01.jpg",
+        "previews/jan_w1_03/slide_02.jpg",
+        "previews/jan_w1_03/slide_03.jpg",
+        "previews/jan_w1_03/slide_04.jpg"
+      ],
+      "local_dir": "outputs/carousels/jan_w1_03",
+      "public_slide_urls": [
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_03/slide_01.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_03/slide_02.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_03/slide_03.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_03/slide_04.jpg"
+      ],
+      "approved": false,
+      "status": "PENDING",
+      "ig_permalink": "",
+      "caption": "Ibiza & Festivais: A Nova Rota do Afro House\n\nOs palcos que transformaram o som sul-africano em headliner global.\n\nArrasta pro lado para mergulhar nessa curadoria e descobrir novos sons para o seu set.\n\nComente \"AFRO\" aqui embaixo que eu te envio agora no Direct a playlist oficial Afro House - Essencial!\n\nLink na bio: linkme.bio/portifoliodeman"
     },
     {
       "id": "c-02",
@@ -198,7 +288,7 @@
         "previews/full_02_industry_boom/slide_06.jpg"
       ],
       "local_dir": "outputs/carousels/full_02_industry_boom",
-      "caption": "Berlim está vivendo com o Afro House o que viveu com o Techno nos anos 90 — e Istambul, Dubai e Tel Aviv explodem juntas na pista. 🌍⚡\n\nArrasta para ver os números reais desse movimento.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "Berlim está vivendo com o Afro House o que viveu com o Techno nos anos 90 — e Istambul, Dubai e Tel Aviv explodem juntas na pista. 🌍⚡\n\nArrasta para ver os números reais desse movimento.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -231,7 +321,7 @@
         "previews/v2_01_paises/slide_05.jpg"
       ],
       "local_dir": "outputs/carousels/v2_01_paises",
-      "caption": "18 nomes que definem o mapa do Afro House hoje — da raiz sul-africana à exportação global! 🌍🔥\n\nQuem faltou nesse time de peso? Comenta aí embaixo!\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "18 nomes que definem o mapa do Afro House hoje — da raiz sul-africana à exportação global! 🌍🔥\n\nQuem faltou nesse time de peso? Comenta aí embaixo!\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -242,6 +332,36 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/v2_01_paises/slide_04.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/v2_01_paises/slide_05.jpg"
       ]
+    },
+    {
+      "id": "jan_w1_04",
+      "day": "TER",
+      "time": "22:00",
+      "type": "carousel",
+      "tag": "🗓️ Janeiro • Único",
+      "channels": [
+        "IG Carrossel"
+      ],
+      "title": "Percussão ao Vivo no Set de Afro House",
+      "sub": "22:00 BRT • 4 slides • CTA AFRO",
+      "cta_keyword": "AFRO",
+      "slides": [
+        "previews/jan_w1_04/slide_01.jpg",
+        "previews/jan_w1_04/slide_02.jpg",
+        "previews/jan_w1_04/slide_03.jpg",
+        "previews/jan_w1_04/slide_04.jpg"
+      ],
+      "local_dir": "outputs/carousels/jan_w1_04",
+      "public_slide_urls": [
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_04/slide_01.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_04/slide_02.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_04/slide_03.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_04/slide_04.jpg"
+      ],
+      "approved": false,
+      "status": "PENDING",
+      "ig_permalink": "",
+      "caption": "Percussão ao Vivo no Set de Afro House\n\nComo tambores orgânicos elevam a energia do club.\n\nArrasta pro lado para mergulhar nessa curadoria e descobrir novos sons para o seu set.\n\nComente \"AFRO\" aqui embaixo que eu te envio agora no Direct a playlist oficial Afro House - Essencial!\n\nLink na bio: linkme.bio/portifoliodeman"
     },
     {
       "id": "st-02",
@@ -259,7 +379,7 @@
       "cta_keyword": "AFRO",
       "media": "previews/story_formats/story_02_editorial_zine.mp4",
       "local_media": "outputs/reels/story_formats/story_02_editorial_zine.mp4",
-      "caption": "3 capítulos que explicam em 30 segundos como o Afro House saiu de Durban para conquistar os maiores festivais do planeta. 📖🥁\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "3 capítulos que explicam em 30 segundos como o Afro House saiu de Durban para conquistar os maiores festivais do planeta. 📖🥁\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -285,7 +405,7 @@
         "previews/batch_v3_02_mapa_producao/slide_05.jpg"
       ],
       "local_dir": "outputs/carousels/batch_v3_02_mapa_producao",
-      "caption": "Salva esse mapa mental de produção Afro House! 🧠🥁\n\nPercussões orgânicas, faixa exata de BPM por vertente, swing humano e o erro nº 1 que trava quem está começando no estúdio.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "Salva esse mapa mental de produção Afro House! 🧠🥁\n\nPercussões orgânicas, faixa exata de BPM por vertente, swing humano e o erro nº 1 que trava quem está começando no estúdio.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -296,6 +416,36 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_02_mapa_producao/slide_04.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_02_mapa_producao/slide_05.jpg"
       ]
+    },
+    {
+      "id": "jan_w1_05",
+      "day": "QUA",
+      "time": "16:00",
+      "type": "carousel",
+      "tag": "🗓️ Janeiro • Único",
+      "channels": [
+        "IG Carrossel"
+      ],
+      "title": "Magnifik & a Nova Onda Europeia",
+      "sub": "16:00 BRT • 4 slides • CTA AFRO",
+      "cta_keyword": "AFRO",
+      "slides": [
+        "previews/jan_w1_05/slide_01.jpg",
+        "previews/jan_w1_05/slide_02.jpg",
+        "previews/jan_w1_05/slide_03.jpg",
+        "previews/jan_w1_05/slide_04.jpg"
+      ],
+      "local_dir": "outputs/carousels/jan_w1_05",
+      "public_slide_urls": [
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_05/slide_01.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_05/slide_02.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_05/slide_03.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_05/slide_04.jpg"
+      ],
+      "approved": false,
+      "status": "PENDING",
+      "ig_permalink": "",
+      "caption": "Magnifik & a Nova Onda Europeia\n\nSamm, Ajna e os selos revelando as próximas IDs da temporada.\n\nArrasta pro lado para mergulhar nessa curadoria e descobrir novos sons para o seu set.\n\nComente \"AFRO\" aqui embaixo que eu te envio agora no Direct a playlist oficial Afro House - Essencial!\n\nLink na bio: linkme.bio/portifoliodeman"
     },
     {
       "id": "v3-03",
@@ -317,7 +467,7 @@
         "previews/batch_v3_03_3step_explicado/slide_05.jpg"
       ],
       "local_dir": "outputs/carousels/batch_v3_03_3step_explicado",
-      "caption": "Esqueça o 4×4 comum: o 3-Step sul-africano (puxado por Thakzin e a nova escola) virou a maior obsessão das pistas de Afro House em 2026! 🇿🇦🔥\n\nArrasta para entender o ritmo + 5 nomes essenciais para ouvir hoje.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "Esqueça o 4×4 comum: o 3-Step sul-africano (puxado por Thakzin e a nova escola) virou a maior obsessão das pistas de Afro House em 2026! 🇿🇦🔥\n\nArrasta para entender o ritmo + 5 nomes essenciais para ouvir hoje.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -349,7 +499,7 @@
         "previews/batch_v3_04_amapiano_vs_afro/slide_05.jpg"
       ],
       "local_dir": "outputs/carousels/batch_v3_04_amapiano_vs_afro",
-      "caption": "Amapiano ou Afro House? Os dois têm raiz sul-africana, mas comandam momentos completamente diferentes do set! 🎹🥁\n\nArrasta para ver o mapa de quando tocar cada um (Warm-Up → Peak-Time → Closing).\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "Amapiano ou Afro House? Os dois têm raiz sul-africana, mas comandam momentos completamente diferentes do set! 🎹🥁\n\nArrasta para ver o mapa de quando tocar cada um (Warm-Up → Peak-Time → Closing).\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -360,6 +510,36 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_04_amapiano_vs_afro/slide_04.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_04_amapiano_vs_afro/slide_05.jpg"
       ]
+    },
+    {
+      "id": "jan_w1_06",
+      "day": "QUA",
+      "time": "22:00",
+      "type": "carousel",
+      "tag": "🗓️ Janeiro • Único",
+      "channels": [
+        "IG Carrossel"
+      ],
+      "title": "Nitefreak & Hyenah: O Lado Afro-Tech da Pista",
+      "sub": "22:00 BRT • 4 slides • CTA AFRO",
+      "cta_keyword": "AFRO",
+      "slides": [
+        "previews/jan_w1_06/slide_01.jpg",
+        "previews/jan_w1_06/slide_02.jpg",
+        "previews/jan_w1_06/slide_03.jpg",
+        "previews/jan_w1_06/slide_04.jpg"
+      ],
+      "local_dir": "outputs/carousels/jan_w1_06",
+      "public_slide_urls": [
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_06/slide_01.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_06/slide_02.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_06/slide_03.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_06/slide_04.jpg"
+      ],
+      "approved": false,
+      "status": "PENDING",
+      "ig_permalink": "",
+      "caption": "Nitefreak & Hyenah: O Lado Afro-Tech da Pista\n\nQuando o groove fica mais sombrio e profundo no peak-time.\n\nArrasta pro lado para mergulhar nessa curadoria e descobrir novos sons para o seu set.\n\nComente \"AFRO\" aqui embaixo que eu te envio agora no Direct a playlist oficial Afro House - Essencial!\n\nLink na bio: linkme.bio/portifoliodeman"
     },
     {
       "id": "st-03",
@@ -377,7 +557,7 @@
       "cta_keyword": "AFRO",
       "media": "previews/story_formats/story_03_artist_documentary.mp4",
       "local_media": "outputs/reels/story_formats/story_03_artist_documentary.mp4",
-      "caption": "O que separa o Afro House real feito com alma e pista de música genérica feita por algoritmo? 🎧🌍\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "O que separa o Afro House real feito com alma e pista de música genérica feita por algoritmo? 🎧🌍\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -403,7 +583,7 @@
         "previews/batch_v3_05_djs_mulheres/slide_05.jpg"
       ],
       "local_dir": "outputs/carousels/batch_v3_05_djs_mulheres",
-      "caption": "De Londres e Joanesburgo a Ibiza e São Paulo: conheça as DJs, produtoras e curadoras que estão definindo o som dos próximos anos no Afro House! 👑🎧\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "De Londres e Joanesburgo a Ibiza e São Paulo: conheça as DJs, produtoras e curadoras que estão definindo o som dos próximos anos no Afro House! 👑🎧\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -414,6 +594,36 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_05_djs_mulheres/slide_04.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_05_djs_mulheres/slide_05.jpg"
       ]
+    },
+    {
+      "id": "jan_w1_07",
+      "day": "QUI",
+      "time": "16:00",
+      "type": "carousel",
+      "tag": "🗓️ Janeiro • Único",
+      "channels": [
+        "IG Carrossel"
+      ],
+      "title": "As Vozes Que Arrepiam o Afro House",
+      "sub": "16:00 BRT • 4 slides • CTA AFRO",
+      "cta_keyword": "AFRO",
+      "slides": [
+        "previews/jan_w1_07/slide_01.jpg",
+        "previews/jan_w1_07/slide_02.jpg",
+        "previews/jan_w1_07/slide_03.jpg",
+        "previews/jan_w1_07/slide_04.jpg"
+      ],
+      "local_dir": "outputs/carousels/jan_w1_07",
+      "public_slide_urls": [
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_07/slide_01.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_07/slide_02.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_07/slide_03.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_07/slide_04.jpg"
+      ],
+      "approved": false,
+      "status": "PENDING",
+      "ig_permalink": "",
+      "caption": "As Vozes Que Arrepiam o Afro House\n\nPor que vocais em Zulu e Xhosa carregam tanta emoção.\n\nArrasta pro lado para mergulhar nessa curadoria e descobrir novos sons para o seu set.\n\nComente \"AFRO\" aqui embaixo que eu te envio agora no Direct a playlist oficial Afro House - Essencial!\n\nLink na bio: linkme.bio/portifoliodeman"
     },
     {
       "id": "rad-01",
@@ -435,7 +645,7 @@
         "previews/radar_carousels/radar_01_kitty_amor/slide_05.jpg"
       ],
       "local_dir": "outputs/carousels/radar_01_kitty_amor",
-      "caption": "RADAR AFROHOUSEMUNDO 🟢 Em entrevista à Beatportal, Kitty Amor fala sobre manter o Afro House fiel às suas raízes enquanto o gênero explode globalmente. 🌍✨\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "RADAR AFROHOUSEMUNDO 🟢 Em entrevista à Beatportal, Kitty Amor fala sobre manter o Afro House fiel às suas raízes enquanto o gênero explode globalmente. 🌍✨\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -466,7 +676,7 @@
         "previews/radar_carousels/radar_03_zakes_vinyl_blanka/slide_04.jpg"
       ],
       "local_dir": "outputs/carousels/radar_03_zakes_vinyl_blanka",
-      "caption": "RADAR AFROHOUSEMUNDO 🟢 Zakes Bantwini lança vinil exclusivo de 3 faixas e Blanka Mazimela retorna à Get Physical Music com o Mamela EP! 💿🔥\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "RADAR AFROHOUSEMUNDO 🟢 Zakes Bantwini lança vinil exclusivo de 3 faixas e Blanka Mazimela retorna à Get Physical Music com o Mamela EP! 💿🔥\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -476,6 +686,36 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/radar_carousels/radar_03_zakes_vinyl_blanka/slide_03.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/radar_carousels/radar_03_zakes_vinyl_blanka/slide_04.jpg"
       ]
+    },
+    {
+      "id": "jan_w1_08",
+      "day": "QUI",
+      "time": "22:00",
+      "type": "carousel",
+      "tag": "🗓️ Janeiro • Único",
+      "channels": [
+        "IG Carrossel"
+      ],
+      "title": "RISE Berlin & Kazukuta: Comunidade Além da Pista",
+      "sub": "22:00 BRT • 4 slides • CTA AFRO",
+      "cta_keyword": "AFRO",
+      "slides": [
+        "previews/jan_w1_08/slide_01.jpg",
+        "previews/jan_w1_08/slide_02.jpg",
+        "previews/jan_w1_08/slide_03.jpg",
+        "previews/jan_w1_08/slide_04.jpg"
+      ],
+      "local_dir": "outputs/carousels/jan_w1_08",
+      "public_slide_urls": [
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_08/slide_01.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_08/slide_02.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_08/slide_03.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_08/slide_04.jpg"
+      ],
+      "approved": false,
+      "status": "PENDING",
+      "ig_permalink": "",
+      "caption": "RISE Berlin & Kazukuta: Comunidade Além da Pista\n\nColetivos independentes que constroem a cultura afro-eletrônica.\n\nArrasta pro lado para mergulhar nessa curadoria e descobrir novos sons para o seu set.\n\nComente \"AFRO\" aqui embaixo que eu te envio agora no Direct a playlist oficial Afro House - Essencial!\n\nLink na bio: linkme.bio/portifoliodeman"
     },
     {
       "id": "r-01",
@@ -493,7 +733,7 @@
       "cta_keyword": "AFRO",
       "media": "previews/reels_batch_01/reel_01_playlist_essencial.mp4",
       "local_media": "outputs/reels/batch_01/reel_01_playlist_essencial.mp4",
-      "caption": "SEXTOU COM CURADORIA NOVA! 🎧🌍 A playlist oficial Afro House - Essencial está atualizada com 20 faixas obrigatórias para o seu fim de semana.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "SEXTOU COM CURADORIA NOVA! 🎧🌍 A playlist oficial Afro House - Essencial está atualizada com 20 faixas obrigatórias para o seu fim de semana.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -515,11 +755,41 @@
       "cta_keyword": "AFRO",
       "media": "previews/reels_batch_01/reel_02_top5_tracklist.mp4",
       "local_media": "outputs/reels/batch_01/reel_02_top5_tracklist.mp4",
-      "caption": "5 tracks quentes de Afro House para colocar no pen drive antes da pista abrir hoje à noite! 🔥💿\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "5 tracks quentes de Afro House para colocar no pen drive antes da pista abrir hoje à noite! 🔥💿\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
       "public_media_url": "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/reels_batch_01/reel_02_top5_tracklist.mp4"
+    },
+    {
+      "id": "jan_w1_09",
+      "day": "SEX",
+      "time": "16:00",
+      "type": "carousel",
+      "tag": "🗓️ Janeiro • Único",
+      "channels": [
+        "IG Carrossel"
+      ],
+      "title": "Private School Amapiano: O Elo com o Afro House",
+      "sub": "16:00 BRT • 4 slides • CTA AFRO",
+      "cta_keyword": "AFRO",
+      "slides": [
+        "previews/jan_w1_09/slide_01.jpg",
+        "previews/jan_w1_09/slide_02.jpg",
+        "previews/jan_w1_09/slide_03.jpg",
+        "previews/jan_w1_09/slide_04.jpg"
+      ],
+      "local_dir": "outputs/carousels/jan_w1_09",
+      "public_slide_urls": [
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_09/slide_01.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_09/slide_02.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_09/slide_03.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_09/slide_04.jpg"
+      ],
+      "approved": false,
+      "status": "PENDING",
+      "ig_permalink": "",
+      "caption": "Private School Amapiano: O Elo com o Afro House\n\nJazz, acordes quentes e o balanço lento de Joanesburgo.\n\nArrasta pro lado para mergulhar nessa curadoria e descobrir novos sons para o seu set.\n\nComente \"AFRO\" aqui embaixo que eu te envio agora no Direct a playlist oficial Afro House - Essencial!\n\nLink na bio: linkme.bio/portifoliodeman"
     },
     {
       "id": "c-04",
@@ -542,7 +812,7 @@
         "previews/full_04_friday_picks/slide_06.jpg"
       ],
       "local_dir": "outputs/carousels/full_04_friday_picks",
-      "caption": "FRIDAY PICKS 🎧🔥 Nossa seleção semanal do Beatport e Traxsource já está pronta — arrasta para salvar as 5 faixas que estão incendiando os sets.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "FRIDAY PICKS 🎧🔥 Nossa seleção semanal do Beatport e Traxsource já está pronta — arrasta para salvar as 5 faixas que estão incendiando os sets.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -554,6 +824,36 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/full_04_friday_picks/slide_05.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/full_04_friday_picks/slide_06.jpg"
       ]
+    },
+    {
+      "id": "jan_w1_15",
+      "day": "SEX",
+      "time": "19:00",
+      "type": "carousel",
+      "tag": "🗓️ Janeiro • Único",
+      "channels": [
+        "IG Carrossel"
+      ],
+      "title": "Afro-Deep & Glitch: A Sofisticação Sul-Africana",
+      "sub": "19:00 BRT • 4 slides • CTA AFRO",
+      "cta_keyword": "AFRO",
+      "slides": [
+        "previews/jan_w1_15/slide_01.jpg",
+        "previews/jan_w1_15/slide_02.jpg",
+        "previews/jan_w1_15/slide_03.jpg",
+        "previews/jan_w1_15/slide_04.jpg"
+      ],
+      "local_dir": "outputs/carousels/jan_w1_15",
+      "public_slide_urls": [
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_15/slide_01.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_15/slide_02.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_15/slide_03.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_15/slide_04.jpg"
+      ],
+      "approved": false,
+      "status": "PENDING",
+      "ig_permalink": "",
+      "caption": "Afro-Deep & Glitch: A Sofisticação Sul-Africana\n\nO lado mais introspectivo e detalhista da escola de Joanesburgo.\n\nArrasta pro lado para mergulhar nessa curadoria e descobrir novos sons para o seu set.\n\nComente \"AFRO\" aqui embaixo que eu te envio agora no Direct a playlist oficial Afro House - Essencial!\n\nLink na bio: linkme.bio/portifoliodeman"
     },
     {
       "id": "v2-02",
@@ -575,7 +875,7 @@
         "previews/v2_02_red_poster/slide_05.jpg"
       ],
       "local_dir": "outputs/carousels/v2_02_red_poster",
-      "caption": "10 hinos atemporais de Afro House que nunca falham na pista — salva esse poster vermelho para consultar antes do seu próximo set! 🔖🔥\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "10 hinos atemporais de Afro House que nunca falham na pista — salva esse poster vermelho para consultar antes do seu próximo set! 🔖🔥\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -586,6 +886,36 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/v2_02_red_poster/slide_04.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/v2_02_red_poster/slide_05.jpg"
       ]
+    },
+    {
+      "id": "jan_w1_10",
+      "day": "SEX",
+      "time": "22:00",
+      "type": "carousel",
+      "tag": "🗓️ Janeiro • Único",
+      "channels": [
+        "IG Carrossel"
+      ],
+      "title": "Balcony Mix & Sets ao Vivo na África do Sul",
+      "sub": "22:00 BRT • 4 slides • CTA AFRO",
+      "cta_keyword": "AFRO",
+      "slides": [
+        "previews/jan_w1_10/slide_01.jpg",
+        "previews/jan_w1_10/slide_02.jpg",
+        "previews/jan_w1_10/slide_03.jpg",
+        "previews/jan_w1_10/slide_04.jpg"
+      ],
+      "local_dir": "outputs/carousels/jan_w1_10",
+      "public_slide_urls": [
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_10/slide_01.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_10/slide_02.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_10/slide_03.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_10/slide_04.jpg"
+      ],
+      "approved": false,
+      "status": "PENDING",
+      "ig_permalink": "",
+      "caption": "Balcony Mix & Sets ao Vivo na África do Sul\n\nComo transmissões ao vivo aceleraram a exportação do som africano.\n\nArrasta pro lado para mergulhar nessa curadoria e descobrir novos sons para o seu set.\n\nComente \"AFRO\" aqui embaixo que eu te envio agora no Direct a playlist oficial Afro House - Essencial!\n\nLink na bio: linkme.bio/portifoliodeman"
     },
     {
       "id": "r-04",
@@ -603,7 +933,7 @@
       "cta_keyword": "AFRO",
       "media": "previews/reels_batch_01/reel_04_tomorrowland_melodia.mp4",
       "local_media": "outputs/reels/batch_01/reel_04_tomorrowland_melodia.mp4",
-      "caption": "Quando o Afro House toma conta dos maiores festivais do mundo — a energia que conecta África, Europa e Brasil no mesmo compasso! 🎪🌍\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "Quando o Afro House toma conta dos maiores festivais do mundo — a energia que conecta África, Europa e Brasil no mesmo compasso! 🎪🌍\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -629,7 +959,7 @@
         "previews/batch_v3_08_brasil_diaspora/slide_05.jpg"
       ],
       "local_dir": "outputs/carousels/batch_v3_08_brasil_diaspora",
-      "caption": "Não é moda passageira — é reconexão rítmica! 🇧🇷🥁🇿🇦\n\nDo atabaque às congas sul-africanas, entenda por que o Brasil virou uma das pistas mais apaixonadas por Afro House no mundo. De qual cidade você acompanha?\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "Não é moda passageira — é reconexão rítmica! 🇧🇷🥁🇿🇦\n\nDo atabaque às congas sul-africanas, entenda por que o Brasil virou uma das pistas mais apaixonadas por Afro House no mundo. De qual cidade você acompanha?\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -640,6 +970,36 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_08_brasil_diaspora/slide_04.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_08_brasil_diaspora/slide_05.jpg"
       ]
+    },
+    {
+      "id": "jan_w1_11",
+      "day": "SAB",
+      "time": "16:00",
+      "type": "carousel",
+      "tag": "🗓️ Janeiro • Único",
+      "channels": [
+        "IG Carrossel"
+      ],
+      "title": "Afro House Feito no Brasil: Nomes em Ascensão",
+      "sub": "16:00 BRT • 4 slides • CTA AFRO",
+      "cta_keyword": "AFRO",
+      "slides": [
+        "previews/jan_w1_11/slide_01.jpg",
+        "previews/jan_w1_11/slide_02.jpg",
+        "previews/jan_w1_11/slide_03.jpg",
+        "previews/jan_w1_11/slide_04.jpg"
+      ],
+      "local_dir": "outputs/carousels/jan_w1_11",
+      "public_slide_urls": [
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_11/slide_01.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_11/slide_02.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_11/slide_03.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_11/slide_04.jpg"
+      ],
+      "approved": false,
+      "status": "PENDING",
+      "ig_permalink": "",
+      "caption": "Afro House Feito no Brasil: Nomes em Ascensão\n\nA nova geração brasileira conquistando pistas dentro e fora do país.\n\nArrasta pro lado para mergulhar nessa curadoria e descobrir novos sons para o seu set.\n\nComente \"AFRO\" aqui embaixo que eu te envio agora no Direct a playlist oficial Afro House - Essencial!\n\nLink na bio: linkme.bio/portifoliodeman"
     },
     {
       "id": "v3-09",
@@ -661,7 +1021,7 @@
         "previews/batch_v3_09_gravadoras_essenciais/slide_05.jpg"
       ],
       "local_dir": "outputs/carousels/batch_v3_09_gravadoras_essenciais",
-      "caption": "Quer descobrir as próximas IDs da temporada antes de todo mundo? 💿🔎\n\nArrasta e salva essas 7 gravadoras essenciais para seguir no Beatport, Traxsource e Bandcamp.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "Quer descobrir as próximas IDs da temporada antes de todo mundo? 💿🔎\n\nArrasta e salva essas 7 gravadoras essenciais para seguir no Beatport, Traxsource e Bandcamp.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -694,7 +1054,7 @@
         "previews/full_03_culture_scene/slide_06.jpg"
       ],
       "local_dir": "outputs/carousels/full_03_culture_scene",
-      "caption": "A rota sonora que transformou a música eletrônica mundial: África do Sul → Berlim → Ibiza → Brasil. 🌍✨\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "A rota sonora que transformou a música eletrônica mundial: África do Sul → Berlim → Ibiza → Brasil. 🌍✨\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -706,6 +1066,36 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/full_03_culture_scene/slide_05.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/full_03_culture_scene/slide_06.jpg"
       ]
+    },
+    {
+      "id": "jan_w1_12",
+      "day": "SAB",
+      "time": "22:00",
+      "type": "carousel",
+      "tag": "🗓️ Janeiro • Único",
+      "channels": [
+        "IG Carrossel"
+      ],
+      "title": "Ancestral Soul: A Ponte Nova York ↔ África",
+      "sub": "22:00 BRT • 4 slides • CTA AFRO",
+      "cta_keyword": "AFRO",
+      "slides": [
+        "previews/jan_w1_12/slide_01.jpg",
+        "previews/jan_w1_12/slide_02.jpg",
+        "previews/jan_w1_12/slide_03.jpg",
+        "previews/jan_w1_12/slide_04.jpg"
+      ],
+      "local_dir": "outputs/carousels/jan_w1_12",
+      "public_slide_urls": [
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_12/slide_01.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_12/slide_02.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_12/slide_03.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_12/slide_04.jpg"
+      ],
+      "approved": false,
+      "status": "PENDING",
+      "ig_permalink": "",
+      "caption": "Ancestral Soul: A Ponte Nova York ↔ África\n\nAs raízes espirituais que conectam o House clássico ao Afro House.\n\nArrasta pro lado para mergulhar nessa curadoria e descobrir novos sons para o seu set.\n\nComente \"AFRO\" aqui embaixo que eu te envio agora no Direct a playlist oficial Afro House - Essencial!\n\nLink na bio: linkme.bio/portifoliodeman"
     },
     {
       "id": "r-05",
@@ -723,7 +1113,7 @@
       "cta_keyword": "PARCERIA",
       "media": "previews/reels_batch_01/reel_05_envie_sua_musica.mp4",
       "local_media": "outputs/reels/batch_01/reel_05_envie_sua_musica.mp4",
-      "caption": "Lançou track nova de Afro House, 3-Step ou Amapiano — ou está produzindo um evento? 🎧🌍\n\nEnvio editorial gratuito para artistas independentes e pacotes Spotlight Partner para lançamentos, festas e marcas!\n\n💬 Comente \"PARCERIA\" ou \"ENVIAR\" aqui embaixo que eu mando no seu Direct o acesso direto para o Kit de Lançamento gratuito (artistas) e o Mini Media Kit 2026 (eventos & marcas)!\n\n🔗 Link na bio: linkme.bio/portifoliodeman\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "Lançou track nova de Afro House, 3-Step ou Amapiano — ou está produzindo um evento? 🎧🌍\n\nEnvio editorial gratuito para artistas independentes e pacotes Spotlight Partner para lançamentos, festas e marcas!\n\n💬 Comente \"PARCERIA\" ou \"ENVIAR\" aqui embaixo que eu mando no seu Direct o acesso direto para o Kit de Lançamento gratuito (artistas) e o Mini Media Kit 2026 (eventos & marcas)!\n\n🔗 Link na bio: linkme.bio/portifoliodeman\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -750,7 +1140,7 @@
         "previews/full_05_partner_intake/slide_06.jpg"
       ],
       "local_dir": "outputs/carousels/full_05_partner_intake",
-      "caption": "Quer colocar sua faixa, evento ou marca na frente de fãs, DJs e produtores de Afro House? 🌍✨\n\nArrasta para ver como funciona o envio editorial gratuito e as campanhas Spotlight com 25% OFF Founding Partner.\n\n💬 Comente \"PARCERIA\" ou \"ENVIAR\" aqui embaixo que eu mando no seu Direct o acesso direto para o Kit de Lançamento gratuito (artistas) e o Mini Media Kit 2026 (eventos & marcas)!\n\n🔗 Link na bio: linkme.bio/portifoliodeman\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "Quer colocar sua faixa, evento ou marca na frente de fãs, DJs e produtores de Afro House? 🌍✨\n\nArrasta para ver como funciona o envio editorial gratuito e as campanhas Spotlight com 25% OFF Founding Partner.\n\n💬 Comente \"PARCERIA\" ou \"ENVIAR\" aqui embaixo que eu mando no seu Direct o acesso direto para o Kit de Lançamento gratuito (artistas) e o Mini Media Kit 2026 (eventos & marcas)!\n\n🔗 Link na bio: linkme.bio/portifoliodeman\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -762,6 +1152,36 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/full_05_partner_intake/slide_05.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/full_05_partner_intake/slide_06.jpg"
       ]
+    },
+    {
+      "id": "jan_w1_13",
+      "day": "DOM",
+      "time": "16:00",
+      "type": "carousel",
+      "tag": "🗓️ Janeiro • Único",
+      "channels": [
+        "IG Carrossel"
+      ],
+      "title": "Nova Geração: Produtores Para Ficar de Olho em 2027",
+      "sub": "16:00 BRT • 4 slides • CTA AFRO",
+      "cta_keyword": "AFRO",
+      "slides": [
+        "previews/jan_w1_13/slide_01.jpg",
+        "previews/jan_w1_13/slide_02.jpg",
+        "previews/jan_w1_13/slide_03.jpg",
+        "previews/jan_w1_13/slide_04.jpg"
+      ],
+      "local_dir": "outputs/carousels/jan_w1_13",
+      "public_slide_urls": [
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_13/slide_01.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_13/slide_02.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_13/slide_03.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_13/slide_04.jpg"
+      ],
+      "approved": false,
+      "status": "PENDING",
+      "ig_permalink": "",
+      "caption": "Nova Geração: Produtores Para Ficar de Olho em 2027\n\nQuem está moldando a próxima virada sonora das pistas.\n\nArrasta pro lado para mergulhar nessa curadoria e descobrir novos sons para o seu set.\n\nComente \"AFRO\" aqui embaixo que eu te envio agora no Direct a playlist oficial Afro House - Essencial!\n\nLink na bio: linkme.bio/portifoliodeman"
     },
     {
       "id": "v3-07",
@@ -783,7 +1203,7 @@
         "previews/batch_v3_07_lancamento_30d/slide_05.jpg"
       ],
       "local_dir": "outputs/carousels/batch_v3_07_lancamento_30d",
-      "caption": "Produtor de Afro House: nunca mande só a Radio Edit para um DJ! 🎧💿\n\nSalva esse checklist prático para preparar sua Extended Mix, pitch no Spotify e envio para a cena.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "Produtor de Afro House: nunca mande só a Radio Edit para um DJ! 🎧💿\n\nSalva esse checklist prático para preparar sua Extended Mix, pitch no Spotify e envio para a cena.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -815,7 +1235,7 @@
         "previews/batch_v3_10_industria_15b/slide_05.jpg"
       ],
       "local_dir": "outputs/carousels/batch_v3_10_industria_15b",
-      "caption": "O mercado eletrônico global bateu US$ 15,1 bilhões (IMS 2026) — e o Afro House é o motor que mais cresce em toda a cena. 📊🌍\n\nArrasta para ver os números que marcas, gravadoras e festivais estão olhando agora.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n#afrohouse #afrohousemusic #afrohousebrasil #3step #amapiano #afrotech #blackcoffee #keinemusik #musicaeletronica #afrohousemundo",
+      "caption": "O mercado eletrônico global bateu US$ 15,1 bilhões (IMS 2026) — e o Afro House é o motor que mais cresce em toda a cena. 📊🌍\n\nArrasta para ver os números que marcas, gravadoras e festivais estão olhando agora.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.\n\n",
       "approved": false,
       "status": "PENDING",
       "ig_permalink": "",
@@ -826,6 +1246,37 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_10_industria_15b/slide_04.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_10_industria_15b/slide_05.jpg"
       ]
+    },
+    {
+      "id": "jan_w1_14",
+      "day": "DOM",
+      "time": "22:00",
+      "type": "carousel",
+      "tag": "🗓️ Janeiro • Único",
+      "channels": [
+        "IG Carrossel"
+      ],
+      "title": "Angola & Conexão Afro-Lusófona na Eletrônica",
+      "sub": "22:00 BRT • 4 slides • CTA AFRO",
+      "cta_keyword": "AFRO",
+      "slides": [
+        "previews/jan_w1_14/slide_01.jpg",
+        "previews/jan_w1_14/slide_02.jpg",
+        "previews/jan_w1_14/slide_03.jpg",
+        "previews/jan_w1_14/slide_04.jpg"
+      ],
+      "local_dir": "outputs/carousels/jan_w1_14",
+      "public_slide_urls": [
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_14/slide_01.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_14/slide_02.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_14/slide_03.jpg",
+        "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/jan_w1_14/slide_04.jpg"
+      ],
+      "approved": false,
+      "status": "PENDING",
+      "ig_permalink": "",
+      "caption": "Angola & Conexão Afro-Lusófona na Eletrônica\n\nDe Luanda a Lisboa e São Paulo: o groove que fala português.\n\nArrasta pro lado para mergulhar nessa curadoria e descobrir novos sons para o seu set.\n\nComente \"AFRO\" aqui embaixo que eu te envio agora no Direct a playlist oficial Afro House - Essencial!\n\nLink na bio: linkme.bio/portifoliodeman"
     }
-  ]
+  ],
+  "hashtags": false
 }

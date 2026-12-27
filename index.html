@@ -159,8 +159,8 @@
 
     <nav class="nav">
       <a href="#monitor" class="active"><span>📊 Visão 360°</span><span class="nb green">98%</span></a>
-      <a href="#aprovacao"><span>✅ Aprovar Semana</span><span class="nb" id="side-pending">30</span></a>
-      <a href="#plano-mensal"><span>📅 Plano Mensal</span><span class="nb green">280</span></a>
+      <a href="#aprovacao"><span>✅ Aprovar Semana</span><span class="nb" id="side-pending">45</span></a>
+      <a href="#plano-mensal"><span>📅 Janeiro 2027</span><span class="nb green">310</span></a>
       <a href="#automacoes"><span>🤖 Automações</span><span class="nb green">6/6</span></a>
     </nav>
 
@@ -235,9 +235,9 @@
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <span class="pill blue" id="sync-badge">⏳ Conectando ao sistema...</span>
           <div class="filter-row" id="type-filters">
-            <button class="fbtn active" onclick="setFilter('all', this)">Todos (30)</button>
+            <button class="fbtn active" onclick="setFilter('all', this)">Todos (45)</button>
             <button class="fbtn" onclick="setFilter('video', this)">🎬 Vídeos (8)</button>
-            <button class="fbtn" onclick="setFilter('carousel', this)">🖼️ Carrosséis (20)</button>
+            <button class="fbtn" onclick="setFilter('carousel', this)">🖼️ Carrosséis (35)</button>
             <button class="fbtn" onclick="setFilter('editorial', this)">📰 Blog &amp; Newsletter (2)</button>
           </div>
           <button class="btn" onclick="copyApprovedBrief()">📋 Copiar Aprovados</button>
@@ -260,58 +260,59 @@
       <div class="doc-grid" id="editorial-grid" style="margin-top:14px;"></div>
     </section>
 
-    <!-- 2.5 PLANO MENSAL (280 POSTS/MÊS = 70/SEMANA) + LINHAS EDITORIAIS + DOMINGOS DE PRÉ-APROVAÇÃO -->
+    <!-- 2.5 PLANO COMPLETO DE JANEIRO 2027 (310 POSTS DATADOS · 01/01 A 31/01 · SEM HASHTAGS) -->
     <section class="sec" id="plano-mensal">
       <div class="sec-head">
         <div>
-          <h3>📅 Plano Editorial Mensal — 280 Posts/Mês (70/Semana · 50% Vídeo / 50% Carrossel)</h3>
-          <p style="font-size:12px; color:var(--muted);">Visão global das suas linhas editoriais V6 + série semanal datada de Artigos SEO &amp; Hype (tudo pré-aprovado aos domingos às 18h com notificação).</p>
+          <h3>📅 Janeiro 2027 Completo — 310 Posts Datados (10/Dia · 50% Vídeo / 50% Carrossel · Sem Hashtags)</h3>
+          <p style="font-size:12px; color:var(--muted);">Todos os 31 dias de Janeiro (01/01 a 31/01) com horário BRT (08:30–22:00), legenda limpa sem hashtags, CTA Fase 1 e pré-aprovação todo domingo às 18h (Artigos SEO + Hype + 70 posts).</p>
         </div>
-        <span class="pill gold">140 🎬 Vídeos + 140 🖼️ Carrosséis · 161 Fotos Únicas (0 Repetição)</span>
+        <span class="pill gold">155 🎬 Vídeos + 155 🖼️ Carrosséis · 0 Hashtags · 161 Fotos Únicas</span>
       </div>
 
-      <!-- 4-SUNDAY PRE-APPROVAL & PRE-SCHEDULING CADENCE -->
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:16px;" id="sunday-cadence-grid"></div>
+      <!-- 5 JANUARY SUNDAYS PRE-APPROVAL CADENCE -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:16px;" id="sunday-cadence-grid"></div>
 
       <!-- GLOBAL EDITORIAL LINES DISTRIBUTION -->
       <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-          <strong style="font-size:13px;">🧭 Visão Global das Linhas Editoriais (MASTER 280)</strong>
-          <span style="font-size:11.5px;color:var(--muted);">Clique em qualquer linha abaixo para filtrar o calendário</span>
+          <strong style="font-size:13px;">🧭 Visão Global das Linhas Editoriais (Janeiro • 310 Posts)</strong>
+          <span style="font-size:11.5px;color:var(--muted);">Clique em qualquer linha para filtrar os dias de Janeiro</span>
         </div>
         <div id="lines-bars" style="display:flex;flex-wrap:wrap;gap:7px;"></div>
       </div>
 
-      <!-- INTERACTIVE 280-POST MONTHLY CALENDAR TABLE -->
+      <!-- INTERACTIVE 310-POST JANUARY DAY-BY-DAY TABLE -->
       <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
           <div class="filter-row" id="m280-weeks">
-            <button class="fbtn active" onclick="setM280Week(1, this)">Semana 1 (D01–D07 · 70)</button>
-            <button class="fbtn" onclick="setM280Week(2, this)">Semana 2 (D08–D14 · 70)</button>
-            <button class="fbtn" onclick="setM280Week(3, this)">Semana 3 (D15–D21 · 70)</button>
-            <button class="fbtn" onclick="setM280Week(4, this)">Semana 4 (D22–D28 · 70)</button>
-            <button class="fbtn" onclick="setM280Week(0, this)">Mês Todo (280)</button>
+            <button class="fbtn active" onclick="setM280Week(1, this)">Sem 1 (01–07 Jan · 70)</button>
+            <button class="fbtn" onclick="setM280Week(2, this)">Sem 2 (08–14 Jan · 70)</button>
+            <button class="fbtn" onclick="setM280Week(3, this)">Sem 3 (15–21 Jan · 70)</button>
+            <button class="fbtn" onclick="setM280Week(4, this)">Sem 4 (22–28 Jan · 70)</button>
+            <button class="fbtn" onclick="setM280Week(5, this)">Final (29–31 Jan · 30)</button>
+            <button class="fbtn" onclick="setM280Week(0, this)">Janeiro Todo (310)</button>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <select id="m280-fmt" onchange="renderM280()" style="background:#0f1116;color:#fff;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:11.5px;">
               <option value="ALL">Todos Formatos (50/50)</option>
-              <option value="Vídeo">🎬 Só Vídeos (140)</option>
-              <option value="Carrossel">🖼️ Só Carrosséis (140)</option>
+              <option value="Vídeo">🎬 Só Vídeos (155)</option>
+              <option value="Carrossel">🖼️ Só Carrosséis (155)</option>
             </select>
-            <input id="m280-q" oninput="renderM280()" placeholder="Buscar artista ou tema..." style="background:#0f1116;color:#fff;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:11.5px;width:180px;" />
+            <input id="m280-q" oninput="renderM280()" placeholder="Buscar data (ex: 05/01), artista..." style="background:#0f1116;color:#fff;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:11.5px;width:200px;" />
           </div>
         </div>
-        <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;" id="m280-count">Carregando 280 pautas...</div>
-        <div style="overflow-x:auto;max-height:420px;overflow-y:auto;border:1px solid var(--border);border-radius:9px;">
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;" id="m280-count">Carregando 310 posts de Janeiro 2027...</div>
+        <div style="overflow-x:auto;max-height:440px;overflow-y:auto;border:1px solid var(--border);border-radius:9px;">
           <table style="width:100%;border-collapse:collapse;font-size:12px;">
             <thead style="position:sticky;top:0;background:#12151d;z-index:2;">
               <tr style="text-align:left;color:var(--muted);border-bottom:1px solid var(--border);">
-                <th style="padding:9px 10px;">Dia</th>
+                <th style="padding:9px 10px;">Data &amp; Hora</th>
                 <th style="padding:9px 10px;">Formato</th>
                 <th style="padding:9px 10px;">Artista / Entidade</th>
                 <th style="padding:9px 10px;">Linha Editorial</th>
                 <th style="padding:9px 10px;">Pauta / Headline</th>
-                <th style="padding:9px 10px;">Status</th>
+                <th style="padding:9px 10px;">Legenda</th>
               </tr>
             </thead>
             <tbody id="m280-tbody"></tbody>
@@ -463,8 +464,11 @@
         loaded.items.forEach(q => {
           queueMeta[q.id] = q;
           if (localBridgeLive) approved[q.id] = !!q.approved;
-          const it = ITEMS.find(x => x.id === q.id);
-          if (it) {
+          let it = ITEMS.find(x => x.id === q.id);
+          if (!it) {
+            it = { ...q };
+            ITEMS.push(it);
+          } else {
             it.time = q.time;
             it.caption = q.caption;
             it.cta_keyword = q.cta_keyword;
@@ -670,27 +674,30 @@
 
     render();
 
-    // --- MONTHLY 280-POST EDITORIAL CALENDAR LOADER ---
-    let M280 = null;
+    // --- FULL JANUARY 2027 (310 DATED POSTS, ZERO HASHTAGS) LOADER ---
+    let JAN = null;
     let m280Week = 1;
     let m280Line = "ALL";
-    fetch("data/master_280.json").then(r => r.json()).then(d => {
-      M280 = d;
+    fetch("data/january_2027_plan.json").then(r => r.json()).then(d => {
+      JAN = d;
       const sc = document.getElementById("sunday-cadence-grid");
-      sc.innerHTML = (d.sunday_cadence || []).map(w => `
+      sc.innerHTML = (d.sundays || []).map(w => `
         <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;">
-          <div style="font-size:11px;font-weight:800;color:var(--gold);margin-bottom:4px;">🔔 ${w.approval_sunday}</div>
-          <div style="font-size:12px;font-weight:700;margin-bottom:4px;">${w.social_quota}</div>
-          <div style="font-size:11px;color:var(--muted);">📰 ${w.articles_drop}<br/>🔥 ${w.hype_drop}</div>
+          <div style="font-size:11px;font-weight:800;color:var(--gold);margin-bottom:4px;">🔔 ${w.label}</div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:4px;">${w.week}</div>
+          <div style="font-size:11px;color:var(--muted);">📊 ${w.quota}<br/>📰 ${w.articles}<br/>🔥 ${w.hype}</div>
         </div>
       `).join("");
+      const counts = {};
+      (d.posts || []).forEach(p => { counts[p.line] = (counts[p.line] || 0) + 1; });
+      const topLines = Object.entries(counts).sort((a,b) => b[1] - a[1]).slice(0, 16);
       const lb = document.getElementById("lines-bars");
-      lb.innerHTML = `<button class="fbtn active" onclick="setM280Line('ALL', this)">Todas (${d.total})</button>` +
-        (d.lines_summary || []).slice(0, 16).map(l => `<button class="fbtn" onclick="setM280Line('${l.line.replace(/'/g,"\\'")}', this)">${l.line} (${l.count})</button>`).join("");
+      lb.innerHTML = `<button class="fbtn active" onclick="setM280Line('ALL', this)">Todas (${d.total_posts})</button>` +
+        topLines.map(([line, cnt]) => `<button class="fbtn" onclick="setM280Line('${line.replace(/'/g,"\\'")}', this)">${line} (${cnt})</button>`).join("");
       renderM280();
     }).catch(() => {
       const el = document.getElementById("m280-count");
-      if (el) el.textContent = "Abra via servidor HTTP / GitHub Pages para carregar data/master_280.json.";
+      if (el) el.textContent = "Abra via localhost:8787 ou GitHub Pages para carregar data/january_2027_plan.json.";
     });
 
     function setM280Week(w, btn) {
@@ -705,26 +712,39 @@
       btn.classList.add("active");
       renderM280();
     }
+    window.previewJanCaption = (id) => {
+      if (!JAN) return;
+      const p = JAN.posts.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("zm-title").textContent = `${p.date_br} (${p.weekday}) • ${p.time} BRT — ${p.artist}`;
+      document.getElementById("zm-meta").textContent = `${p.format} • ${p.line} • CTA: Comente "${p.cta_keyword}" • 0 Hashtags`;
+      document.getElementById("zm-body").innerHTML = `<div style="background:#0e1015;border:1px solid var(--border);border-radius:10px;padding:16px;text-align:left;white-space:pre-wrap;font-size:13px;line-height:1.6;color:#f5f5f4;">${p.caption.replace(/</g,'&lt;')}</div>`;
+      const btn = document.getElementById("zm-approve");
+      btn.textContent = "📋 Copiar Legenda";
+      btn.className = "btn btn-gold";
+      btn.onclick = () => { if (navigator.clipboard) navigator.clipboard.writeText(p.caption); btn.textContent = "✅ Copiada!"; };
+      document.getElementById("zoom-modal").classList.add("open");
+    };
     function renderM280() {
-      if (!M280) return;
+      if (!JAN) return;
       const fmt = document.getElementById("m280-fmt").value;
       const q = (document.getElementById("m280-q").value || "").trim().toLowerCase();
-      const rows = M280.items.filter(it => {
+      const rows = JAN.posts.filter(it => {
         if (m280Week && it.week !== m280Week) return false;
         if (m280Line !== "ALL" && it.line !== m280Line) return false;
         if (fmt !== "ALL" && !it.format.includes(fmt)) return false;
-        if (q && !(it.artist.toLowerCase().includes(q) || it.headline.toLowerCase().includes(q) || it.line.toLowerCase().includes(q))) return false;
+        if (q && !(it.date_br.includes(q) || it.artist.toLowerCase().includes(q) || it.headline.toLowerCase().includes(q) || it.line.toLowerCase().includes(q))) return false;
         return true;
       });
-      document.getElementById("m280-count").textContent = `Exibindo ${rows.length} de ${M280.total} pautas • 50% Vídeo / 50% Carrossel`;
+      document.getElementById("m280-count").textContent = `Exibindo ${rows.length} de ${JAN.total_posts} posts de Janeiro 2027 • 50% Vídeo / 50% Carrossel • Sem Hashtags`;
       document.getElementById("m280-tbody").innerHTML = rows.map(it => `
         <tr style="border-bottom:1px solid rgba(255,255,255,.06);">
-          <td style="padding:8px 10px;white-space:nowrap;color:var(--gold);font-weight:800;">D${String(it.day).padStart(2,'0')} · S${it.slot}</td>
+          <td style="padding:8px 10px;white-space:nowrap;color:var(--gold);font-weight:800;">${it.date_br} (${it.weekday}) · ${it.time}</td>
           <td style="padding:8px 10px;white-space:nowrap;">${it.format}</td>
           <td style="padding:8px 10px;font-weight:700;">${it.instagram ? `<a href="${it.instagram}" target="_blank" style="color:#fff;text-decoration:none;">${it.artist} ↗</a>` : it.artist}</td>
           <td style="padding:8px 10px;"><span class="pill blue">${it.line || it.type}</span></td>
           <td style="padding:8px 10px;color:#d6d3d1;">${it.headline}</td>
-          <td style="padding:8px 10px;white-space:nowrap;"><span class="pill ${it.status==='Pré-agendado'?'green':'gold'}">${it.status}</span></td>
+          <td style="padding:8px 10px;white-space:nowrap;"><button class="btn" onclick="previewJanCaption('${it.id}')">📝 Ver</button></td>
         </tr>
       `).join("");
     }
