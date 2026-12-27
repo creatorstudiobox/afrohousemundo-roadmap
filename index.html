@@ -229,20 +229,29 @@
     <section class="sec" id="aprovacao">
       <div class="sec-head">
         <div>
-          <h3>✅ Aprovação Semanal — Packs Visuais por Dia da Semana</h3>
-          <p style="font-size:12px; color:var(--muted);">Cada dia já tem seu pack organizado (Vídeos + Carrosséis). Clique na prévia para ampliar ou aprove o dia inteiro em 1 clique.</p>
+          <h3>✅ Aprovação Semanal — Packs Visuais, Tópicos &amp; Newsletter (Todas as Semanas)</h3>
+          <p style="font-size:12px; color:var(--muted);">Alterne entre Semana 1 a 5 de Janeiro para ver os slots diários (SEG–DOM), os tópicos de Artigos SEO e a edição da Newsletter Beehiiv da semana.</p>
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <span class="pill blue" id="sync-badge">⏳ Conectando ao sistema...</span>
           <div class="filter-row" id="type-filters">
-            <button class="fbtn active" onclick="setFilter('all', this)">Todos (45)</button>
-            <button class="fbtn" onclick="setFilter('video', this)">🎬 Vídeos (8)</button>
-            <button class="fbtn" onclick="setFilter('carousel', this)">🖼️ Carrosséis (35)</button>
-            <button class="fbtn" onclick="setFilter('editorial', this)">📰 Blog &amp; Newsletter (2)</button>
+            <button class="fbtn active" onclick="setFilter('all', this)">Todos</button>
+            <button class="fbtn" onclick="setFilter('video', this)">🎬 Vídeos</button>
+            <button class="fbtn" onclick="setFilter('carousel', this)">🖼️ Carrosséis</button>
+            <button class="fbtn" onclick="setFilter('editorial', this)">📰 Tópicos &amp; Newsletter</button>
           </div>
           <button class="btn" onclick="copyApprovedBrief()">📋 Copiar Aprovados</button>
-          <button class="btn btn-gold" onclick="approveAllVisible()">✅ Aprovar Todos</button>
+          <button class="btn btn-gold" onclick="approveAllVisible()">✅ Aprovar Semana</button>
         </div>
+      </div>
+
+      <!-- SELETOR DE TODAS AS SEMANAS DE JANEIRO -->
+      <div class="filter-row" id="week-filters" style="margin-bottom:10px;">
+        <button class="fbtn active" onclick="setWeekFilter(1, this)">🗓️ Semana 1 (01–07 Jan · 🟢 43 Visuais Prontos)</button>
+        <button class="fbtn" onclick="setWeekFilter(2, this)">🗓️ Semana 2 (08–14 Jan · 70 Slots)</button>
+        <button class="fbtn" onclick="setWeekFilter(3, this)">🗓️ Semana 3 (15–21 Jan · 70 Slots)</button>
+        <button class="fbtn" onclick="setWeekFilter(4, this)">🗓️ Semana 4 (22–28 Jan · 70 Slots)</button>
+        <button class="fbtn" onclick="setWeekFilter(5, this)">🗓️ Semana 5 (29–31 Jan · 30 Slots)</button>
       </div>
 
       <div class="filter-row" id="day-filters" style="margin-bottom:14px;">
@@ -255,6 +264,9 @@
         <button class="fbtn" onclick="setDayFilter('SAB', this)">SÁB</button>
         <button class="fbtn" onclick="setDayFilter('DOM', this)">DOM</button>
       </div>
+
+      <!-- TÓPICOS SEO + NEWSLETTER BEEHIIV + HYPE DA SEMANA SELECIONADA -->
+      <div id="weekly-editorial-hub" style="margin-bottom:16px;"></div>
 
       <div id="approval-grid" style="display:flex;flex-direction:column;gap:18px;"></div>
       <div class="doc-grid" id="editorial-grid" style="margin-top:14px;"></div>
@@ -438,6 +450,116 @@
     let approved = JSON.parse(localStorage.getItem(KEY) || "{}");
     let filter = "all";
     let dayFilter = "ALL";
+    let weekFilter = 1;
+
+    const WEEKLY_EDITORIAL_PACKS = {
+      1: {
+        label: "Semana 1 (01–07 Jan)",
+        articles: [
+          { id: "seo-w1-1", cat: "MERCADO & DADOS", title: "Por que a Alemanha virou o #1 mundial do Afro House em 2026–2027 (Análise IMS + Splice +778%)", kw: "afro house alemanha 2027", status: "Pronto p/ Aprovar" },
+          { id: "seo-w1-2", cat: "HISTÓRIA & RAÍZES", title: "De Durban e Soweto para o Mundo: A Linha do Tempo Completa do Afro House (1990–2027)", kw: "historia do afro house", status: "Pronto p/ Aprovar" },
+          { id: "seo-w1-3", cat: "TÉCNICA & SET", title: "Percussão ao Vivo e 3-Step: Como Estruturar um Set de Afro House Entre 118 e 122 BPM", kw: "como tocar afro house dj", status: "Pronto p/ Aprovar" }
+        ],
+        newsletter: {
+          id: "nl-w1",
+          edition: "Edição #01 • Domingo 03/01 às 18h (Beehiiv)",
+          subject: "🌍 O salto de +778% do Afro House, a virada de Berlim e 5 faixas pro seu set",
+          sections: [
+            "Ensaio Principal: Como o som de Durban conquistou o topo global sem perder a raiz",
+            "Radar da Semana: Black Coffee em Lagos, Shimza vs. IA na música e Tomorrowland Melodia",
+            "Friday Picks (Spotify): Drive, Thandaza, Osama, The Akan e Darling + 15 novidades",
+            "Radar de Equipamentos & Plugins ($0/mês afiliados): fones + packs essenciais"
+          ]
+        },
+        hype: "🎧 Playlist Afro House - Essencial (20 faixas atualizadas Beatport/Traxsource) + Hype Drop: Keinemusik, Black Coffee, Thakzin"
+      },
+      2: {
+        label: "Semana 2 (08–14 Jan)",
+        articles: [
+          { id: "seo-w2-1", cat: "SUBGÊNEROS", title: "O Que É 3-Step? Entenda a Nova Batida Sul-Africana Criada por Thakzin Que Dominou os Sets", kw: "o que e 3-step afro house", status: "Pauta Pronta" },
+          { id: "seo-w2-2", cat: "PALCOS & FESTIVAIS", title: "Rota 2027: De Tulum (Zamna) a Hï Ibiza — Os Maiores Palcos de Afro House do Planeta", kw: "festivais afro house 2027", status: "Pauta Pronta" },
+          { id: "seo-w2-3", cat: "PRODUÇÃO", title: "Private School Amapiano vs. Afro House: BPM, Log Drum e Como Misturar os Dois no Set", kw: "amapiano vs afro house", status: "Pauta Pronta" }
+        ],
+        newsletter: {
+          id: "nl-w2",
+          edition: "Edição #02 • Domingo 10/01 às 18h (Beehiiv)",
+          subject: "🥁 3-Step explicado em 3 minutos + os festivais que estão bombando em Janeiro",
+          sections: [
+            "Ensaio Principal: A revolução rítmica do 3-Step (Thakzin, Bun Xapa e a nova escola)",
+            "Radar da Semana: Temporada de Tulum/Zamna, lançamentos da MoBlack e Kunye",
+            "Friday Picks (Spotify): +10 faixas frescas de Beatport & Traxsource",
+            "Destaque Brasil: Novos produtores brasileiros entrando nos charts europeus"
+          ]
+        },
+        hype: "🔥 Hype Drop Sem 2: 3-Step Especial + Atualização Semanal da Playlist (10 novas faixas)"
+      },
+      3: {
+        label: "Semana 3 (15–21 Jan)",
+        articles: [
+          { id: "seo-w3-1", cat: "CENA BRASIL", title: "Afro House no Brasil em 2027: Maz, Antdot, Curol, Jessica Brankka e os Clubs Que Lideram o Movimento", kw: "afro house brasil djs", status: "Pauta Pronta" },
+          { id: "seo-w3-2", cat: "VOCAIS & CULTURA", title: "As Vozes da África do Sul: Como Vocais em Zulu e Xhosa Emocionam Pistas no Mundo Inteiro", kw: "vocais afro house zulu", status: "Pauta Pronta" },
+          { id: "seo-w3-3", cat: "SELOS", title: "10 Gravadoras Independentes de Afro House Que Todo DJ Precisa Garimpar Toda Sexta", kw: "melhores gravadoras afro house", status: "Pauta Pronta" }
+        ],
+        newsletter: {
+          id: "nl-w3",
+          edition: "Edição #03 • Domingo 17/01 às 18h (Beehiiv)",
+          subject: "🇧🇷 A força do Afro-Brazilian House + 10 selos para garimpar antes de todo mundo",
+          sections: [
+            "Ensaio Principal: Por que o DNA percussivo do Brasil virou passaporte para Ibiza e Berlim",
+            "Radar da Semana: Releases da Dawn Patrol, Madorasindahouse e Seres Produções",
+            "Friday Picks (Spotify): Especial Vocais Africanos & Afro-Brazilian Grooves",
+            "Guia de Envio: Como artistas independentes podem enviar faixas para curadores"
+          ]
+        },
+        hype: "🇧🇷 Hype Drop Sem 3: Especial Cena Brasil & Eixo Afro-Lusófono (Angola ↔ Brasil ↔ Lisboa)"
+      },
+      4: {
+        label: "Semana 4 (22–28 Jan)",
+        articles: [
+          { id: "seo-w4-1", cat: "AFRO-TECH", title: "Afro-Tech Explicado: Nitefreak, Hyenah, Caiiro e o Som das 3 da Manhã nos Clubs", kw: "afro tech o que e", status: "Pauta Pronta" },
+          { id: "seo-w4-2", cat: "INDÚSTRIA & IA", title: "Inteligência Artificial no Afro House: O Caso Shimza e o Futuro dos Direitos Autorais", kw: "ia na musica eletronica afro house", status: "Pauta Pronta" },
+          { id: "seo-w4-3", cat: "CARREIRA DJ", title: "Como Gravar Sets em Vídeo (Estilo Balcony Mix & Kunye) Para Explodir Seu Alcance no YouTube", kw: "como gravar dj set video", status: "Pauta Pronta" }
+        ],
+        newsletter: {
+          id: "nl-w4",
+          edition: "Edição #04 • Domingo 24/01 às 18h (Beehiiv)",
+          subject: "🌑 O lado sombrio do Afro-Tech + como gravar sets em vídeo que viralizam",
+          sections: [
+            "Ensaio Principal: Do sunset ao peak-time das 3h — anatomia do Afro-Tech",
+            "Radar da Semana: Debates de IA na música, novas residências e turnês",
+            "Friday Picks (Spotify): 10 faixas de alta pressão para pista cheia",
+            "Bastidores: Curadoria de equipamentos de gravação de áudio/vídeo para DJs"
+          ]
+        },
+        hype: "🌑 Hype Drop Sem 4: Especial Afro-Tech Peak-Time + DJ Mix Pack Mensal"
+      },
+      5: {
+        label: "Semana 5 (29–31 Jan)",
+        articles: [
+          { id: "seo-w5-1", cat: "FECHAMENTO MENSAL", title: "As 25 Melhores Faixas de Afro House de Janeiro 2027 (Ranking Beatport + Traxsource + Editorial)", kw: "melhores afro house janeiro 2027", status: "Pauta Pronta" },
+          { id: "seo-w5-2", cat: "TENDÊNCIAS FEV", title: "O Que Vem em Fevereiro 2027: Carnaval, Festivais de Verão e Lançamentos Mais Aguardados", kw: "lancamentos afro house fevereiro 2027", status: "Pauta Pronta" }
+        ],
+        newsletter: {
+          id: "nl-w5",
+          edition: "Edição #05 • Domingo 31/01 às 18h (Beehiiv)",
+          subject: "🏆 Fechamento de Janeiro: Top 25 faixas do mês + Radar de Fevereiro & Carnaval",
+          sections: [
+            "Ensaio Principal: Balanço completo de Janeiro 2027 na cena global e no Brasil",
+            "Top 25 do Mês: As faixas mais tocadas e salvas na Afro House - Essencial",
+            "Agenda de Fevereiro: Festas, festivais e apostas para o Carnaval eletrônico",
+            "Abertura de Vagas Partner/Spotlight para lançamentos de Fevereiro"
+          ]
+        },
+        hype: "🏆 Hype Drop Sem 5: Fechamento Top 25 Janeiro + Preview Fevereiro 2027"
+      }
+    };
+
+    window.setWeekFilter = (w, btn) => {
+      weekFilter = w;
+      document.querySelectorAll("#week-filters .fbtn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      render();
+    };
     const slideIdx = {};
 
     async function hydrateQueue() {
@@ -632,9 +754,52 @@
           </div>`;
       };
 
+      // Render Weekly Editorial Hub (SEO Topics + Beehiiv Newsletter + Hype Drop for selected week)
+      const hub = document.getElementById("weekly-editorial-hub");
+      const wp = WEEKLY_EDITORIAL_PACKS[weekFilter];
+      if (hub && wp) {
+        const nlOk = !!approved[wp.newsletter.id];
+        hub.innerHTML = `
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+                <strong style="font-size:13px;color:var(--gold);">📰 Tópicos de Artigos SEO — ${wp.label}</strong>
+                <span class="pill blue">${wp.articles.length} artigos</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${wp.articles.map(a => {
+                  const aOk = !!approved[a.id];
+                  return `<div style="background:rgba(255,255,255,.025);border:1px solid ${aOk?'rgba(34,197,94,.45)':'var(--border)'};border-radius:9px;padding:9px 11px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                    <div>
+                      <div style="font-size:10px;font-weight:800;color:var(--gold);letter-spacing:.06em;">${a.cat} • KW: ${a.kw}</div>
+                      <div style="font-size:12.5px;font-weight:700;line-height:1.35;margin-top:2px;">${a.title}</div>
+                    </div>
+                    <button class="btn ${aOk?'btn-green':'btn-gold'}" style="white-space:nowrap;font-size:11px;padding:5px 9px;" onclick="toggleAppr('${a.id}',event)">${aOk?'✅ Ok':'Aprovar'}</button>
+                  </div>`;
+                }).join("")}
+              </div>
+            </div>
+            <div style="background:var(--card);border:1px solid ${nlOk?'rgba(34,197,94,.45)':'var(--border)'};border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
+                  <strong style="font-size:13px;color:#38bdf8;">✉️ Newsletter Beehiiv — ${wp.newsletter.edition}</strong>
+                  <button class="btn ${nlOk?'btn-green':'btn-gold'}" style="font-size:11px;padding:5px 10px;" onclick="toggleAppr('${wp.newsletter.id}',event)">${nlOk?'✅ Aprovada':'Aprovar Newsletter'}</button>
+                </div>
+                <div style="font-size:12.5px;font-weight:800;color:#fff;margin-bottom:8px;">Assunto: ${wp.newsletter.subject}</div>
+                <ul style="margin:0;padding-left:16px;font-size:11.5px;color:#d6d3d1;line-height:1.5;">
+                  ${wp.newsletter.sections.map(s => `<li>${s}</li>`).join("")}
+                </ul>
+              </div>
+              <div style="font-size:11.5px;color:var(--gold);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:8px 10px;">
+                ${wp.hype}
+              </div>
+            </div>
+          </div>`;
+      }
+
       if (!showVisual) {
         grid.innerHTML = "";
-      } else {
+      } else if (weekFilter === 1) {
         const daysToShow = dayFilter === "ALL" ? DAYS_META : DAYS_META.filter(d => d.key === dayFilter);
         grid.innerHTML = daysToShow.map(dm => {
           const dayItems = ITEMS.filter(x => x.day === dm.key && (filter === "all" || x.type === filter));
@@ -654,6 +819,61 @@
               <div class="compact-grid">${dayItems.map(renderCard).join("")}</div>
             </div>`;
         }).join("");
+      } else {
+        // Semanas 2, 3, 4 e 5: renderiza os slots diários direto de january_2027_plan.json por dia da semana!
+        const janPosts = (JAN && JAN.posts) ? JAN.posts.filter(p => p.week === weekFilter) : [];
+        const byDate = {};
+        janPosts.forEach(p => {
+          if (dayFilter !== "ALL" && p.weekday !== dayFilter) return;
+          const isVid = p.format.includes("Vídeo");
+          if (filter === "video" && !isVid) return;
+          if (filter === "carousel" && isVid) return;
+          const k = `${p.date_br} (${p.weekday})`;
+          if (!byDate[k]) byDate[k] = [];
+          byDate[k].push(p);
+        });
+        const entries = Object.entries(byDate);
+        if (!entries.length) {
+          grid.innerHTML = `<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;color:var(--muted);font-size:13px;">Carregando os slots da Semana ${weekFilter} de Janeiro 2027...</div>`;
+        } else {
+          grid.innerHTML = entries.map(([dateLbl, list]) => {
+            const vCnt = list.filter(x => x.format.includes("Vídeo")).length;
+            const cCnt = list.length - vCnt;
+            const allOk = list.every(x => approved[x.id]);
+            return `
+              <div style="background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:14px;padding:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                  <div>
+                    <strong style="font-size:13.5px;color:var(--gold);">📅 ${dateLbl}</strong>
+                    <span style="font-size:11.5px;color:var(--muted);margin-left:8px;">🎬 ${vCnt} Vídeos · 🖼️ ${cCnt} Carrosséis • Pautas &amp; Legendas Prontas (0 Hashtags)</span>
+                  </div>
+                  <button class="btn ${allOk?'btn-green':'btn-gold'}" onclick="approveJanDay(${weekFilter}, '${dateLbl}')">${allOk?'✅ Dia Aprovado':'✅ Aprovar Dia'}</button>
+                </div>
+                <div class="compact-grid">
+                  ${list.map(it => {
+                    const ok = !!approved[it.id];
+                    const isVid = it.format.includes("Vídeo");
+                    return `
+                      <div class="m-card ${ok?'approved':''}" style="padding:11px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+                        <div>
+                          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+                            <span class="pill ${isVid?'gold':'blue'}" style="font-size:10px;">${it.format}</span>
+                            <span style="font-size:11px;color:var(--muted);font-weight:700;">⏰ ${it.time} BRT</span>
+                          </div>
+                          <div style="font-size:12.5px;font-weight:800;color:#fff;margin-bottom:3px;">${it.artist}</div>
+                          <div style="font-size:11.5px;color:#d6d3d1;line-height:1.35;margin-bottom:5px;">${it.headline}</div>
+                          <div style="font-size:10.5px;color:var(--muted);">🧭 ${it.line} • 💬 Comente "${it.cta_keyword}"</div>
+                        </div>
+                        <div class="m-actions" style="margin-top:4px;">
+                          <button class="btn" onclick="previewJanCaption('${it.id}')">📝 Legenda</button>
+                          <button class="btn ${ok?'btn-green':'btn-gold'}" onclick="toggleAppr('${it.id}',event)">${ok?'✅ Aprovado':'Aprovar'}</button>
+                        </div>
+                      </div>`;
+                  }).join("")}
+                </div>
+              </div>`;
+          }).join("");
+        }
       }
 
       const egrid = document.getElementById("editorial-grid");
@@ -695,11 +915,22 @@
       lb.innerHTML = `<button class="fbtn active" onclick="setM280Line('ALL', this)">Todas (${d.total_posts})</button>` +
         topLines.map(([line, cnt]) => `<button class="fbtn" onclick="setM280Line('${line.replace(/'/g,"\\'")}', this)">${line} (${cnt})</button>`).join("");
       renderM280();
+      render();
     }).catch(() => {
       const el = document.getElementById("m280-count");
       if (el) el.textContent = "Abra via localhost:8787 ou GitHub Pages para carregar data/january_2027_plan.json.";
     });
 
+    window.approveJanDay = (wk, dateLbl) => {
+      if (!JAN) return;
+      const upd = {};
+      JAN.posts.filter(p => p.week === wk && `${p.date_br} (${p.weekday})` === dateLbl).forEach(p => {
+        approved[p.id] = true;
+        upd[p.id] = { approved: true };
+      });
+      syncToSystem(upd);
+      render();
+    };
     function setM280Week(w, btn) {
       m280Week = w;
       document.querySelectorAll("#m280-weeks .fbtn").forEach(b => b.classList.remove("active"));
