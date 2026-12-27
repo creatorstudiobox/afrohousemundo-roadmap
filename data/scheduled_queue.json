@@ -1340,8 +1340,8 @@
       "local_dir": "outputs/carousels/batch_v3_10_industria_15b",
       "caption": "O mercado eletrônico global bateu US$ 15,1 bilhões (IMS 2026) — e o Afro House é o motor que mais cresce em toda a cena. 📊🌍\n\nArrasta para ver os números que marcas, gravadoras e festivais estão olhando agora.\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.",
       "approved": true,
-      "status": "APPROVED_SCHEDULED",
-      "ig_permalink": "",
+      "status": "PUBLISHED",
+      "ig_permalink": "https://www.instagram.com/p/DheFLh1lcFg/",
       "public_slide_urls": [
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_10_industria_15b/slide_01.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_10_industria_15b/slide_02.jpg",
@@ -1349,7 +1349,9 @@
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_10_industria_15b/slide_04.jpg",
         "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/batch_v3_10_industria_15b/slide_05.jpg"
       ],
-      "download_zip": "downloads/v3-10.zip"
+      "download_zip": "downloads/v3-10.zip",
+      "ig_media_id": "17918238003565709",
+      "published_at": "2026-12-27 20:12"
     },
     {
       "id": "jan_w1_14",
