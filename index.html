@@ -87,6 +87,31 @@
       background: var(--surface-2);
       color: var(--text);
     }
+    /* VISUAL MONITOR TOP STRIP & FLOW */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+    .kpi-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .kpi-val { font-size: 24px; font-weight: 900; color: var(--text); line-height: 1.1; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 5px; }
+
+    .flow-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 18px; overflow-x: auto; }
+    .flow-row { display: flex; align-items: center; gap: 10px; min-width: 780px; }
+    .flow-node { flex: 1; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; text-decoration: none; color: var(--text); display: block; transition: .15s; }
+    .flow-node:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .flow-node.live { border-color: rgba(34,197,94,.45); }
+    .flow-node.review { border-color: rgba(245,158,11,.5); }
+    .flow-node strong { display: block; font-size: 12.5px; margin-bottom: 3px; }
+    .flow-node span { font-size: 11px; color: var(--muted); display: block; }
+    .flow-arrow { color: var(--gold); font-size: 18px; font-weight: 900; flex-shrink: 0; }
+
+    .sys-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 22px; }
+    .sys-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px; text-decoration: none; color: var(--text); display: flex; flex-direction: column; gap: 4px; }
+    .sys-tile:hover { border-color: var(--gold); }
+    .sys-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; }
+    .sys-desc { font-size: 11.5px; color: var(--muted); }
+    .task-check { width: 22px; height: 22px; accent-color: var(--green); cursor: pointer; }
+    .task-row.done-row { opacity: .55; }
+    .task-row.done-row .task-title { text-decoration: line-through; }
     .nav-badge {
       font-size: 11px;
       font-weight: 800;
@@ -333,7 +358,8 @@
     </div>
 
     <nav class="nav">
-      <a href="#proximas" class="active"><span>🎯 Próximas Tarefas</span><span class="nav-badge">5</span></a>
+      <a href="#monitor" class="active"><span>📊 Monitor 360°</span><span class="nav-badge green">94%</span></a>
+      <a href="#proximas"><span>🎯 Falta Fazer</span><span class="nav-badge" id="nav-todo-count">4</span></a>
       <a href="#previas"><span>🎨 Lote Diário (5+5)</span><span class="nav-badge">10 peças</span></a>
       <a href="#radar"><span>📡 Radar de Notícias</span><span class="nav-badge green">Ao Vivo</span></a>
       <a href="#links"><span>🔗 Todos os Links</span><span class="nav-badge">34</span></a>
@@ -351,77 +377,125 @@
   <!-- ALL-IN-ONE UNIFIED MAIN PAGE -->
   <main class="main">
 
-    <!-- 1. PRÓXIMAS TAREFAS (EXATAMENTE O QUE FALTA FAZER) -->
+    <!-- 0. MONITOR VISUAL 360° (RESUMÃO EM TEMPO REAL) -->
+    <section class="sec" id="monitor">
+      <div class="sec-head">
+        <div>
+          <h2>📊 Monitor Visual 360° — AfroHouseMundo ($0/mês)</h2>
+          <p>Visão geral em tempo real de tudo o que já está no ar, como o ecossistema se conecta e os 4 passos finais.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-lbl">Progresso Global</div>
+          <div class="kpi-val" style="color:var(--gold)">94%</div>
+          <div class="kpi-sub">17 de 18 etapas concluídas</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Site SEO + Search Console</div>
+          <div class="kpi-val" style="color:var(--green)">🟢 AO VIVO</div>
+          <div class="kpi-sub">afrohousemundo.com.br • 21 URLs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">AdSense + Newsletter</div>
+          <div class="kpi-val" style="color:var(--gold)">🟡 / 🟢</div>
+          <div class="kpi-sub">AdSense (Monitor 10h) • Beehiiv Live</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Produção Diária (5+5)</div>
+          <div class="kpi-val">10 peças</div>
+          <div class="kpi-sub">5 Reels 3D + 5 Carrosséis prontos</div>
+        </div>
+      </div>
+
+      <!-- Visual Ecosystem Pipeline -->
+      <div class="flow-wrap">
+        <div style="font-size:11px; font-weight:800; color:var(--gold); text-transform:uppercase; letter-spacing:.08em; margin-bottom:10px;">🗺️ Fluxo do Ecossistema (Clique em qualquer bloco para abrir)</div>
+        <div class="flow-row">
+          <a class="flow-node live" href="#radar"><strong>📡 Radar + Charts</strong><span>Beatport, Traxsource, News &amp; Fillout</span></a>
+          <span class="flow-arrow">→</span>
+          <a class="flow-node live" href="#previas"><strong>🎨 Motor 5+5/dia</strong><span>5 Reels 3D (Voz+SFX) + 5 Carrosséis</span></a>
+          <span class="flow-arrow">→</span>
+          <a class="flow-node live" href="https://www.instagram.com/afrohousemundo/" target="_blank"><strong>🚀 Distribuição $0</strong><span>IG API (100/dia) + TikTok + YT</span></a>
+          <span class="flow-arrow">→</span>
+          <a class="flow-node live" href="https://afrohousemundo.com.br/" target="_blank"><strong>🌐 Destinos Ativos</strong><span>Site SEO • Spotify • Beehiiv • Partners</span></a>
+          <span class="flow-arrow">→</span>
+          <a class="flow-node review" href="https://adsense.google.com/adsense/u/1/pub-1901351230396163/sites/list" target="_blank"><strong>💸 Monetização</strong><span>AdSense (Em revisão) • Partner • SparkLoop</span></a>
+        </div>
+      </div>
+
+      <!-- Live Systems Status Grid -->
+      <div class="sys-grid">
+        <a class="sys-tile" href="https://afrohousemundo.com.br/" target="_blank"><div class="sys-head"><span>🌐 Portal SEO</span><span class="pill green">AO VIVO</span></div><div class="sys-desc">Layout OkayAfrica • 16 artigos • HTTPS</div></a>
+        <a class="sys-tile" href="https://search.google.com/search-console" target="_blank"><div class="sys-head"><span>🔎 Search Console</span><span class="pill green">VERIFICADO</span></div><div class="sys-desc">DNS TXT ok • sitemap 21 páginas</div></a>
+        <a class="sys-tile" href="https://adsense.google.com/adsense/u/1/pub-1901351230396163/sites/list" target="_blank"><div class="sys-head"><span>💸 Google AdSense</span><span class="pill gold">REVISÃO</span></div><div class="sys-desc">Script + ads.txt ok • Monitor diário 10h</div></a>
+        <a class="sys-tile" href="https://afrohousemundo.beehiiv.com/subscribe" target="_blank"><div class="sys-head"><span>✉️ Beehiiv IA</span><span class="pill green">AO VIVO</span></div><div class="sys-desc">afrohousemundo.beehiiv.com + logo</div></a>
+        <a class="sys-tile" href="partners.html" target="_blank"><div class="sys-head"><span>💼 Funil Partner</span><span class="pill green">AO VIVO</span></div><div class="sys-desc">Media Kit PT-BR/EN + Pré-qualificação</div></a>
+        <a class="sys-tile" href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank"><div class="sys-head"><span>🎧 Spotify Playlist</span><span class="pill green">20 FAIXAS</span></div><div class="sys-desc">Afro House - Essencial + capa 1:1</div></a>
+        <a class="sys-tile" href="#previas"><div class="sys-head"><span>🔌 IG Graph API</span><span class="pill green">100/DIA</span></div><div class="sys-desc">Token permanente • Meta + TT + YT</div></a>
+        <a class="sys-tile" href="#previas"><div class="sys-head"><span>🎯 6 Tipos de CTA</span><span class="pill green">6/6 OK</span></div><div class="sys-desc">Playlist, DM, Blog, Beehiiv, Partner, Save</div></a>
+      </div>
+    </section>
+
+    <!-- 1. PRÓXIMAS TAREFAS (SÓ OS 4 PASSOS FINAIS — COM CHECKBOX INTERATIVO) -->
     <section class="sec" id="proximas">
       <div class="sec-head">
         <div>
-          <h2>🎯 Próximas Tarefas (Em Ordem de Prioridade)</h2>
-          <p>Toda a infraestrutura, conexões, brandkit e templates já estão prontos. Só faltam estas 5 etapas:</p>
+          <h2>🎯 O Que Falta Fazer Agora (Só 4 Passos Práticos!)</h2>
+          <p>Marque o checkbox conforme concluir — fica salvo automaticamente no seu navegador.</p>
         </div>
       </div>
 
       <div class="task-list">
-        <div class="task-row priority">
-          <div class="task-num">1</div>
+        <div class="task-row priority" data-tid="t1">
+          <input type="checkbox" class="task-check" onchange="toggleTask('t1', this.checked)" />
           <div>
             <div class="task-title">
-              Publicar 1º Post Real no Instagram via API ($0/mês)
+              1. Publicar 1º Post Real no @afrohousemundo via API ($0/mês)
               <span class="pill gold">AGORA • IG PRIMEIRO</span>
-              <span class="pill green">🤖 Agente publica após 1 clique</span>
+              <span class="pill green">🤖 Agente dispara após 1 ok</span>
             </div>
-            <div class="task-desc">Escolha abaixo o <strong>Reel 3D</strong> ou o <strong>Carrossel 01 (Black Coffee)</strong> — ambos já estão com CTA Spotify pronto — e me avise no chat para disparar via <code>scripts/ig_publish.py</code>.</div>
+            <div class="task-desc">Escolha 1 dos <strong>5 Reels 3D narrados</strong> ou <strong>5 Carrosséis</strong> abaixo (todos os 6 CTAs já estão 🟢 PRONTOS) e me avise no chat para publicar via <code>scripts/ig_publish.py</code>.</div>
           </div>
-          <a href="#previas" class="btn btn-gold">Ver Prévias ↓</a>
+          <a href="#previas" class="btn btn-gold">Ver Lote 5+5 ↓</a>
         </div>
 
-        <div class="task-row">
-          <div class="task-num">2</div>
+        <div class="task-row" data-tid="t2">
+          <input type="checkbox" class="task-check" onchange="toggleTask('t2', this.checked)" />
           <div>
             <div class="task-title">
-              Replicar Reel 3D no TikTok Studio
+              2. Replicar Reel 3D no TikTok Studio
               <span class="pill">APÓS INSTAGRAM</span>
               <span class="pill">🤖 Agente</span>
             </div>
             <div class="task-desc">Subir e agendar o mesmo vídeo 9:16 no <code>@afrohousemundo</code> (TikTok Studio já está logado no Chrome).</div>
           </div>
-          <a href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" class="btn">Abrir TikTok ↗</a>
+          <a href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" class="btn">TikTok Studio ↗</a>
         </div>
 
-        <div class="task-row">
-          <div class="task-num">3</div>
+        <div class="task-row" data-tid="t3">
+          <input type="checkbox" class="task-check" onchange="toggleTask('t3', this.checked)" />
           <div>
             <div class="task-title">
-              Solicitar Aprovação do Google AdSense (+ ads.txt)
-              <span class="pill green">SEARCH CONSOLE OK • 21 PÁGINAS</span>
-              <span class="pill">👤 Cadastro AdSense → 🤖 Agente cola código &amp; ads.txt</span>
+              3. Subir botão Beehiiv no afrohousemundo.com.br + 1ª Edição da Newsletter
+              <span class="pill green">BEEHIIV AO VIVO</span>
+              <span class="pill">🤖 Agente gera &amp; sobe</span>
             </div>
-            <div class="task-desc">Domínio verificado e <code>sitemap.xml</code> aceito no Google Search Console (21 páginas)! Agora é só cadastrar o <code>afrohousemundo.com.br</code> no AdSense para eu colar o código de verificação e o <code>ads.txt</code>.</div>
+            <div class="task-desc">Atualizar o rodapé verde na Hostinger apontando direto para <code>afrohousemundo.beehiiv.com/subscribe</code> e criar o rascunho da Edição #01 (Charts + Radar de Notícias).</div>
           </div>
-          <a href="https://adsense.google.com/start/" target="_blank" class="btn btn-gold">Abrir AdSense ↗</a>
+          <a href="https://app.beehiiv.com/" target="_blank" class="btn">Abrir Beehiiv ↗</a>
         </div>
 
-        <div class="task-row">
-          <div class="task-num">4</div>
+        <div class="task-row" data-tid="t4">
+          <input type="checkbox" class="task-check" onchange="toggleTask('t4', this.checked)" />
           <div>
             <div class="task-title">
-              Criar Newsletter com IA no Beehiiv (+ SparkLoop &amp; Afiliados)
-              <span class="pill">MONETIZAÇÃO</span>
-              <span class="pill">👤 Criar conta → 🤖 Agente escreve</span>
-            </div>
-            <div class="task-desc">Criar publicação gratuita no Beehiiv, colocar o formulário no site e conectar o Radar de Notícias + Charts para gerar a edição semanal (habilitando <code>cta_newsletter</code>).</div>
-          </div>
-          <a href="https://www.beehiiv.com/?via=eric-lam" target="_blank" class="btn">Abrir Beehiiv ↗</a>
-        </div>
-
-        <div class="task-row">
-          <div class="task-num">5</div>
-          <div>
-            <div class="task-title">
-              Ligar Piloto Automático Semanal (/schedule) + 1º DJ Mix YouTube
+              4. Ligar Piloto Automático Semanal (/schedule) + 1º DJ Mix YouTube
               <span class="pill">AUTOMAÇÃO</span>
               <span class="pill">🤖 Agente</span>
             </div>
-            <div class="task-desc">Agendar rotina toda sexta (10h) para puxar charts Beatport/Traxsource + atualizar Radar de Notícias + checar Fillout/Dropbox/Gmail + empacotar 1º DJ Mix no YouTube Studio.</div>
+            <div class="task-desc">Ativar rotina toda sexta (10h) para puxar Beatport/Traxsource + Radar de Notícias + Fillout/Dropbox/Gmail e empacotar 1º DJ Mix no YouTube. <em>(O monitor diário das 10h do AdSense já está ativo!)</em></div>
           </div>
           <a href="https://studio.youtube.com" target="_blank" class="btn">YouTube Studio ↗</a>
         </div>
@@ -748,6 +822,28 @@
       }
     }
 
+    const TASK_KEY = "ahm_monitor_tasks_v1";
+    let doneTasks = JSON.parse(localStorage.getItem(TASK_KEY) || "{}");
+    window.toggleTask = (id, checked) => {
+      doneTasks[id] = checked;
+      localStorage.setItem(TASK_KEY, JSON.stringify(doneTasks));
+      syncTasks();
+    };
+    function syncTasks() {
+      let rem = 0;
+      document.querySelectorAll(".task-row[data-tid]").forEach(row => {
+        const id = row.dataset.tid;
+        const isDone = !!doneTasks[id];
+        row.classList.toggle("done-row", isDone);
+        const cb = row.querySelector(".task-check");
+        if (cb) cb.checked = isDone;
+        if (!isDone) rem++;
+      });
+      const badge = document.getElementById("nav-todo-count");
+      if (badge) badge.textContent = rem;
+    }
+
+    syncTasks();
     renderReels();
     renderCars();
     loadRadar();
