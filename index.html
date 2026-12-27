@@ -109,6 +109,16 @@
     .sys-tile:hover { border-color: var(--gold); }
     .sys-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; }
     .sys-desc { font-size: 11.5px; color: var(--muted); }
+    .quick-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .q-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 8px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: .15s; }
+    .q-btn:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+    .q-btn.primary { background: rgba(245,158,11,.15); border-color: rgba(245,158,11,.45); color: #fbbf24; }
+    .route-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 18px; }
+    .route-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
+    .route-table th { text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    .route-table td { padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,.05); vertical-align: middle; }
+    .route-table a { color: var(--blue); text-decoration: none; font-weight: 700; }
+    .route-table a:hover { text-decoration: underline; color: var(--gold); }
     .task-check { width: 22px; height: 22px; accent-color: var(--green); cursor: pointer; }
     .task-row.done-row { opacity: .55; }
     .task-row.done-row .task-title { text-decoration: line-through; }
@@ -406,6 +416,46 @@
           <div class="kpi-lbl">Produção Diária (5+5)</div>
           <div class="kpi-val">10 peças</div>
           <div class="kpi-sub">5 Reels 3D + 5 Carrosséis prontos</div>
+        </div>
+      </div>
+
+      <!-- Quick-Open Main Links Bar -->
+      <div class="quick-bar">
+        <a class="q-btn primary" href="https://afrohousemundo.com.br/" target="_blank">🌐 Site Oficial ↗</a>
+        <a class="q-btn primary" href="https://linkme.bio/portifoliodeman?utm_source=instagram" target="_blank">🔗 Link-in-Bio (Linktree) ↗</a>
+        <a class="q-btn" href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank">🎧 Spotify Playlist ↗</a>
+        <a class="q-btn" href="https://afrohousemundo.beehiiv.com/subscribe" target="_blank">✉️ Beehiiv Newsletter ↗</a>
+        <a class="q-btn" href="https://afrohousemundo.com.br/partners.html" target="_blank">💼 Funil Partner ↗</a>
+        <a class="q-btn" href="https://www.instagram.com/afrohousemundo/" target="_blank">📸 Instagram ↗</a>
+        <a class="q-btn" href="https://www.tiktok.com/@afrohousemundo" target="_blank">🎬 TikTok ↗</a>
+        <a class="q-btn" href="https://studio.youtube.com" target="_blank">▶️ YouTube Studio ↗</a>
+        <a class="q-btn" href="https://hpanel.hostinger.com/websites" target="_blank">🖥️ Hostinger ↗</a>
+        <a class="q-btn" href="https://adsense.google.com/adsense/u/1/pub-1901351230396163/sites/list" target="_blank">💸 AdSense ↗</a>
+        <a class="q-btn" href="https://search.google.com/search-console" target="_blank">🔎 Search Console ↗</a>
+      </div>
+
+      <!-- Traffic Routing Map: Where We Send People -->
+      <div class="route-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <div style="font-size:13.5px; font-weight:800;">🧭 Para onde estamos enviando as pessoas? (Link-in-Bio vs. Site Direto)</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:2px;">Hoje a Bio do IG usa seu <a href="https://linkme.bio/portifoliodeman?utm_source=instagram" target="_blank" style="color:var(--gold); font-weight:700;">linkme.bio/portifoliodeman</a> (estilo Linktree) — mas em DMs e CTAs específicos mandamos <strong>direto</strong> ao destino final (sem clique extra!).</div>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="route-table">
+            <thead>
+              <tr><th>Origem / CTA</th><th>Para onde vai?</th><th>Link Exato (Clique para abrir)</th><th>Por quê?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Bio do IG (Geral)</strong></td><td><span class="pill gold">Linktree (Hub)</span></td><td><a href="https://linkme.bio/portifoliodeman?utm_source=instagram" target="_blank">linkme.bio/portifoliodeman ↗</a></td><td>Concentra Site, Playlist, Beehiiv e Envios num menu único</td></tr>
+              <tr><td><strong>📰 cta_blog</strong></td><td><span class="pill green">Site Direto (SEO)</span></td><td><a href="https://afrohousemundo.com.br/" target="_blank">afrohousemundo.com.br/artigos/... ↗</a></td><td>Gera tráfego direto pro artigo + impressões Google AdSense</td></tr>
+              <tr><td><strong>🎧 cta_playlist</strong></td><td><span class="pill green">Spotify Direto</span></td><td><a href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank">Spotify — Afro House Essencial ↗</a></td><td>Cresce seguidores e streams da playlist oficial (20 faixas)</td></tr>
+              <tr><td><strong>✉️ cta_newsletter</strong></td><td><span class="pill green">Beehiiv Direto</span></td><td><a href="https://afrohousemundo.beehiiv.com/subscribe" target="_blank">afrohousemundo.beehiiv.com/subscribe ↗</a></td><td>Captura e-mail em 1 clique para Newsletter IA + SparkLoop</td></tr>
+              <tr><td><strong>💼 cta_partner</strong></td><td><span class="pill green">Funil no Site</span></td><td><a href="https://afrohousemundo.com.br/partners.html" target="_blank">afrohousemundo.com.br/partners.html ↗</a></td><td>Separa Envio Grátis (Fillout) de Leads Comerciais (WhatsApp)</td></tr>
+              <tr><td><strong>💬 cta_comment</strong></td><td><span class="pill blue">DM Automática</span></td><td>Comente <code>AFRO</code> → envia link direto na DM</td><td>Explode alcance do post e entrega o link sem sair do IG</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
