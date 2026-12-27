@@ -566,7 +566,10 @@
         </div>
       </div>
 
-      <h3 style="font-size:15px; color:var(--gold); margin-bottom:12px;">🎬 5 Vídeos 3D Narrados (Narração Neural PT-BR + SFX + Groove 120 BPM + CTA Final)</h3>
+      <h3 style="font-size:15px; color:var(--gold); margin-bottom:12px;">🔥 Novos Formatos Storytelling (Zero Cara de IA — Word-Sync + SFX + 3 Estilos Distintos)</h3>
+      <div class="reel-grid" id="story-reel-grid"></div>
+
+      <h3 style="font-size:15px; color:var(--gold); margin:18px 0 12px;">🎬 5 Vídeos 3D Base (Narração Neural PT-BR + SFX + Groove 120 BPM + CTA Final)</h3>
       <div class="reel-grid" id="reel-grid"></div>
 
       <h3 style="font-size:15px; color:var(--gold); margin:18px 0 12px;">🖼️ 5 Carrosséis Completos (6 Slides + Logo Oficial + CTA)</h3>
@@ -713,6 +716,12 @@
   </main>
 
   <script>
+    const STORY_REELS = [
+      { id: "st-01", title: "A. 3D Storytelling em 4 Atos (Durban → Mundo → +778%)", style: "4-Act 3D Cinema", cta: "🟢 PRONTO • Playlist & Portal", video: "previews/story_formats/story_01_4act_3d.mp4" },
+      { id: "st-02", title: "B. Editorial Zine / Colagem Papel (Estilo Vox)", style: "Editorial Zine", cta: "🟢 PRONTO • CTA Blog SEO", video: "previews/story_formats/story_02_editorial_zine.mp4" },
+      { id: "st-03", title: "C. Artist Documentary / Quote (Shimza vs IA)", style: "Artist Doc", cta: "🟢 PRONTO • CTA Spotify", video: "previews/story_formats/story_03_artist_documentary.mp4" }
+    ];
+
     const REELS = [
       { id: "reel-01", title: "01. Afro House Essencial (20 Faixas)", style: "Monolith 3D", cta: "🟢 PRONTO • CTA Spotify", video: "previews/reels_batch_01/reel_01_playlist_essencial.mp4" },
       { id: "reel-02", title: "02. 5 Tracks pro Seu Set (120–122 BPM)", style: "Tracklist 3D", cta: "🟢 PRONTO • CTA Comente AFRO", video: "previews/reels_batch_01/reel_02_top5_tracklist.mp4" },
@@ -812,6 +821,27 @@
     };
 
     function renderReels() {
+      const sgrid = document.getElementById("story-reel-grid");
+      if (sgrid) sgrid.innerHTML = STORY_REELS.map(r => {
+        const isOk = !!approved[r.id];
+        return `
+          <div class="reel-card-v2 ${isOk ? 'approved' : ''}">
+            <div>
+              <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:5px;">
+                <span class="pill gold">${r.style}</span>
+                <span class="pill green">${r.cta}</span>
+              </div>
+              <h4 style="font-size:14px;">${r.title}</h4>
+            </div>
+            <video src="${r.video}" controls preload="metadata" playsinline></video>
+            <div class="car-foot">
+              <span style="font-size:11.5px; color:var(--muted);">🎙️ Word-Sync + SFX + CTA</span>
+              <button class="btn ${isOk ? 'btn-green' : 'btn-gold'}" onclick="toggleApprove('${r.id}')">${isOk ? '✅ Aprovado' : 'Aprovar'}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
       const grid = document.getElementById("reel-grid");
       grid.innerHTML = REELS.map(r => {
         const isOk = !!approved[r.id];
