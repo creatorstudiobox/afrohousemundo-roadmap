@@ -5,21 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/png" href="covers/logo_ahm.png" />
-  <title>Afro House Mundo — Central Única</title>
+  <title>Afro House Mundo — Monitor Executivo 360°</title>
   <style>
     :root {
-      --bg: #0c0d11;
-      --sidebar: #111319;
-      --surface: #161922;
-      --surface-2: #1d212c;
-      --border: #272c3a;
-      --text: #f4f5f7;
-      --muted: #9ca3af;
+      --bg: #090a0e;
+      --sidebar: #0f1117;
+      --surface: #141720;
+      --surface-2: #1b1f2b;
+      --border: #252a38;
+      --text: #f3f4f6;
+      --muted: #8b93a5;
       --gold: #f59e0b;
-      --gold-dark: #c58f36;
       --green: #22c55e;
       --blue: #38bdf8;
-      --radius: 14px;
+      --radius: 12px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -32,9 +31,9 @@
       line-height: 1.45;
     }
 
-    /* LEFT SIDEBAR */
+    /* ULTRA-CLEAN EXECUTIVE SIDEBAR */
     .sidebar {
-      width: 240px;
+      width: 218px;
       background: var(--sidebar);
       border-right: 1px solid var(--border);
       padding: 20px 14px;
@@ -44,940 +43,403 @@
       flex-direction: column;
       gap: 18px;
       z-index: 30;
-      overflow-y: auto;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 4px 6px;
-    }
-    .brand img {
-      width: 38px; height: 38px;
-      border-radius: 10px;
-      border: 1px solid rgba(245,158,11,.45);
-    }
-    .brand h1 { font-size: 15px; font-weight: 800; line-height: 1.15; }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 2px 4px; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; border: 1px solid rgba(245,158,11,.45); }
+    .brand h1 { font-size: 14px; font-weight: 800; line-height: 1.15; }
     .brand span { font-size: 11px; color: var(--gold); font-weight: 700; }
-
-    .progress-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .prog-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 7px; }
-    .prog-bar { height: 7px; background: #262b38; border-radius: 999px; overflow: hidden; }
-    .prog-fill { height: 100%; background: linear-gradient(90deg, #ea580c, #f59e0b); border-radius: 999px; transition: width .3s; }
 
     .nav { display: flex; flex-direction: column; gap: 4px; }
     .nav a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 11px;
-      border-radius: 9px;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      transition: .15s;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 11px; border-radius: 9px; color: var(--muted);
+      text-decoration: none; font-size: 13px; font-weight: 600; transition: .15s;
     }
-    .nav a:hover, .nav a.active {
-      background: var(--surface-2);
-      color: var(--text);
-    }
-    /* VISUAL MONITOR TOP STRIP & FLOW */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
-    .kpi-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
-    .kpi-val { font-size: 24px; font-weight: 900; color: var(--text); line-height: 1.1; }
-    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 5px; }
+    .nav a:hover, .nav a.active { background: var(--surface-2); color: var(--text); }
+    .nb { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(245,158,11,.15); color: var(--gold); }
+    .nb.green { background: rgba(34,197,94,.16); color: #4ade80; }
 
-    .flow-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 18px; overflow-x: auto; }
-    .flow-row { display: flex; align-items: center; gap: 10px; min-width: 780px; }
-    .flow-node { flex: 1; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; text-decoration: none; color: var(--text); display: block; transition: .15s; }
-    .flow-node:hover { border-color: var(--gold); transform: translateY(-2px); }
-    .flow-node.live { border-color: rgba(34,197,94,.45); }
-    .flow-node.review { border-color: rgba(245,158,11,.5); }
-    .flow-node strong { display: block; font-size: 12.5px; margin-bottom: 3px; }
-    .flow-node span { font-size: 11px; color: var(--muted); display: block; }
-    .flow-arrow { color: var(--gold); font-size: 18px; font-weight: 900; flex-shrink: 0; }
+    .side-foot { margin-top: auto; border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .side-foot a { font-size: 12px; color: var(--muted); text-decoration: none; padding: 7px 10px; border-radius: 8px; background: rgba(255,255,255,.03); display: flex; justify-content: space-between; }
+    .side-foot a:hover { color: var(--gold); background: rgba(245,158,11,.08); }
 
-    .sys-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 22px; }
-    .sys-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px; text-decoration: none; color: var(--text); display: flex; flex-direction: column; gap: 4px; }
-    .sys-tile:hover { border-color: var(--gold); }
-    .sys-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; }
-    .sys-desc { font-size: 11.5px; color: var(--muted); }
-    .quick-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .q-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 8px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: .15s; }
-    .q-btn:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
-    .q-btn.primary { background: rgba(245,158,11,.15); border-color: rgba(245,158,11,.45); color: #fbbf24; }
-    .route-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 18px; }
-    .route-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
-    .route-table th { text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; padding: 8px 10px; border-bottom: 1px solid var(--border); }
-    .route-table td { padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,.05); vertical-align: middle; }
-    .route-table a { color: var(--blue); text-decoration: none; font-weight: 700; }
-    .route-table a:hover { text-decoration: underline; color: var(--gold); }
-    .task-check { width: 22px; height: 22px; accent-color: var(--green); cursor: pointer; }
-    .task-row.done-row { opacity: .55; }
-    .task-row.done-row .task-title { text-decoration: line-through; }
-    .nav-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(245,158,11,.16);
-      color: var(--gold);
-    }
-    .nav-badge.green { background: rgba(34,197,94,.16); color: #4ade80; }
-
-    .quick-links {
-      margin-top: auto;
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .quick-links a {
-      font-size: 12px;
-      color: var(--muted);
-      text-decoration: none;
-      padding: 6px 8px;
-      border-radius: 7px;
-      background: rgba(255,255,255,.03);
-    }
-    .quick-links a:hover { color: var(--gold); background: rgba(245,158,11,.08); }
-
-    /* MAIN CONTENT (ALL IN 1 CLEAN PAGE) */
-    .main {
-      margin-left: 240px;
-      flex: 1;
-      padding: 26px 32px 64px;
-      max-width: 1260px;
-    }
+    /* MAIN EXECUTIVE CANVAS */
+    .main { margin-left: 218px; flex: 1; padding: 24px 30px 64px; max-width: 1320px; }
     @media (max-width: 860px) {
-      .sidebar { position: static; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      .sidebar { position: static; width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
       body { flex-direction: column; }
-      .main { margin-left: 0; padding: 18px 16px 48px; }
+      .main { margin-left: 0; padding: 18px 14px 48px; }
     }
 
-    .sec { margin-bottom: 38px; scroll-margin-top: 20px; }
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .sec-head h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
-    .sec-head p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    /* TOP EXECUTIVE BAR */
+    .exec-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .exec-top h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .exec-top p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .phase-pill { background: rgba(245,158,11,.14); border: 1px solid rgba(245,158,11,.42); color: #fbbf24; padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; }
 
-    /* NEXT TASKS LIST */
-    .task-list { display: flex; flex-direction: column; gap: 10px; }
-    .task-row {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      display: grid;
-      grid-template-columns: 38px 1fr auto;
-      gap: 14px;
-      align-items: center;
-      transition: border-color .15s;
-    }
-    .task-row:hover { border-color: rgba(245,158,11,.5); }
-    .task-row.priority { border-color: rgba(245,158,11,.55); background: linear-gradient(90deg, rgba(245,158,11,.08), var(--surface) 45%); }
-    .task-num {
-      width: 36px; height: 36px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      color: var(--gold);
-      font-weight: 900;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .task-row.priority .task-num { background: var(--gold); color: #111; }
-    .task-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .task-desc { font-size: 13px; color: var(--muted); }
-    .pill {
-      font-size: 11px; font-weight: 700;
-      padding: 2px 8px; border-radius: 999px;
-      background: rgba(255,255,255,.07); color: #e5e7eb;
-    }
-    .pill.gold { background: rgba(245,158,11,.18); color: #fbbf24; }
+    /* 4 EXECUTIVE KPI CARDS */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+    .kpi-lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .kpi-val { font-size: 22px; font-weight: 900; line-height: 1.1; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
+
+    /* 7-DAY WEEKLY AUTOMATION STRIP */
+    .week-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 22px; }
+    .sec-mini { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    @media (max-width: 900px) { .week-grid { grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); } }
+    .day-col { background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 10px; font-size: 11.5px; }
+    .day-col.highlight { border-color: rgba(245,158,11,.5); }
+    .day-name { font-weight: 900; font-size: 11px; color: var(--gold); margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .day-item { color: #d1d5db; font-size: 11px; margin-bottom: 4px; }
+
+    /* 6 AUTOMATED ENGINES (COMPACT EXECUTIVE TABLE) */
+    .eng-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; margin-bottom: 28px; }
+    .eng-card { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .eng-card h4 { font-size: 13px; font-weight: 800; margin-bottom: 3px; }
+    .eng-card p { font-size: 11.5px; color: var(--muted); line-height: 1.38; }
+    .pill { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
     .pill.green { background: rgba(34,197,94,.16); color: #4ade80; }
+    .pill.gold { background: rgba(245,158,11,.16); color: #fbbf24; }
     .pill.blue { background: rgba(56,189,248,.16); color: #7dd3fc; }
 
-    .btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 9px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-    .btn:hover { border-color: var(--gold); color: #fff; }
+    /* COMPACT WEEKLY APPROVAL QUEUE */
+    .sec { margin-bottom: 32px; scroll-margin-top: 18px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .sec-head h3 { font-size: 17px; font-weight: 800; }
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .fbtn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .fbtn.active, .fbtn:hover { background: var(--gold); color: #111; border-color: var(--gold); }
+
+    .btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 6px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+    .btn:hover { border-color: var(--gold); }
     .btn-gold { background: var(--gold); color: #111; border-color: var(--gold); }
-    .btn-gold:hover { background: #fbbf24; color: #111; }
     .btn-green { background: rgba(34,197,94,.18); border-color: rgba(34,197,94,.45); color: #4ade80; }
 
-    /* REEL 3D + CAROUSELS */
-    .reel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 22px; }
-    .reel-card-v2 { background: var(--surface); border: 1px solid rgba(245,158,11,.35); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .reel-card-v2.approved { border-color: rgba(34,197,94,.6); }
-    .reel-card-v2 video { width: 100%; aspect-ratio: 9/16; border-radius: 10px; background: #000; border: 1px solid var(--border); }
-    @media (max-width: 700px) { .reel-box { grid-template-columns: 1fr; } .task-row { grid-template-columns: 36px 1fr; } }
+    /* SUPER COMPACT PREVIEW CARDS (NO GIANT BOXES!) */
+    .compact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px; }
+    .m-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; transition: .15s; }
+    .m-card:hover { border-color: rgba(245,158,11,.5); }
+    .m-card.approved { border-color: rgba(34,197,94,.65); background: linear-gradient(180deg, rgba(34,197,94,.06), var(--surface)); }
+    .m-media { position: relative; width: 100%; aspect-ratio: 4/5; border-radius: 8px; overflow: hidden; background: #07080b; border: 1px solid var(--border); cursor: pointer; }
+    .m-media.reel-ar { aspect-ratio: 9/14; }
+    .m-media img, .m-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .m-tag { position: absolute; top: 6px; left: 6px; background: rgba(10,12,16,.84); color: #fbbf24; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .m-cnt { position: absolute; top: 6px; right: 6px; background: rgba(10,12,16,.84); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .m-nav { position: absolute; bottom: 6px; width: 24px; height: 24px; border-radius: 50%; background: rgba(10,12,16,.85); border: 1px solid rgba(255,255,255,.25); color: #fff; font-size: 13px; cursor: pointer; }
+    .m-prev { left: 6px; } .m-next { right: 6px; }
+    .m-title { font-size: 12.5px; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 32px; }
+    .m-sub { font-size: 10.5px; color: var(--muted); }
+    .m-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: auto; }
 
-    .cap-box {
-      background: #0b0d11;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 12px;
-      color: #d1d5db;
-      white-space: pre-wrap;
-      margin: 10px 0 12px;
-    }
+    /* TEXT APPROVAL CARDS (SEO ARTICLES & WEEKLY NEWSLETTER) */
+    .doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+    .doc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; }
+    .doc-card.approved { border-color: rgba(34,197,94,.6); }
 
-    .car-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 16px;
-    }
-    .car-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .car-card.approved { border-color: rgba(34,197,94,.55); }
-    .car-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4/5;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #08090c;
-      border: 1px solid var(--border);
-    }
-    .car-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .car-nav {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      width: 34px; height: 34px; border-radius: 50%;
-      background: rgba(12,14,18,.86); border: 1px solid rgba(255,255,255,.22);
-      color: #fff; font-size: 16px; cursor: pointer;
-    }
-    .car-nav:hover { background: var(--gold); color: #111; }
-    .car-prev { left: 8px; } .car-next { right: 8px; }
-    .car-counter {
-      position: absolute; top: 8px; right: 8px;
-      background: rgba(12,14,18,.86); color: var(--gold);
-      font-size: 11px; font-weight: 800; padding: 3px 9px;
-      border-radius: 999px; border: 1px solid rgba(245,158,11,.4);
-    }
-    .car-dots { display: flex; gap: 5px; justify-content: center; }
-    .car-dot { width: 24px; height: 5px; border-radius: 999px; background: rgba(255,255,255,.15); border: none; cursor: pointer; }
-    .car-dot.active { background: var(--gold); }
-    .car-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 2px; }
-
-    /* COLLAPSIBLE CLEAN DRAWERS */
-    details.drawer {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
-    details.drawer summary {
-      padding: 14px 18px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    details.drawer summary::-webkit-details-marker { display: none; }
-    .drawer-body { padding: 0 18px 18px; border-top: 1px solid var(--border); padding-top: 14px; }
-
-    /* RADAR */
-    .radar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
-    .radar-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      text-decoration: none;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .radar-item:hover { border-color: var(--gold); }
-    .radar-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
-    .radar-title { font-size: 13px; font-weight: 700; line-height: 1.35; }
-
-    /* LINKS GRID */
-    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-    .link-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
-    .link-box h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 8px; }
-    .link-box ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-    .link-box a { font-size: 12.5px; color: #e5e7eb; text-decoration: none; }
-    .link-box a:hover { color: var(--gold); }
-
-    .done-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
-    .done-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; font-size: 12.5px; }
-    .done-item strong { display: block; margin-bottom: 3px; color: #f3f4f6; }
-    .done-item span { color: var(--muted); font-size: 11.5px; }
+    /* LIGHTBOX MODAL FOR ZOOMED INSPECTION */
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; max-width: 440px; width: 100%; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-media { width: 100%; max-height: 66vh; border-radius: 10px; background: #000; object-fit: contain; }
   </style>
 </head>
 <body>
 
-  <!-- CLEAN LEFT SIDEBAR -->
+  <!-- CLEAN EXECUTIVE SIDEBAR -->
   <aside class="sidebar">
     <div class="brand">
-      <img src="covers/logo_ahm.png" alt="Afro House Mundo" />
+      <img src="covers/logo_ahm.png" alt="AfroHouseMundo" />
       <div>
-        <h1>Afro House Mundo</h1>
-        <span>Central Única • $0/mês</span>
+        <h1>AfroHouseMundo</h1>
+        <span>Monitor 360° Executivo</span>
       </div>
-    </div>
-
-    <div class="progress-card">
-      <div class="prog-row">
-        <span>Progresso Global</span>
-        <span style="color:var(--gold)">17 / 18 (94%)</span>
-      </div>
-      <div class="prog-bar"><div class="prog-fill" style="width:94%"></div></div>
     </div>
 
     <nav class="nav">
-      <a href="#monitor" class="active"><span>📊 Monitor 360°</span><span class="nav-badge green">94%</span></a>
-      <a href="#proximas"><span>🎯 Falta Fazer</span><span class="nav-badge" id="nav-todo-count">4</span></a>
-      <a href="#previas"><span>🎨 Lote Diário (5+5)</span><span class="nav-badge">10 peças</span></a>
-      <a href="#radar"><span>📡 Radar de Notícias</span><span class="nav-badge green">Ao Vivo</span></a>
-      <a href="#links"><span>🔗 Todos os Links</span><span class="nav-badge">34</span></a>
-      <a href="#concluidos"><span>✅ Já Concluído</span><span class="nav-badge green">17</span></a>
+      <a href="#monitor" class="active"><span>📊 Visão 360°</span><span class="nb green">94%</span></a>
+      <a href="#aprovacao"><span>✅ Aprovar Semana</span><span class="nb" id="side-pending">18</span></a>
+      <a href="#automacoes"><span>🤖 Automações</span><span class="nb green">6/6</span></a>
     </nav>
 
-    <div class="quick-links">
-      <a href="partners.html" target="_blank">✨ Funil Pré-Qualificação ↗</a>
-      <a href="site-draft.html" target="_blank">🧪 Preview Draft do Site ↗</a>
-      <a href="https://afrohousemundo.com.br/" target="_blank">🌐 afrohousemundo.com.br ↗</a>
-      <a href="https://www.instagram.com/afrohousemundo/" target="_blank">📸 @afrohousemundo ↗</a>
+    <div class="side-foot">
+      <a href="links-hub.html"><span>🔗 Central de Links (Separada)</span><span>→</span></a>
+      <a href="https://afrohousemundo.com.br/" target="_blank"><span>🌐 afrohousemundo.com.br</span><span>↗</span></a>
+      <a href="https://linkme.bio/portifoliodeman?utm_source=instagram" target="_blank"><span>🔗 Linktree (CTA Fase 1)</span><span>↗</span></a>
     </div>
   </aside>
 
-  <!-- ALL-IN-ONE UNIFIED MAIN PAGE -->
+  <!-- EXECUTIVE MAIN CANVAS -->
   <main class="main">
 
-    <!-- 0. MONITOR VISUAL 360° (RESUMÃO EM TEMPO REAL) -->
+    <!-- 1. MONITOR EXECUTIVO 360° -->
     <section class="sec" id="monitor">
-      <div class="sec-head">
+      <div class="exec-top">
         <div>
-          <h2>📊 Monitor Visual 360° — AfroHouseMundo ($0/mês)</h2>
-          <p>Visão geral em tempo real de tudo o que já está no ar, como o ecossistema se conecta e os 4 passos finais.</p>
+          <h2>📊 Monitor Executivo 360°</h2>
+          <p>Visão limpa de gestão: tudo roda no piloto automático e cai aqui uma vez por semana só para sua aprovação.</p>
         </div>
+        <span class="phase-pill">🎯 FASE 1 ATIVA: CTA → LINKTREE + COMENTE "AFRO" (até AdSense aprovar)</span>
       </div>
 
       <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-lbl">Progresso Global</div>
-          <div class="kpi-val" style="color:var(--gold)">94%</div>
-          <div class="kpi-sub">17 de 18 etapas concluídas</div>
+        <div class="kpi">
+          <div class="kpi-lbl">Aprovação da Semana</div>
+          <div class="kpi-val" style="color:var(--gold)" id="kpi-approved">0 / 18</div>
+          <div class="kpi-sub">Vídeos, Carrosséis, Artigos &amp; Newsletter</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-lbl">Site SEO + Search Console</div>
-          <div class="kpi-val" style="color:var(--green)">🟢 AO VIVO</div>
-          <div class="kpi-sub">afrohousemundo.com.br • 21 URLs</div>
+        <div class="kpi">
+          <div class="kpi-lbl">Ritmo Automatizado</div>
+          <div class="kpi-val" style="color:var(--green)">1× / Semana</div>
+          <div class="kpi-sub">Prepara 7 dias (Dom 18h) → 1 aprovação</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-lbl">AdSense + Newsletter</div>
-          <div class="kpi-val" style="color:var(--gold)">🟡 / 🟢</div>
-          <div class="kpi-sub">AdSense (Monitor 10h) • Beehiiv Live</div>
+        <div class="kpi">
+          <div class="kpi-lbl">Google AdSense</div>
+          <div class="kpi-val" style="color:var(--gold)">🟡 Em Revisão</div>
+          <div class="kpi-sub">Monitor automático diário às 10h</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-lbl">Produção Diária (5+5)</div>
-          <div class="kpi-val">10 peças</div>
-          <div class="kpi-sub">5 Reels 3D + 5 Carrosséis prontos</div>
-        </div>
-      </div>
-
-      <!-- Quick-Open Main Links Bar -->
-      <div class="quick-bar">
-        <a class="q-btn primary" href="https://afrohousemundo.com.br/" target="_blank">🌐 Site Oficial ↗</a>
-        <a class="q-btn primary" href="https://afrohousemundo.com.br/links.html" target="_blank">🔗 Hub de Links (Site) ↗</a>
-        <a class="q-btn" href="https://linkme.bio/portifoliodeman?utm_source=instagram" target="_blank">🔗 linkme.bio ↗</a>
-        <a class="q-btn" href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank">🎧 Spotify Playlist ↗</a>
-        <a class="q-btn" href="https://afrohousemundo.beehiiv.com/subscribe" target="_blank">✉️ Beehiiv Newsletter ↗</a>
-        <a class="q-btn" href="https://afrohousemundo.com.br/partners.html" target="_blank">💼 Funil Partner ↗</a>
-        <a class="q-btn" href="https://kit-de-lancamento.fillout.com/t/8NHz7W7Xjqus" target="_blank">📝 Fillout Kit ↗</a>
-        <a class="q-btn" href="https://quero-divulgar-meu-evento.zite.so/" target="_blank">🎟️ Zite Eventos ↗</a>
-        <a class="q-btn" href="https://www.dropbox.com/request/n379i60qof2fhrugn3o8" target="_blank">📦 Dropbox Envio ↗</a>
-        <a class="q-btn" href="https://api.whatsapp.com/send/?phone=5562981606557&text=Tem+interesse+em+fazer+uma+parceria%3F+Vamos+conversar%21+Clique+aqui+e+entre+em+contato.&type=phone_number&app_absent=0" target="_blank">💬 WhatsApp Parcerias ↗</a>
-        <a class="q-btn" href="https://www.instagram.com/afrohousemundo/" target="_blank">📸 Instagram ↗</a>
-        <a class="q-btn" href="https://www.tiktok.com/@afrohousemundo" target="_blank">🎬 TikTok ↗</a>
-        <a class="q-btn" href="https://studio.youtube.com" target="_blank">▶️ YouTube Studio ↗</a>
-        <a class="q-btn" href="https://hpanel.hostinger.com/websites" target="_blank">🖥️ Hostinger ↗</a>
-        <a class="q-btn" href="https://adsense.google.com/adsense/u/1/pub-1901351230396163/sites/list" target="_blank">💸 AdSense ↗</a>
-        <a class="q-btn" href="https://search.google.com/search-console" target="_blank">🔎 Search Console ↗</a>
-      </div>
-
-      <!-- Traffic Routing Map: Where We Send People -->
-      <div class="route-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div>
-            <div style="font-size:13.5px; font-weight:800;">🧭 Para onde estamos enviando as pessoas? (Link-in-Bio vs. Site Direto)</div>
-            <div style="font-size:12px; color:var(--muted); margin-top:2px;">Hoje a Bio do IG usa seu <a href="https://linkme.bio/portifoliodeman?utm_source=instagram" target="_blank" style="color:var(--gold); font-weight:700;">linkme.bio/portifoliodeman</a> (estilo Linktree) — mas em DMs e CTAs específicos mandamos <strong>direto</strong> ao destino final (sem clique extra!).</div>
-          </div>
-        </div>
-        <div style="overflow-x:auto;">
-          <table class="route-table">
-            <thead>
-              <tr><th>Origem / CTA</th><th>Para onde vai?</th><th>Link Exato (Clique para abrir)</th><th>Por quê?</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Bio do IG (Geral)</strong></td><td><span class="pill gold">Linktree Próprio</span></td><td><a href="https://afrohousemundo.com.br/links.html" target="_blank">afrohousemundo.com.br/links.html ↗</a> <span style="color:var(--muted)">(ou linkme.bio)</span></td><td>Hub no seu domínio com Playlist, Site, Beehiiv, Fillout, Zite, Dropbox e WhatsApp</td></tr>
-              <tr><td><strong>📰 cta_blog</strong></td><td><span class="pill green">Site Direto (SEO)</span></td><td><a href="https://afrohousemundo.com.br/" target="_blank">afrohousemundo.com.br/artigos/... ↗</a></td><td>Gera tráfego direto pro artigo + impressões Google AdSense</td></tr>
-              <tr><td><strong>🎧 cta_playlist</strong></td><td><span class="pill green">Spotify Direto</span></td><td><a href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank">Spotify — Afro House Essencial ↗</a></td><td>Cresce seguidores e streams da playlist oficial (20 faixas)</td></tr>
-              <tr><td><strong>✉️ cta_newsletter</strong></td><td><span class="pill green">Beehiiv Direto</span></td><td><a href="https://afrohousemundo.beehiiv.com/subscribe" target="_blank">afrohousemundo.beehiiv.com/subscribe ↗</a></td><td>Captura e-mail em 1 clique para Newsletter IA + SparkLoop</td></tr>
-              <tr><td><strong>💼 cta_partner</strong></td><td><span class="pill green">Funil no Site</span></td><td><a href="https://afrohousemundo.com.br/partners.html" target="_blank">afrohousemundo.com.br/partners.html ↗</a></td><td>Separa Envio Grátis (Fillout) de Leads Comerciais (WhatsApp)</td></tr>
-              <tr><td><strong>💬 cta_comment</strong></td><td><span class="pill blue">DM Automática</span></td><td>Comente <code>AFRO</code> → envia link direto na DM</td><td>Explode alcance do post e entrega o link sem sair do IG</td></tr>
-            </tbody>
-          </table>
+        <div class="kpi">
+          <div class="kpi-lbl">Custo Operacional</div>
+          <div class="kpi-val" style="color:var(--green)">$0 / mês</div>
+          <div class="kpi-sub">IG API + DM Auto + Hostinger + Beehiiv</div>
         </div>
       </div>
 
-      <!-- Visual Ecosystem Pipeline -->
-      <div class="flow-wrap">
-        <div style="font-size:11px; font-weight:800; color:var(--gold); text-transform:uppercase; letter-spacing:.08em; margin-bottom:10px;">🗺️ Fluxo do Ecossistema (Clique em qualquer bloco para abrir)</div>
-        <div class="flow-row">
-          <a class="flow-node live" href="#radar"><strong>📡 Radar + Charts</strong><span>Beatport, Traxsource, News &amp; Fillout</span></a>
-          <span class="flow-arrow">→</span>
-          <a class="flow-node live" href="#previas"><strong>🎨 Motor 5+5/dia</strong><span>5 Reels 3D (Voz+SFX) + 5 Carrosséis</span></a>
-          <span class="flow-arrow">→</span>
-          <a class="flow-node live" href="https://www.instagram.com/afrohousemundo/" target="_blank"><strong>🚀 Distribuição $0</strong><span>IG API (100/dia) + TikTok + YT</span></a>
-          <span class="flow-arrow">→</span>
-          <a class="flow-node live" href="https://afrohousemundo.com.br/" target="_blank"><strong>🌐 Destinos Ativos</strong><span>Site SEO • Spotify • Beehiiv • Partners</span></a>
-          <span class="flow-arrow">→</span>
-          <a class="flow-node review" href="https://adsense.google.com/adsense/u/1/pub-1901351230396163/sites/list" target="_blank"><strong>💸 Monetização</strong><span>AdSense (Em revisão) • Partner • SparkLoop</span></a>
+      <!-- 7-DAY WEEKLY OPERATING RHYTHM -->
+      <div class="week-box">
+        <div class="sec-mini">
+          <span>📅 Ciclo Semanal Automatizado (1 Aprovação no Domingo → 7 Dias Publicando)</span>
+          <span style="color:var(--muted); font-weight:600;">IG (5+5/dia) → TikTok &amp; YT Shorts + Blog SEO + Newsletter</span>
         </div>
-      </div>
-
-      <!-- Live Systems Status Grid -->
-      <div class="sys-grid">
-        <a class="sys-tile" href="https://afrohousemundo.com.br/" target="_blank"><div class="sys-head"><span>🌐 Portal SEO</span><span class="pill green">AO VIVO</span></div><div class="sys-desc">Layout OkayAfrica • 16 artigos • HTTPS</div></a>
-        <a class="sys-tile" href="https://search.google.com/search-console" target="_blank"><div class="sys-head"><span>🔎 Search Console</span><span class="pill green">VERIFICADO</span></div><div class="sys-desc">DNS TXT ok • sitemap 21 páginas</div></a>
-        <a class="sys-tile" href="https://adsense.google.com/adsense/u/1/pub-1901351230396163/sites/list" target="_blank"><div class="sys-head"><span>💸 Google AdSense</span><span class="pill gold">REVISÃO</span></div><div class="sys-desc">Script + ads.txt ok • Monitor diário 10h</div></a>
-        <a class="sys-tile" href="https://afrohousemundo.beehiiv.com/subscribe" target="_blank"><div class="sys-head"><span>✉️ Beehiiv IA</span><span class="pill green">AO VIVO</span></div><div class="sys-desc">afrohousemundo.beehiiv.com + logo</div></a>
-        <a class="sys-tile" href="partners.html" target="_blank"><div class="sys-head"><span>💼 Funil Partner</span><span class="pill green">AO VIVO</span></div><div class="sys-desc">Media Kit PT-BR/EN + Pré-qualificação</div></a>
-        <a class="sys-tile" href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank"><div class="sys-head"><span>🎧 Spotify Playlist</span><span class="pill green">20 FAIXAS</span></div><div class="sys-desc">Afro House - Essencial + capa 1:1</div></a>
-        <a class="sys-tile" href="#previas"><div class="sys-head"><span>🔌 IG Graph API</span><span class="pill green">100/DIA</span></div><div class="sys-desc">Token permanente • Meta + TT + YT</div></a>
-        <a class="sys-tile" href="#previas"><div class="sys-head"><span>🎯 6 Tipos de CTA</span><span class="pill green">6/6 OK</span></div><div class="sys-desc">Playlist, DM, Blog, Beehiiv, Partner, Save</div></a>
+        <div class="week-grid">
+          <div class="day-col"><div class="day-name"><span>SEG</span><span>10</span></div><div class="day-item">🎬 5 Vídeos (IG+TT+YT)</div><div class="day-item">🖼️ 5 Carrosséis</div><div class="day-item">📰 1 Artigo SEO</div></div>
+          <div class="day-col"><div class="day-name"><span>TER</span><span>10</span></div><div class="day-item">🎬 5 Vídeos</div><div class="day-item">🖼️ 5 Carrosséis</div><div class="day-item">📡 Radar Notícias</div></div>
+          <div class="day-col"><div class="day-name"><span>QUA</span><span>10</span></div><div class="day-item">🎬 5 Vídeos</div><div class="day-item">🖼️ 5 Carrosséis</div><div class="day-item">📰 1 Artigo SEO</div></div>
+          <div class="day-col"><div class="day-name"><span>QUI</span><span>10</span></div><div class="day-item">🎬 5 Vídeos</div><div class="day-item">🖼️ 5 Carrosséis</div><div class="day-item">📡 Radar Notícias</div></div>
+          <div class="day-col highlight"><div class="day-name"><span>SEX</span><span>12</span></div><div class="day-item">🎧 Spotify + Charts</div><div class="day-item">✉️ Newsletter Beehiiv</div><div class="day-item">🎬 5 Vídeos + 5 Car.</div></div>
+          <div class="day-col"><div class="day-name"><span>SÁB</span><span>10</span></div><div class="day-item">🎬 5 Vídeos</div><div class="day-item">🖼️ 5 Carrosséis</div><div class="day-item">🎧 DJ Mix YouTube</div></div>
+          <div class="day-col highlight"><div class="day-name"><span>DOM</span><span>AUTO</span></div><div class="day-item">🤖 Agente gera +7 dias</div><div class="day-item">📩 Triagem Fillout/Mail</div><div class="day-item">✅ Sua revisão (18h)</div></div>
+        </div>
       </div>
     </section>
 
-    <!-- 1. PRÓXIMAS TAREFAS (SÓ OS 4 PASSOS FINAIS — COM CHECKBOX INTERATIVO) -->
-    <section class="sec" id="proximas">
+    <!-- 2. FILA DE APROVAÇÃO SEMANAL (MINI-CARDS COMPACTOS!) -->
+    <section class="sec" id="aprovacao">
       <div class="sec-head">
         <div>
-          <h2>🎯 O Que Falta Fazer Agora (Só 4 Passos Práticos!)</h2>
-          <p>Marque o checkbox conforme concluir — fica salvo automaticamente no seu navegador.</p>
+          <h3>✅ Aprovação Semanal — Tudo Pronto em Mini-Prévias</h3>
+          <p style="font-size:12px; color:var(--muted);">Clique na prévia para ampliar ou dê play direto. Aprove com 1 clique.</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <div class="filter-row">
+            <button class="fbtn active" onclick="setFilter('all', this)">Todos</button>
+            <button class="fbtn" onclick="setFilter('video', this)">🎬 Vídeos (8)</button>
+            <button class="fbtn" onclick="setFilter('carousel', this)">🖼️ Carrosséis (8)</button>
+            <button class="fbtn" onclick="setFilter('editorial', this)">📰 Blog &amp; Newsletter (2)</button>
+          </div>
+          <button class="btn btn-gold" onclick="approveAllVisible()">✅ Aprovar Todos</button>
         </div>
       </div>
 
-      <div class="task-list">
-        <div class="task-row priority" data-tid="t1">
-          <input type="checkbox" class="task-check" onchange="toggleTask('t1', this.checked)" />
-          <div>
-            <div class="task-title">
-              1. Publicar 1º Post Real no @afrohousemundo via API ($0/mês)
-              <span class="pill gold">AGORA • IG PRIMEIRO</span>
-              <span class="pill green">🤖 Agente dispara após 1 ok</span>
-            </div>
-            <div class="task-desc">Escolha 1 dos <strong>5 Reels 3D narrados</strong> ou <strong>5 Carrosséis</strong> abaixo (todos os 6 CTAs já estão 🟢 PRONTOS) e me avise no chat para publicar via <code>scripts/ig_publish.py</code>.</div>
-          </div>
-          <a href="#previas" class="btn btn-gold">Ver Lote 5+5 ↓</a>
-        </div>
-
-        <div class="task-row" data-tid="t2">
-          <input type="checkbox" class="task-check" onchange="toggleTask('t2', this.checked)" />
-          <div>
-            <div class="task-title">
-              2. Replicar Reel 3D no TikTok Studio
-              <span class="pill">APÓS INSTAGRAM</span>
-              <span class="pill">🤖 Agente</span>
-            </div>
-            <div class="task-desc">Subir e agendar o mesmo vídeo 9:16 no <code>@afrohousemundo</code> (TikTok Studio já está logado no Chrome).</div>
-          </div>
-          <a href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" class="btn">TikTok Studio ↗</a>
-        </div>
-
-        <div class="task-row" data-tid="t3">
-          <input type="checkbox" class="task-check" onchange="toggleTask('t3', this.checked)" />
-          <div>
-            <div class="task-title">
-              3. Subir botão Beehiiv no afrohousemundo.com.br + 1ª Edição da Newsletter
-              <span class="pill green">BEEHIIV AO VIVO</span>
-              <span class="pill">🤖 Agente gera &amp; sobe</span>
-            </div>
-            <div class="task-desc">Atualizar o rodapé verde na Hostinger apontando direto para <code>afrohousemundo.beehiiv.com/subscribe</code> e criar o rascunho da Edição #01 (Charts + Radar de Notícias).</div>
-          </div>
-          <a href="https://app.beehiiv.com/" target="_blank" class="btn">Abrir Beehiiv ↗</a>
-        </div>
-
-        <div class="task-row" data-tid="t4">
-          <input type="checkbox" class="task-check" onchange="toggleTask('t4', this.checked)" />
-          <div>
-            <div class="task-title">
-              4. Ligar Piloto Automático Semanal (/schedule) + 1º DJ Mix YouTube
-              <span class="pill">AUTOMAÇÃO</span>
-              <span class="pill">🤖 Agente</span>
-            </div>
-            <div class="task-desc">Ativar rotina toda sexta (10h) para puxar Beatport/Traxsource + Radar de Notícias + Fillout/Dropbox/Gmail e empacotar 1º DJ Mix no YouTube. <em>(O monitor diário das 10h do AdSense já está ativo!)</em></div>
-          </div>
-          <a href="https://studio.youtube.com" target="_blank" class="btn">YouTube Studio ↗</a>
-        </div>
-      </div>
+      <div class="compact-grid" id="approval-grid"></div>
+      <div class="doc-grid" id="editorial-grid" style="margin-top:14px;"></div>
     </section>
 
-    <!-- 2. LOTE DIÁRIO COMPLETO (5 VÍDEOS 3D NARRADOS + 5 CARROSSÉIS = 10 POSTS/DIA) -->
-    <section class="sec" id="previas">
+    <!-- 3. STATUS DAS 6 MÁQUINAS AUTOMATIZADAS -->
+    <section class="sec" id="automacoes">
       <div class="sec-head">
-        <div>
-          <h2>🎨 Lote Diário Completo — 5 Reels 3D (Narração + SFX + CTA) + 5 Carrosséis</h2>
-          <p>Clique no play para ouvir a narração PT-BR + sound design de cada Reel 3D, passe os slides dos 5 carrosséis e aprove o que vai ao ar.</p>
+        <h3>🤖 Máquinas Automatizadas (Zero Operacional Manual)</h3>
+      </div>
+      <div class="eng-grid">
+        <div class="eng-card">
+          <div><h4>📸 Instagram API + Robô DM ($0/mês)</h4><p>Publica até 100 posts/24h + envia Linktree na DM automático ao comentar <code>AFRO</code> (sem ManyChat).</p></div>
+          <span class="pill green">ATIVO</span>
+        </div>
+        <div class="eng-card">
+          <div><h4>🎬 TikTok Studio + YouTube Shorts/Mix</h4><p>Adapta automaticamente os vídeos verticais aprovados pro TikTok e YouTube + empacota DJ Mixes.</p></div>
+          <span class="pill green">CONECTADO</span>
+        </div>
+        <div class="eng-card">
+          <div><h4>🌐 Blog SEO + Google AdSense</h4><p>16 artigos ao vivo + Search Console (21 URLs). Monitor diário às 10h avisa quando AdSense aprovar → libera CTA Blog.</p></div>
+          <span class="pill gold">ADSENSE 10H</span>
+        </div>
+        <div class="eng-card">
+          <div><h4>✉️ Newsletter Semanal (Beehiiv)</h4><p><code>afrohousemundo.beehiiv.com</code> pronta com logo. Gera rascunho semanal toda sexta; CTA direto entra na Fase 2.</p></div>
+          <span class="pill green">PRONTA</span>
+        </div>
+        <div class="eng-card">
+          <div><h4>📡 Radar de Notícias + Beatport/Traxsource</h4><p>Coleta notícias verificadas e gera carrosséis + faixas semanais da playlist Spotify (20 faixas).</p></div>
+          <span class="pill green">AUTOMÁTICO</span>
+        </div>
+        <div class="eng-card">
+          <div><h4>⏰ Lote Semanal Automático (Dom 18h)</h4><p>Roda 1×/semana gerando os próximos 7 dias (Vídeos Storytelling/3D + Carrosséis + Artigos + Newsletter) para 1 aprovação.</p></div>
+          <span class="pill blue">AGENDADO</span>
         </div>
       </div>
-
-      <h3 style="font-size:15px; color:var(--gold); margin-bottom:12px;">🔥 Novos Formatos Storytelling (Zero Cara de IA — Word-Sync + SFX + 3 Estilos Distintos)</h3>
-      <div class="reel-grid" id="story-reel-grid"></div>
-
-      <h3 style="font-size:15px; color:var(--gold); margin:18px 0 12px;">🎬 5 Vídeos 3D Base (Narração Neural PT-BR + SFX + Groove 120 BPM + CTA Final)</h3>
-      <div class="reel-grid" id="reel-grid"></div>
-
-      <h3 style="font-size:15px; color:var(--gold); margin:18px 0 12px;">🖼️ 5 Carrosséis Completos (6 Slides + Logo Oficial + CTA)</h3>
-      <div class="car-grid" id="car-grid"></div>
-
-      <!-- Clean Collapsible Reference Drawers (Closed by default = Zero Clutter!) -->
-      <div style="margin-top:16px;">
-        <details class="drawer">
-          <summary><span>🎯 Matriz de CTAs &amp; Regra de Disparo (6 tipos — expandir quando precisar)</span><span style="color:var(--muted); font-size:12px;">▼ Abrir</span></summary>
-          <div class="drawer-body">
-            <div class="done-grid">
-              <div class="done-item"><strong>🎧 cta_playlist • 🟢 PRONTO</strong><span>Dispara link direto Spotify (Afro House - Essencial) na Bio/DM.</span></div>
-              <div class="done-item"><strong>💬 cta_comment • 🟢 PRONTO</strong><span>DM automática enviando link prometido ao comentar "AFRO".</span></div>
-              <div class="done-item"><strong>💼 cta_partner • 🟢 PRONTO</strong><span>Envia para partners.html (comercial) ou Fillout (editorial grátis).</span></div>
-              <div class="done-item"><strong>🔖 cta_save_share • 🟢 PRONTO</strong><span>100% orgânico (Salvamentos + Envios), sem link externo.</span></div>
-              <div class="done-item"><strong>📰 cta_blog • 🟢 PRONTO</strong><span>Portal afrohousemundo.com.br AO VIVO com 16 artigos SEO + link direto!</span></div>
-              <div class="done-item"><strong>✉️ cta_newsletter • 🟢 PRONTO</strong><span>Beehiiv AO VIVO: afrohousemundo.beehiiv.com/subscribe conectado ao site!</span></div>
-            </div>
-          </div>
-        </details>
-
-        <details class="drawer">
-          <summary><span>🧊 3 Estilos 3D Registrados na Máquina de Reels (medidos de AHM-CONTENTTYPE)</span><span style="color:var(--muted); font-size:12px;">▼ Abrir</span></summary>
-          <div class="drawer-body">
-            <div class="done-grid">
-              <div class="done-item"><strong>afro-monolith-3d (24fps Three.js)</strong><span>Monumento/vinil dourado golden hour. Uso: Tours, Festivais, Teasers DJ Mix, Partner.</span></div>
-              <div class="done-item"><strong>afro-tracklist-reel (30fps Club)</strong><span>Lista numerada dark red/âmbar com cortes ~3s. Uso: Friday Picks, New Singles, Charts.</span></div>
-              <div class="done-item"><strong>afro-viral-listicle (30fps Loop 7–15s)</strong><span>Leitura rápida que força replay. Uso: Trial Reels (--trial), Show Reposts, Dados.</span></div>
-            </div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- 3. RADAR DE NOTÍCIAS (AO VIVO) -->
-    <section class="sec" id="radar">
-      <div class="sec-head">
-        <div>
-          <h2>📡 Radar Automático de Notícias Afro House</h2>
-          <p id="radar-status">Carregando notícias verificadas...</p>
-        </div>
-        <a href="https://claude.ai/artifact/ESx2usnkhQKf62cNhcBahp" target="_blank" class="btn">📡 Referência Claude ↗</a>
-      </div>
-      <div class="radar-grid" id="radar-grid"></div>
-      <h3 style="font-size:15px; color:var(--gold); margin:20px 0 12px;">📰 Carrosséis Gerados Automaticamente das Notícias Verificadas (Prontos para Aprovar!)</h3>
-      <div class="car-grid" id="radar-car-grid"></div>
-    </section>
-
-    <!-- 4. CENTRAL DE LINKS (34 LINKS ORGANIZADOS) -->
-    <section class="sec" id="links">
-      <div class="sec-head">
-        <div>
-          <h2>🔗 Central de Links (Todos os Canais &amp; Ferramentas)</h2>
-          <p>Todos os 34 links oficiais organizados por categoria em um só lugar.</p>
-        </div>
-      </div>
-      <div class="links-grid">
-        <div class="link-box">
-          <h4>🌍 Canais &amp; Site</h4>
-          <ul>
-            <li><a href="https://afrohousemundo.com.br/" target="_blank">🌐 afrohousemundo.com.br (Domínio) ↗</a></li>
-            <li><a href="site-draft.html" target="_blank">🧪 Preview Draft do Site ↗</a></li>
-            <li><a href="https://www.instagram.com/afrohousemundo/" target="_blank">📸 Instagram @afrohousemundo ↗</a></li>
-            <li><a href="https://www.tiktok.com/@afrohousemundo" target="_blank">🎬 TikTok @afrohousemundo ↗</a></li>
-            <li><a href="https://www.youtube.com/@AfroHouseMundo" target="_blank">▶️ YouTube @AfroHouseMundo ↗</a></li>
-            <li><a href="https://x.com/afrohousemundo" target="_blank">𝕏 X @afrohousemundo ↗</a></li>
-            <li><a href="https://www.facebook.com/profile.php?id=61595169776801" target="_blank">📘 Facebook Afro House Mundo ↗</a></li>
-            <li><a href="https://www.linkedin.com/company/afro-house-mundo" target="_blank">💼 LinkedIn Afro House Mundo ↗</a></li>
-            <li><a href="https://linkme.bio/portifoliodeman?utm_source=instagram" target="_blank">🔗 Link-in-Bio (linkme.bio) ↗</a></li>
-            <li><a href="mailto:afrohousemundo@gmail.com">📩 afrohousemundo@gmail.com ↗</a></li>
-          </ul>
-        </div>
-        <div class="link-box">
-          <h4>📰 Site, Newsletter IA &amp; Ads</h4>
-          <ul>
-            <li><a href="https://hpanel.hostinger.com/websites" target="_blank">🖥️ Hostinger hPanel ↗</a></li>
-            <li><a href="https://search.google.com/search-console" target="_blank">🔎 Google Search Console ↗</a></li>
-            <li><a href="https://adsense.google.com/start/" target="_blank">💸 Google AdSense ↗</a></li>
-            <li><a href="https://afrohousemundo.beehiiv.com/subscribe" target="_blank">✉️ Beehiiv — AfroHouseMundo Newsletter (Ao Vivo) ↗</a></li>
-            <li><a href="https://sparkloop.app/" target="_blank">⚡ SparkLoop (Patrocínio) ↗</a></li>
-            <li><a href="https://moodboard.beehiiv.com/p/an-ai-stack-for-designing-your-brand" target="_blank">🧠 Guia AI Brand Stack ↗</a></li>
-          </ul>
-        </div>
-        <div class="link-box">
-          <h4>💼 Comercial &amp; Captação</h4>
-          <ul>
-            <li><a href="partners.html" target="_blank">✨ Pré-Qualificação &amp; Mini Media Kit ↗</a></li>
-            <li><a href="https://api.whatsapp.com/send/?phone=5562981606557&text=Tem+interesse+em+fazer+uma+parceria%3F+Vamos+conversar%21+Clique+aqui+e+entre+em+contato.&type=phone_number&app_absent=0" target="_blank">💬 WhatsApp Parcerias ↗</a></li>
-            <li><a href="https://kit-de-lancamento.fillout.com/t/8NHz7W7Xjqus" target="_blank">📝 Fillout — Kit Lançamento ↗</a></li>
-            <li><a href="https://quero-divulgar-meu-evento.zite.so/" target="_blank">🎟️ Zite — Divulgar Evento ↗</a></li>
-            <li><a href="https://www.dropbox.com/request/n379i60qof2fhrugn3o8" target="_blank">📦 Dropbox — Envio Arquivos ↗</a></li>
-          </ul>
-        </div>
-        <div class="link-box">
-          <h4>🎵 Playlists &amp; Garimpo</h4>
-          <ul>
-            <li><a href="https://open.spotify.com/playlist/4KtSXxHf8Vhma3XwNJyQXT" target="_blank">🎧 Spotify — Afro House Essencial ↗</a></li>
-            <li><a href="https://www.deezer.com/pt/playlist/15831993761" target="_blank">🎶 Deezer — Playlist Oficial ↗</a></li>
-            <li><a href="https://soundcloud.com/afro-house-mundo" target="_blank">☁️ SoundCloud Oficial ↗</a></li>
-            <li><a href="https://www.beatport.com/chart/best-new-afro-house-november-2026/907584" target="_blank">🔥 Beatport — Best New Afro House ↗</a></li>
-            <li><a href="https://www.beatport.com/chart/best-new-amapiano-november-2026/907285" target="_blank">🥁 Beatport — Best New Amapiano ↗</a></li>
-            <li><a href="https://www.traxsource.com/genre/27/afro-house/top" target="_blank">💿 Traxsource — Afro House Top ↗</a></li>
-          </ul>
-        </div>
-        <div class="link-box">
-          <h4>🚀 Estúdios Grátis &amp; APIs</h4>
-          <ul>
-            <li><a href="https://business.facebook.com/latest/content_calendar?business_id=1413126493544911&asset_id=1340873519110138" target="_blank">📅 Meta Business Suite (Planner) ↗</a></li>
-            <li><a href="https://developers.facebook.com/apps/2271970293715738/" target="_blank">⚙️ Meta Developers (IG API) ↗</a></li>
-            <li><a href="https://www.tiktok.com/tiktokstudio/upload" target="_blank">⚡ TikTok Studio ↗</a></li>
-            <li><a href="https://studio.youtube.com" target="_blank">▶️ YouTube Studio ↗</a></li>
-            <li><a href="https://trackify.am/tools/playlist-image-maker" target="_blank">🖼️ Trackify Cover Maker ↗</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. HISTÓRICO DE CONCLUÍDOS (FECHADO PARA NÃO POLUIR) -->
-    <section class="sec" id="concluidos">
-      <details class="drawer">
-        <summary><span>✅ Já Concluído — 17 entregas finalizadas e funcionando ($0/mês)</span><span style="color:var(--green); font-size:12px;">▼ Expandir histórico</span></summary>
-        <div class="drawer-body">
-          <div class="done-grid">
-            <div class="done-item"><strong>✅ Newsletter Beehiiv AO VIVO!</strong><span>afrohousemundo.beehiiv.com/subscribe criada, personalizada e conectada ao site (cta_newsletter 🟢 PRONTO).</span></div>
-            <div class="done-item"><strong>✅ Google AdSense + ads.txt Instalados</strong><span>ca-pub-1901351230396163 ativo nas 21 páginas + ads.txt verificado em afrohousemundo.com.br.</span></div>
-            <div class="done-item"><strong>✅ Google Search Console Verificado (21 páginas)</strong><span>DNS TXT adicionado na Hostinger + sitemap.xml enviado com status Success.</span></div>
-            <div class="done-item"><strong>✅ Portal afrohousemundo.com.br AO VIVO!</strong><span>Layout OkayAfrica, 16 artigos SEO, Sobre/Contato/Privacidade, Partners, sitemap.xml e HTTPS.</span></div>
-            <div class="done-item"><strong>✅ Instagram Graph API ($0/mês)</strong><span>Token permanente, 100 posts/24h, pronto para Reels, Carrosséis e Trial Reels.</span></div>
-            <div class="done-item"><strong>✅ Meta + TikTok + YouTube Logados</strong><span>Todos os 3 estúdios nativos gratuitos autenticados no Chrome.</span></div>
-            <div class="done-item"><strong>✅ Fillout + Dropbox + Gmail</strong><span>Captação integrada e 1ª triagem rodada (tracker ativo).</span></div>
-            <div class="done-item"><strong>✅ Spotify Playlist Atualizada (20 faixas)</strong><span>10 faixas Beatport/Traxsource adicionadas + nova capa 1:1 salva no ar.</span></div>
-            <div class="done-item"><strong>✅ Brandkit &amp; Logos Oficiais Aplicados</strong><span>I.D+LOGO.AHM extraído e integrado nos carrosséis, Reel 3D e Dashboard.</span></div>
-            <div class="done-item"><strong>✅ Buscador Automático de Fotos HD ($0)</strong><span>Deezer (1000×1000) + iTunes (1200×1200) cacheado em assets/media_library/.</span></div>
-            <div class="done-item"><strong>✅ 8 Templates Virais v2.0 + 4 Carrosséis</strong><span>Com fotos HD, mini-players, gráficos de dados, Split-Contrast #1 e CTAs.</span></div>
-            <div class="done-item"><strong>✅ Máquina de Reels 3D + 3 Estilos Próprios</strong><span>afro-monolith-3d, afro-tracklist-reel e afro-viral-listicle + 1º Reel MP4 pronto.</span></div>
-            <div class="done-item"><strong>✅ Radar de Notícias Afro House Ao Vivo</strong><span>28 notícias rastreadas (7 fontes verificadas 🟢) via scripts/news_radar.py.</span></div>
-            <div class="done-item"><strong>✅ Memória Expert V6 + CAL_EDITORIAL</strong><span>500 perfis, 45 sub-pautas fact-checked, 96 tópicos e grade 9–10 posts/dia.</span></div>
-            <div class="done-item"><strong>✅ Funil Pré-Qualificação (partners.html)</strong><span>PT-BR/EN, BRL/USD + roteiros DM/WhatsApp/Email antes de enviar PDF.</span></div>
-            <div class="done-item"><strong>✅ Draft do Site + Plano SEO/AdSense/Beehiiv</strong><span>Referência visual OkayAfrica + plano completo salvo na memória.</span></div>
-            <div class="done-item"><strong>✅ 4 Agentes Especializados (Skills)</strong><span>Playlist Curator, Intake Manager, Social Scheduler e DJ Mix Packager.</span></div>
-          </div>
-        </div>
-      </details>
     </section>
 
   </main>
 
+  <!-- ZOOM LIGHTBOX MODAL -->
+  <div class="modal-bg" id="zoom-modal" onclick="if(event.target.id==='zoom-modal') closeZoom()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <strong id="zm-title" style="font-size:14px;"></strong>
+        <button class="btn" onclick="closeZoom()">✕</button>
+      </div>
+      <div id="zm-body"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span id="zm-meta" style="font-size:11.5px; color:var(--muted);"></span>
+        <button class="btn btn-gold" id="zm-approve">✅ Aprovar</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const STORY_REELS = [
-      { id: "st-01", title: "A. 3D Storytelling em 4 Atos (Durban → Mundo → +778%)", style: "4-Act 3D Cinema", cta: "🟢 PRONTO • Playlist & Portal", video: "previews/story_formats/story_01_4act_3d.mp4" },
-      { id: "st-02", title: "B. Editorial Zine / Colagem Papel (Estilo Vox)", style: "Editorial Zine", cta: "🟢 PRONTO • CTA Blog SEO", video: "previews/story_formats/story_02_editorial_zine.mp4" },
-      { id: "st-03", title: "C. Artist Documentary / Quote (Shimza vs IA)", style: "Artist Doc", cta: "🟢 PRONTO • CTA Spotify", video: "previews/story_formats/story_03_artist_documentary.mp4" }
+    const ITEMS = [
+      // 3 STORYTELLING VIDEOS (UPGRADED SFX + LIFTED CAPTIONS)
+      { id:"st-01", type:"video", tag:"4-Act 3D", title:"Durban → Mundo → +778%", sub:"SFX Cinema • CTA AFRO", media:"previews/story_formats/story_01_4act_3d.mp4" },
+      { id:"st-02", type:"video", tag:"Zine Vox", title:"3 Capítulos do Afro House", sub:"SFX Tátil • CTA SITE/Linktree", media:"previews/story_formats/story_02_editorial_zine.mp4" },
+      { id:"st-03", type:"video", tag:"Artist Doc", title:"Shimza vs. IA na Cena", sub:"SFX Doc • CTA PLAYLIST", media:"previews/story_formats/story_03_artist_documentary.mp4" },
+      // 5 BASE 3D REELS
+      { id:"r-01", type:"video", tag:"Monolith 3D", title:"Afro House Essencial (20 Faixas)", sub:"IG + TikTok + YT", media:"previews/reels_batch_01/reel_01_playlist_essencial.mp4" },
+      { id:"r-02", type:"video", tag:"Tracklist 3D", title:"5 Tracks pro Seu Set", sub:"IG + TikTok + YT", media:"previews/reels_batch_01/reel_02_top5_tracklist.mp4" },
+      { id:"r-03", type:"video", tag:"Globe 3D", title:"O Boom de +778%", sub:"IG + TikTok + YT", media:"previews/reels_batch_01/reel_03_boom_778.mp4" },
+      { id:"r-04", type:"video", tag:"Monolith 3D", title:"Tomorrowland Melodia", sub:"IG + TikTok + YT", media:"previews/reels_batch_01/reel_04_tomorrowland_melodia.mp4" },
+      { id:"r-05", type:"video", tag:"Globe 3D", title:"Envie Sua Música / Evento", sub:"IG + TikTok + YT", media:"previews/reels_batch_01/reel_05_envie_sua_musica.mp4" },
+      // 5 CORE CAROUSELS
+      { id:"c-01", type:"carousel", tag:"Spotlight", title:"Black Coffee: De Durban ao Topo", sub:"6 slides • CTA Linktree/Spotify", slides:["previews/full_01_artist_story/slide_01.jpg","previews/full_01_artist_story/slide_02.jpg","previews/full_01_artist_story/slide_03.jpg","previews/full_01_artist_story/slide_04.jpg","previews/full_01_artist_story/slide_05.jpg","previews/full_01_artist_story/slide_06.jpg"] },
+      { id:"c-02", type:"carousel", tag:"Split #1", title:"Alemanha #1 + Boom +778%", sub:"6 slides • CTA Comente AFRO", slides:["previews/full_02_industry_boom/slide_01.jpg","previews/full_02_industry_boom/slide_02.jpg","previews/full_02_industry_boom/slide_03.jpg","previews/full_02_industry_boom/slide_04.jpg","previews/full_02_industry_boom/slide_05.jpg","previews/full_02_industry_boom/slide_06.jpg"] },
+      { id:"c-03", type:"carousel", tag:"Split #1", title:"África do Sul → Berlim & Brasil", sub:"6 slides • Fase 1 Linktree", slides:["previews/full_03_culture_scene/slide_01.jpg","previews/full_03_culture_scene/slide_02.jpg","previews/full_03_culture_scene/slide_03.jpg","previews/full_03_culture_scene/slide_04.jpg","previews/full_03_culture_scene/slide_05.jpg","previews/full_03_culture_scene/slide_06.jpg"] },
+      { id:"c-04", type:"carousel", tag:"Colagem HD", title:"5 Faixas Obrigatórias pro Set", sub:"6 slides • Fase 1 Linktree", slides:["previews/full_04_friday_picks/slide_01.jpg","previews/full_04_friday_picks/slide_02.jpg","previews/full_04_friday_picks/slide_03.jpg","previews/full_04_friday_picks/slide_04.jpg","previews/full_04_friday_picks/slide_05.jpg","previews/full_04_friday_picks/slide_06.jpg"] },
+      { id:"c-05", type:"carousel", tag:"Split #1", title:"Envie Sua Música ou Evento", sub:"6 slides • CTA Parcerias", slides:["previews/full_05_partner_intake/slide_01.jpg","previews/full_05_partner_intake/slide_02.jpg","previews/full_05_partner_intake/slide_03.jpg","previews/full_05_partner_intake/slide_04.jpg","previews/full_05_partner_intake/slide_05.jpg","previews/full_05_partner_intake/slide_06.jpg"] },
+      // 3 RADAR NEWS CAROUSELS
+      { id:"rad-01", type:"carousel", tag:"Radar 🟢", title:"Kitty Amor: Raiz no Topo Global", sub:"5 slides • Beatportal", slides:["previews/radar_carousels/radar_01_kitty_amor/slide_01.jpg","previews/radar_carousels/radar_01_kitty_amor/slide_02.jpg","previews/radar_carousels/radar_01_kitty_amor/slide_03.jpg","previews/radar_carousels/radar_01_kitty_amor/slide_04.jpg","previews/radar_carousels/radar_01_kitty_amor/slide_05.jpg"] },
+      { id:"rad-02", type:"carousel", tag:"Radar 🟢", title:"Black Coffee Headliner em Lagos", sub:"5 slides • Complex", slides:["previews/radar_carousels/radar_02_black_coffee_lagos/slide_01.jpg","previews/radar_carousels/radar_02_black_coffee_lagos/slide_02.jpg","previews/radar_carousels/radar_02_black_coffee_lagos/slide_03.jpg","previews/radar_carousels/radar_02_black_coffee_lagos/slide_04.jpg","previews/radar_carousels/radar_02_black_coffee_lagos/slide_05.jpg"] },
+      { id:"rad-03", type:"carousel", tag:"Radar 🟢", title:"Zakes Vinil + Blanka Get Physical", sub:"4 slides • Music In Africa", slides:["previews/radar_carousels/radar_03_zakes_vinyl_blanka/slide_01.jpg","previews/radar_carousels/radar_03_zakes_vinyl_blanka/slide_02.jpg","previews/radar_carousels/radar_03_zakes_vinyl_blanka/slide_03.jpg","previews/radar_carousels/radar_03_zakes_vinyl_blanka/slide_04.jpg"] }
     ];
 
-    const REELS = [
-      { id: "reel-01", title: "01. Afro House Essencial (20 Faixas)", style: "Monolith 3D", cta: "🟢 PRONTO • CTA Spotify", video: "previews/reels_batch_01/reel_01_playlist_essencial.mp4" },
-      { id: "reel-02", title: "02. 5 Tracks pro Seu Set (120–122 BPM)", style: "Tracklist 3D", cta: "🟢 PRONTO • CTA Comente AFRO", video: "previews/reels_batch_01/reel_02_top5_tracklist.mp4" },
-      { id: "reel-03", title: "03. O Boom de +778% do Afro House", style: "Globe Data 3D", cta: "🟢 PRONTO • CTA Salvar/Enviar", video: "previews/reels_batch_01/reel_03_boom_778.mp4" },
-      { id: "reel-04", title: "04. Tomorrowland Palco Melodia", style: "Monolith 3D", cta: "🟢 PRONTO • CTA Comentar", video: "previews/reels_batch_01/reel_04_tomorrowland_melodia.mp4" },
-      { id: "reel-05", title: "05. É DJ ou Produtor? Envie Sua Track", style: "Globe Data 3D", cta: "🟢 PRONTO • CTA Parcerias", video: "previews/reels_batch_01/reel_05_envie_sua_musica.mp4" }
+    const EDITORIAL_ITEMS = [
+      { id:"ed-blog", type:"editorial", tag:"Blog SEO • 16 no ar", title:"Lote Semanal de Artigos SEO (Próximas 3 Matérias)", desc:"Pautas do Radar (Kitty Amor, Black Coffee Lagos, Blanka Mazimela) prontas para virar artigos completos em afrohousemundo.com.br." },
+      { id:"ed-news", type:"editorial", tag:"Beehiiv • Edição #01", title:"Newsletter Semanal AfroHouseMundo (Sexta)", desc:"Resumo da semana: Top 5 Beatport/Traxsource + 3 notícias verificadas + destaque da playlist Afro House - Essencial." }
     ];
 
-    const CAROUSELS = [
-      {
-        id: "car-01",
-        title: "01. Black Coffee: De Durban ao Topo",
-        ctaStatus: "🟢 PRONTO • CTA Spotify",
-        ctaOk: true,
-        slides: [
-          "previews/full_01_artist_story/slide_01.jpg",
-          "previews/full_01_artist_story/slide_02.jpg",
-          "previews/full_01_artist_story/slide_03.jpg",
-          "previews/full_01_artist_story/slide_04.jpg",
-          "previews/full_01_artist_story/slide_05.jpg",
-          "previews/full_01_artist_story/slide_06.jpg"
-        ]
-      },
-      {
-        id: "car-02",
-        title: "02. Alemanha #1 + Boom de +778%",
-        ctaStatus: "🟢 PRONTO • CTA Comente AFRO",
-        ctaOk: true,
-        slides: [
-          "previews/full_02_industry_boom/slide_01.jpg",
-          "previews/full_02_industry_boom/slide_02.jpg",
-          "previews/full_02_industry_boom/slide_03.jpg",
-          "previews/full_02_industry_boom/slide_04.jpg",
-          "previews/full_02_industry_boom/slide_05.jpg",
-          "previews/full_02_industry_boom/slide_06.jpg"
-        ]
-      },
-      {
-        id: "car-05",
-        title: "03. Envie Sua Música ou Evento",
-        ctaStatus: "🟢 PRONTO • CTA Parcerias/Fillout",
-        ctaOk: true,
-        slides: [
-          "previews/full_05_partner_intake/slide_01.jpg",
-          "previews/full_05_partner_intake/slide_02.jpg",
-          "previews/full_05_partner_intake/slide_03.jpg",
-          "previews/full_05_partner_intake/slide_04.jpg",
-          "previews/full_05_partner_intake/slide_05.jpg",
-          "previews/full_05_partner_intake/slide_06.jpg"
-        ]
-      },
-      {
-        id: "car-03",
-        title: "04. África do Sul → Berlim, Ibiza e Brasil",
-        ctaStatus: "🟢 PRONTO • CTA Blog (No Ar!)",
-        ctaOk: true,
-        slides: [
-          "previews/full_03_culture_scene/slide_01.jpg",
-          "previews/full_03_culture_scene/slide_02.jpg",
-          "previews/full_03_culture_scene/slide_03.jpg",
-          "previews/full_03_culture_scene/slide_04.jpg",
-          "previews/full_03_culture_scene/slide_05.jpg",
-          "previews/full_03_culture_scene/slide_06.jpg"
-        ]
-      },
-      {
-        id: "car-04",
-        title: "05. 5 Faixas Obrigatórias pro Seu Set",
-        ctaStatus: "🟢 PRONTO • CTA Newsletter (Beehiiv Ao Vivo!)",
-        ctaOk: true,
-        slides: [
-          "previews/full_04_friday_picks/slide_01.jpg",
-          "previews/full_04_friday_picks/slide_02.jpg",
-          "previews/full_04_friday_picks/slide_03.jpg",
-          "previews/full_04_friday_picks/slide_04.jpg",
-          "previews/full_04_friday_picks/slide_05.jpg",
-          "previews/full_04_friday_picks/slide_06.jpg"
-        ]
-      }
-    ];
+    const KEY = "ahm_exec_approvals_v1";
+    let approved = JSON.parse(localStorage.getItem(KEY) || "{}");
+    let filter = "all";
+    const slideIdx = {};
 
-    const idxMap = { "car-01": 0, "car-02": 0, "car-03": 0, "car-04": 0, "car-05": 0 };
-    const APPROVED_KEY = "ahm_approved_items_v2";
-    let approved = JSON.parse(localStorage.getItem(APPROVED_KEY) || "{}");
-
-    window.stepCar = (id, delta) => {
-      const c = CAROUSELS.find(x => x.id === id);
-      idxMap[id] = (idxMap[id] + delta + c.slides.length) % c.slides.length;
-      renderCars();
+    window.setFilter = (f, btn) => {
+      filter = f;
+      document.querySelectorAll(".fbtn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
     };
-    window.jumpCar = (id, i) => { idxMap[id] = i; renderCars(); };
-    window.toggleApprove = (id) => {
+    window.stepSlide = (id, d, e) => {
+      e.stopPropagation();
+      const it = ITEMS.find(x => x.id === id);
+      slideIdx[id] = ((slideIdx[id] || 0) + d + it.slides.length) % it.slides.length;
+      render();
+    };
+    window.toggleAppr = (id, e) => {
+      if (e) e.stopPropagation();
       approved[id] = !approved[id];
-      localStorage.setItem(APPROVED_KEY, JSON.stringify(approved));
-      renderReels();
-      renderCars();
+      localStorage.setItem(KEY, JSON.stringify(approved));
+      render();
     };
-
-    function renderReels() {
-      const sgrid = document.getElementById("story-reel-grid");
-      if (sgrid) sgrid.innerHTML = STORY_REELS.map(r => {
-        const isOk = !!approved[r.id];
-        return `
-          <div class="reel-card-v2 ${isOk ? 'approved' : ''}">
-            <div>
-              <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:5px;">
-                <span class="pill gold">${r.style}</span>
-                <span class="pill green">${r.cta}</span>
-              </div>
-              <h4 style="font-size:14px;">${r.title}</h4>
-            </div>
-            <video src="${r.video}" controls preload="metadata" playsinline></video>
-            <div class="car-foot">
-              <span style="font-size:11.5px; color:var(--muted);">🎙️ Word-Sync + SFX + CTA</span>
-              <button class="btn ${isOk ? 'btn-green' : 'btn-gold'}" onclick="toggleApprove('${r.id}')">${isOk ? '✅ Aprovado' : 'Aprovar'}</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const grid = document.getElementById("reel-grid");
-      grid.innerHTML = REELS.map(r => {
-        const isOk = !!approved[r.id];
-        return `
-          <div class="reel-card-v2 ${isOk ? 'approved' : ''}">
-            <div>
-              <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:5px;">
-                <span class="pill gold">${r.style}</span>
-                <span class="pill green">${r.cta}</span>
-              </div>
-              <h4 style="font-size:14px;">${r.title}</h4>
-            </div>
-            <video src="${r.video}" controls preload="metadata" playsinline></video>
-            <div class="car-foot">
-              <span style="font-size:11.5px; color:var(--muted);">🎙️ Narração + SFX + CTA</span>
-              <button class="btn ${isOk ? 'btn-green' : 'btn-gold'}" onclick="toggleApprove('${r.id}')">${isOk ? '✅ Aprovado' : 'Aprovar'}</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderCars() {
-      const grid = document.getElementById("car-grid");
-      grid.innerHTML = CAROUSELS.map(c => {
-        const i = idxMap[c.id] || 0;
-        const isOk = !!approved[c.id];
-        const dots = c.slides.map((_, di) => `<button class="car-dot ${di===i?'active':''}" onclick="jumpCar('${c.id}', ${di})"></button>`).join("");
-        return `
-          <div class="car-card ${isOk ? 'approved' : ''}">
-            <div>
-              <span class="pill ${c.ctaOk ? 'green' : 'gold'}" style="margin-bottom:6px; display:inline-block;">${c.ctaStatus}</span>
-              <h3 style="font-size:15px;">${c.title}</h3>
-            </div>
-            <div class="car-stage">
-              <img src="${c.slides[i]}" alt="${c.title}" />
-              <span class="car-counter">${i+1} / ${c.slides.length}</span>
-              <button class="car-nav car-prev" onclick="stepCar('${c.id}', -1)">‹</button>
-              <button class="car-nav car-next" onclick="stepCar('${c.id}', 1)">›</button>
-            </div>
-            <div class="car-dots">${dots}</div>
-            <div class="car-foot">
-              <span style="font-size:12px; color:var(--muted);">6 slides • Logo Oficial</span>
-              <button class="btn ${isOk ? 'btn-green' : ''}" onclick="toggleApprove('${c.id}')">${isOk ? '✅ Aprovado' : 'Aprovar'}</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    let RADAR_CARS = [];
-    const radIdx = {};
-    window.stepRad = (id, delta) => {
-      const c = RADAR_CARS.find(x => x.id === id);
-      if (!c) return;
-      radIdx[id] = ((radIdx[id] || 0) + delta + c.slides.length) % c.slides.length;
-      renderRadarCars();
+    window.approveAllVisible = () => {
+      const list = filter === "editorial" ? EDITORIAL_ITEMS : (filter === "all" ? [...ITEMS, ...EDITORIAL_ITEMS] : ITEMS.filter(x => x.type === filter));
+      list.forEach(x => approved[x.id] = true);
+      localStorage.setItem(KEY, JSON.stringify(approved));
+      render();
     };
-    window.jumpRad = (id, i) => { radIdx[id] = i; renderRadarCars(); };
-
-    function renderRadarCars() {
-      const grid = document.getElementById("radar-car-grid");
-      if (!grid || !RADAR_CARS.length) return;
-      grid.innerHTML = RADAR_CARS.map(c => {
-        const i = radIdx[c.id] || 0;
-        const isOk = !!approved[c.id];
-        const dots = c.slides.map((_, di) => `<button class="car-dot ${di===i?'active':''}" onclick="jumpRad('${c.id}', ${di})"></button>`).join("");
-        return `
-          <div class="car-card ${isOk ? 'approved' : ''}">
-            <div>
-              <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:6px;">
-                <span class="pill gold">${c.source}</span>
-                <span class="pill green">${c.ctaStatus}</span>
-              </div>
-              <h3 style="font-size:14.5px;">${c.title}</h3>
-            </div>
-            <div class="car-stage">
-              <img src="${c.slides[i]}" alt="${c.title}" />
-              <span class="car-counter">${i+1} / ${c.slides.length}</span>
-              <button class="car-nav car-prev" onclick="stepRad('${c.id}', -1)">‹</button>
-              <button class="car-nav car-next" onclick="stepRad('${c.id}', 1)">›</button>
-            </div>
-            <div class="car-dots">${dots}</div>
-            <div class="car-foot">
-              <span style="font-size:12px; color:var(--muted);">${c.slides.length} slides • Radar → Carrossel</span>
-              <button class="btn ${isOk ? 'btn-green' : 'btn-gold'}" onclick="toggleApprove('${c.id}'); renderRadarCars();">${isOk ? '✅ Aprovado' : 'Aprovar'}</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    async function loadRadar() {
-      try {
-        const d = await (await fetch("data/news_radar.json")).json();
-        document.getElementById("radar-status").textContent = `Atualizado em ${d.updated_at} • ${d.total} notícias (${d.verified_count} fontes verificadas 🟢)`;
-        document.getElementById("radar-grid").innerHTML = (d.stories || []).slice(0, 9).map(s => `
-          <a class="radar-item" href="${s.url}" target="_blank">
-            <div class="radar-top"><span class="pill ${s.verified?'green':'gold'}">${s.status}</span><span>${s.source}</span></div>
-            <div class="radar-title">${s.title}</div>
-          </a>
-        `).join("");
-        RADAR_CARS = await (await fetch("data/radar_carousels.json")).json();
-        renderRadarCars();
-      } catch (e) {
-        document.getElementById("radar-status").textContent = "Rode scripts/news_radar.py para atualizar.";
+    window.openZoom = (id) => {
+      const it = ITEMS.find(x => x.id === id);
+      if (!it) return;
+      document.getElementById("zm-title").textContent = it.title;
+      document.getElementById("zm-meta").textContent = `${it.tag} • ${it.sub}`;
+      const body = document.getElementById("zm-body");
+      if (it.type === "video") {
+        body.innerHTML = `<video class="modal-media" src="${it.media}" controls autoplay playsinline></video>`;
+      } else {
+        const i = slideIdx[id] || 0;
+        body.innerHTML = `<img class="modal-media" src="${it.slides[i]}" /><div style="display:flex;justify-content:center;gap:8px;margin-top:8px;"><button class="btn" onclick="stepSlide('${id}',-1,event);openZoom('${id}')">‹ Anterior</button><span style="font-size:12px;color:var(--muted);align-self:center;">Slide ${i+1}/${it.slides.length}</span><button class="btn" onclick="stepSlide('${id}',1,event);openZoom('${id}')">Próximo ›</button></div>`;
       }
-    }
-
-    const TASK_KEY = "ahm_monitor_tasks_v1";
-    let doneTasks = JSON.parse(localStorage.getItem(TASK_KEY) || "{}");
-    window.toggleTask = (id, checked) => {
-      doneTasks[id] = checked;
-      localStorage.setItem(TASK_KEY, JSON.stringify(doneTasks));
-      syncTasks();
+      const btn = document.getElementById("zm-approve");
+      btn.textContent = approved[id] ? "✅ Aprovado" : "✅ Aprovar";
+      btn.className = approved[id] ? "btn btn-green" : "btn btn-gold";
+      btn.onclick = () => { toggleAppr(id); openZoom(id); };
+      document.getElementById("zoom-modal").classList.add("open");
     };
-    function syncTasks() {
-      let rem = 0;
-      document.querySelectorAll(".task-row[data-tid]").forEach(row => {
-        const id = row.dataset.tid;
-        const isDone = !!doneTasks[id];
-        row.classList.toggle("done-row", isDone);
-        const cb = row.querySelector(".task-check");
-        if (cb) cb.checked = isDone;
-        if (!isDone) rem++;
-      });
-      const badge = document.getElementById("nav-todo-count");
-      if (badge) badge.textContent = rem;
+    window.closeZoom = () => {
+      document.getElementById("zoom-modal").classList.remove("open");
+      document.getElementById("zm-body").innerHTML = "";
+    };
+
+    function render() {
+      const allCount = ITEMS.length + EDITORIAL_ITEMS.length;
+      const doneCount = [...ITEMS, ...EDITORIAL_ITEMS].filter(x => approved[x.id]).length;
+      document.getElementById("kpi-approved").textContent = `${doneCount} / ${allCount}`;
+      document.getElementById("side-pending").textContent = allCount - doneCount;
+
+      const grid = document.getElementById("approval-grid");
+      const showVisual = filter === "all" || filter === "video" || filter === "carousel";
+      const visItems = showVisual ? ITEMS.filter(x => filter === "all" || x.type === filter) : [];
+      grid.innerHTML = visItems.map(it => {
+        const ok = !!approved[it.id];
+        if (it.type === "video") {
+          return `
+            <div class="m-card ${ok?'approved':''}">
+              <div class="m-media reel-ar" onclick="openZoom('${it.id}')">
+                <video src="${it.media}" muted preload="metadata" playsinline></video>
+                <span class="m-tag">${it.tag}</span>
+                <span class="m-cnt">▶ Play</span>
+              </div>
+              <div class="m-title">${it.title}</div>
+              <div class="m-sub">${it.sub}</div>
+              <div class="m-actions">
+                <button class="btn" onclick="openZoom('${it.id}')">🔍</button>
+                <button class="btn ${ok?'btn-green':'btn-gold'}" onclick="toggleAppr('${it.id}',event)">${ok?'✅ Ok':'Aprovar'}</button>
+              </div>
+            </div>`;
+        }
+        const i = slideIdx[it.id] || 0;
+        return `
+          <div class="m-card ${ok?'approved':''}">
+            <div class="m-media" onclick="openZoom('${it.id}')">
+              <img src="${it.slides[i]}" alt="${it.title}" />
+              <span class="m-tag">${it.tag}</span>
+              <span class="m-cnt">${i+1}/${it.slides.length}</span>
+              <button class="m-nav m-prev" onclick="stepSlide('${it.id}',-1,event)">‹</button>
+              <button class="m-nav m-next" onclick="stepSlide('${it.id}',1,event)">›</button>
+            </div>
+            <div class="m-title">${it.title}</div>
+            <div class="m-sub">${it.sub}</div>
+            <div class="m-actions">
+              <button class="btn" onclick="openZoom('${it.id}')">🔍</button>
+              <button class="btn ${ok?'btn-green':'btn-gold'}" onclick="toggleAppr('${it.id}',event)">${ok?'✅ Ok':'Aprovar'}</button>
+            </div>
+          </div>`;
+      }).join("");
+
+      const egrid = document.getElementById("editorial-grid");
+      const showEd = filter === "all" || filter === "editorial";
+      egrid.innerHTML = showEd ? EDITORIAL_ITEMS.map(ed => {
+        const ok = !!approved[ed.id];
+        return `
+          <div class="doc-card ${ok?'approved':''}">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="pill blue">${ed.tag}</span>
+              <button class="btn ${ok?'btn-green':'btn-gold'}" onclick="toggleAppr('${ed.id}')">${ok?'✅ Aprovado':'Aprovar'}</button>
+            </div>
+            <strong style="font-size:13.5px;">${ed.title}</strong>
+            <p style="font-size:12px; color:var(--muted);">${ed.desc}</p>
+          </div>`;
+      }).join("") : "";
     }
 
-    syncTasks();
-    renderReels();
-    renderCars();
-    loadRadar();
+    render();
   </script>
 </body>
 </html>
