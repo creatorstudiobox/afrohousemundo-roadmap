@@ -876,11 +876,19 @@
     };
     hydrateQueue();
 
+    let CURRENT_APP_VER = null;
     async function pollLiveStatus() {
       try {
         const r = await fetch("data/live_status.json?t=" + Date.now(), { cache: "no-store" });
         if (!r.ok) return;
         const st = await r.json();
+        if (st.app_version) {
+          if (CURRENT_APP_VER && CURRENT_APP_VER !== st.app_version) {
+            window.location.reload();
+            return;
+          }
+          CURRENT_APP_VER = st.app_version;
+        }
         const hb = document.getElementById("live-heartbeat");
         if (hb) {
           hb.className = st.health === "OK" ? "pill green" : "pill red";
@@ -905,6 +913,7 @@
     }
     pollLiveStatus();
     setInterval(() => { pollLiveStatus(); hydrateQueue(); }, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { pollLiveStatus(); hydrateQueue(); } });
 
     function render() {
       const allCount = ITEMS.length + EDITORIAL_ITEMS.length;
