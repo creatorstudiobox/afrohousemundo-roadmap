@@ -163,11 +163,10 @@
     </div>
 
     <nav class="nav">
-      <a href="#monitor" class="active"><span>📊 Visão 360°</span><span class="nb green">98%</span></a>
-      <a href="#aprovacao"><span>🚀 Fila Automática</span><span class="nb green" id="side-pending">ON</span></a>
-      <a href="#plano-mensal"><span>📅 Janeiro 2027</span><span class="nb green">310</span></a>
-      <a href="#automacoes"><span>🤖 Automações</span><span class="nb green">6/6</span></a>
+      <a href="#monitor" class="active"><span>📊 Visão Executiva</span><span class="nb green">LIVE</span></a>
+      <a href="#decisoes"><span>🎯 Decisões</span><span class="nb">4</span></a>
       <a href="#roadmap-2027"><span>🗺️ Roadmap 2027</span><span class="nb green">90/180/365</span></a>
+      <a href="#ops-drawer" onclick="document.getElementById('ops-drawer').open=true;"><span>⚙️ Bastidores Auto</span><span class="nb green" id="side-pending">45/45</span></a>
     </nav>
 
     <div class="side-foot">
@@ -180,61 +179,140 @@
   <!-- EXECUTIVE MAIN CANVAS -->
   <main class="main">
 
-    <!-- 1. MONITOR EXECUTIVO 360° -->
+    <!-- 1. MONITOR EXECUTIVO 360° (SOMENTE DECISÃO & CONTROLE) -->
     <section class="sec" id="monitor">
       <div class="exec-top">
         <div>
-          <h2>📊 Monitor Executivo 360°</h2>
-          <p>Visão limpa de gestão: tudo roda no piloto automático e cai aqui uma vez por semana só para sua aprovação.</p>
+          <h2>📊 Visão Executiva — Controle &amp; Decisões</h2>
+          <p>Foco 100% estratégico: só aparece aqui o que exige sua decisão, saúde do sistema, monetização e metas 2027. Tudo o que já é automático fica oculto nos bastidores abaixo.</p>
         </div>
-        <span class="phase-pill">🎯 FASE 1 ATIVA: CTA → LINKTREE + COMENTE "AFRO" (até AdSense aprovar)</span>
+        <span class="phase-pill">🚀 PILOTO AUTOMÁTICO TOTAL • $0/mês • Resumo 20:30 BRT</span>
       </div>
+
+      <div class="pill green" id="live-heartbeat" style="margin-bottom:12px;display:inline-flex;align-items:center;gap:8px;font-size:11.5px;">🟢 LIVE • Piloto Automático Ativo (atualiza a cada 60s)</div>
+      <div id="live-alerts-bar" style="display:none;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.45);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#fecaca;"></div>
 
       <div class="kpi-grid">
         <div class="kpi">
-          <div class="kpi-lbl">Aprovação da Semana</div>
-          <div class="kpi-val" style="color:var(--gold)" id="kpi-approved">0 / 18</div>
-          <div class="kpi-sub">Vídeos, Carrosséis, Artigos &amp; Newsletter</div>
+          <div class="kpi-lbl">Piloto Automático</div>
+          <div class="kpi-val" style="color:var(--green)" id="kpi-approved">45 / 45</div>
+          <div class="kpi-sub">IG + Blog SEO + Newsletter pré-aprovados</div>
         </div>
         <div class="kpi">
-          <div class="kpi-lbl">Ritmo Automatizado</div>
-          <div class="kpi-val" style="color:var(--green)">1× / Semana</div>
-          <div class="kpi-sub">Prepara 7 dias (Dom 18h) → 1 aprovação</div>
+          <div class="kpi-lbl">Meta Reels de Teste</div>
+          <div class="kpi-val" style="color:var(--gold)">1 / 1.000</div>
+          <div class="kpi-sub">Seguidores no @afrohousemundo (libera <code>--trial</code>)</div>
         </div>
         <div class="kpi">
-          <div class="kpi-lbl">Google AdSense</div>
-          <div class="kpi-val" style="color:var(--gold)">🟡 Em Revisão</div>
-          <div class="kpi-sub">Monitor automático diário às 10h</div>
+          <div class="kpi-lbl">Monetização Ativa</div>
+          <div class="kpi-val" style="color:var(--gold)">2 / 6 ON</div>
+          <div class="kpi-sub">Amazon ✅ · Groover 🟡 · AdSense/Splice/Beatport ⏳</div>
         </div>
         <div class="kpi">
-          <div class="kpi-lbl">Custo Operacional</div>
-          <div class="kpi-val" style="color:var(--green)">$0 / mês</div>
-          <div class="kpi-sub">IG API + DM Auto + Hostinger + Beehiiv</div>
+          <div class="kpi-lbl">Resumo Executivo</div>
+          <div class="kpi-val" style="color:var(--green)">20:30 BRT</div>
+          <div class="kpi-sub">Enviado todo dia p/ <code>dvizions.prod@gmail.com</code></div>
         </div>
       </div>
 
-      <!-- 7-DAY WEEKLY OPERATING RHYTHM -->
-      <div class="week-box">
-        <div class="sec-mini">
-          <span>📅 Ciclo Semanal Automatizado (1 Aprovação no Domingo → 7 Dias Publicando)</span>
-          <span style="color:var(--muted); font-weight:600;">IG (5+5/dia) → TikTok &amp; YT Shorts + Blog SEO + Newsletter</span>
+      <!-- DECISÕES & AÇÕES DO FUNDADOR (SÓ O QUE DEPENDE DE VOCÊ) -->
+      <div id="decisoes" style="background:var(--card);border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:16px;margin-top:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <strong style="font-size:13.5px;color:var(--gold);">🎯 Decisões &amp; Próximas Escolhas do Fundador (Únicos Itens Manuais)</strong>
+          <span class="pill blue">Marque quando concluir</span>
         </div>
-        <div class="week-grid">
-          <div class="day-col"><div class="day-name"><span>SEG</span><span>10</span></div><div class="day-item">🎬 5 Vídeos (IG+TT+YT)</div><div class="day-item">🖼️ 5 Carrosséis</div><div class="day-item">📰 1 Artigo SEO</div></div>
-          <div class="day-col"><div class="day-name"><span>TER</span><span>10</span></div><div class="day-item">🎬 5 Vídeos</div><div class="day-item">🖼️ 5 Carrosséis</div><div class="day-item">📡 Radar Notícias</div></div>
-          <div class="day-col"><div class="day-name"><span>QUA</span><span>10</span></div><div class="day-item">🎬 5 Vídeos</div><div class="day-item">🖼️ 5 Carrosséis</div><div class="day-item">📰 1 Artigo SEO</div></div>
-          <div class="day-col"><div class="day-name"><span>QUI</span><span>10</span></div><div class="day-item">🎬 5 Vídeos</div><div class="day-item">🖼️ 5 Carrosséis</div><div class="day-item">📡 Radar Notícias</div></div>
-          <div class="day-col highlight"><div class="day-name"><span>SEX</span><span>12</span></div><div class="day-item">🎧 Spotify + Charts</div><div class="day-item">✉️ Newsletter Beehiiv</div><div class="day-item">🎬 5 Vídeos + 5 Car.</div></div>
-          <div class="day-col"><div class="day-name"><span>SÁB</span><span>10</span></div><div class="day-item">🎬 5 Vídeos</div><div class="day-item">🖼️ 5 Carrosséis</div><div class="day-item">🎧 DJ Mix YouTube</div></div>
-          <div class="day-col highlight"><div class="day-name"><span>DOM</span><span>AUTO</span></div><div class="day-item">🤖 Agente gera +7 dias</div><div class="day-item">📩 Triagem Fillout/Mail</div><div class="day-item">✅ Sua revisão (18h)</div></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;" id="founder-decisions">
+          <label style="background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;gap:10px;cursor:pointer;">
+            <input type="checkbox" onchange="toggleDecision('dec-groover',this.checked)" id="dec-groover" style="margin-top:3px;accent-color:#22c55e;" />
+            <div><strong style="font-size:12.5px;color:#fff;">1. Ativar conta Groover no Gmail (30s)</strong><div style="font-size:11.5px;color:var(--muted);margin-top:3px;">Abrir e-mail <em>"Let's activate your Groover account"</em> em <code>afrohousemundo@gmail.com</code> para liberar demos pagas em EUR/USD.</div></div>
+          </label>
+          <label style="background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;gap:10px;cursor:pointer;">
+            <input type="checkbox" onchange="toggleDecision('dec-highlights',this.checked)" id="dec-highlights" style="margin-top:3px;accent-color:#22c55e;" />
+            <div><strong style="font-size:12.5px;color:#fff;">2. Fixar 5 Destaques no IG (3 min)</strong><div style="font-size:11.5px;color:var(--muted);margin-top:3px;">SOBRE · PLAYLIST · ENVIAR SOM · EVENTOS · PARCERIAS (<a href="downloads/destaques_instagram_kit.zip" download style="color:var(--gold);">⬇️ Baixar Kit ZIP</a>).</div></div>
+          </label>
+          <label style="background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;gap:10px;cursor:pointer;">
+            <input type="checkbox" onchange="toggleDecision('dec-submithub',this.checked)" id="dec-submithub" style="margin-top:3px;accent-color:#22c55e;" />
+            <div><strong style="font-size:12.5px;color:#fff;">3. Aplicar SubmitHub Curador (04/01)</strong><div style="font-size:11.5px;color:var(--muted);margin-top:3px;">Reabre após recesso em 04/01 — lembrete automático já agendado às 10h.</div></div>
+          </label>
+          <label style="background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;gap:10px;cursor:pointer;">
+            <input type="checkbox" onchange="toggleDecision('dec-ezoic',this.checked)" id="dec-ezoic" style="margin-top:3px;accent-color:#22c55e;" />
+            <div><strong style="font-size:12.5px;color:#fff;">4. Pós-AdSense: Ativar Ezoic + Pasta /en/</strong><div style="font-size:11.5px;color:var(--muted);margin-top:3px;">Multiplicar RPM em dólar (3–5× mais por clique) assim que o AdSense aprovar.</div></div>
+          </label>
         </div>
       </div>
     </section>
 
-    <!-- 2. FILA DE APROVAÇÃO SEMANAL (MINI-CARDS COMPACTOS!) -->
+    <!-- 2. MASTER ROADMAP 2027 + ESCADA DE MONETIZAÇÃO (LOGO NO TOPO!) -->
+    <section class="sec" id="roadmap-2027">
+      <div class="sec-head">
+        <div>
+          <h3>🗺️ Estratégia &amp; Monetização 2027 (90 · 180 · 365 Dias)</h3>
+          <p style="font-size:12px;color:var(--muted);">Escada de redes de anúncios estilo AdSense e metas trimestrais para guiar novas decisões.</p>
+        </div>
+        <span class="pill gold">Meta 2027: 6 Pilares de Receita</span>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px;">
+        <strong style="font-size:13px;color:var(--gold);display:block;margin-bottom:10px;">💸 Escada de Redes de Anúncios (AdSense &amp; Alternativas por Faixa de Tráfego)</strong>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:12px;">
+            <thead>
+              <tr style="text-align:left;color:var(--muted);border-bottom:1px solid var(--border);">
+                <th style="padding:7px 9px;">Tráfego/Mês</th><th style="padding:7px 9px;">Plataforma</th><th style="padding:7px 9px;">Requisito</th><th style="padding:7px 9px;">RPM Estimado</th><th style="padding:7px 9px;">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid rgba(255,255,255,.06);"><td style="padding:7px 9px;">0 → 10k</td><td style="padding:7px 9px;font-weight:700;">Google AdSense</td><td style="padding:7px 9px;color:#d6d3d1;">Site + <code>ads.txt</code></td><td style="padding:7px 9px;color:var(--gold);">US$ 1 – 4</td><td style="padding:7px 9px;"><span class="pill gold">Em Análise (10h)</span></td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,.06);"><td style="padding:7px 9px;">0 → 10k</td><td style="padding:7px 9px;font-weight:700;">Ezoic (Access Now)</td><td style="padding:7px 9px;color:#d6d3d1;">Sem mínimo · Integra c/ AdSense</td><td style="padding:7px 9px;color:var(--gold);">US$ 6 – 14</td><td style="padding:7px 9px;"><span class="pill blue">Aplicar Fase 1</span></td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,.06);"><td style="padding:7px 9px;">10k → 50k</td><td style="padding:7px 9px;font-weight:700;">Journey by Mediavine</td><td style="padding:7px 9px;color:#d6d3d1;">10.000 sessões/mês</td><td style="padding:7px 9px;color:#22c55e;font-weight:700;">US$ 12 – 22</td><td style="padding:7px 9px;"><span class="pill blue">Meta 180 Dias</span></td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,.06);"><td style="padding:7px 9px;">50k → 100k+</td><td style="padding:7px 9px;font-weight:700;">Mediavine / Raptive</td><td style="padding:7px 9px;color:#d6d3d1;">50k sessões / 100k views</td><td style="padding:7px 9px;color:#22c55e;font-weight:800;">US$ 20 – 45</td><td style="padding:7px 9px;"><span class="pill green">Meta 365 Dias</span></td></tr>
+              <tr><td style="padding:7px 9px;">Paralelo</td><td style="padding:7px 9px;font-weight:700;">Beehiiv Ads + YouTube YPP + MGID</td><td style="padding:7px 9px;color:#d6d3d1;">Newsletter + DJ Mixes YouTube</td><td style="padding:7px 9px;color:var(--gold);">USD recorrente</td><td style="padding:7px 9px;"><span class="pill blue">Escala 2027</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+        <div style="background:var(--card);border:1px solid rgba(245,158,11,.45);border-radius:12px;padding:15px;">
+          <div style="font-size:11px;font-weight:900;color:var(--gold);letter-spacing:.08em;margin-bottom:4px;">🚀 FASE 1 • 90 DIAS (JAN – MAR 2027)</div>
+          <strong style="font-size:14px;display:block;margin-bottom:8px;">Tração, 1.000+ Seguidores &amp; 1ª Receita</strong>
+          <ul style="margin:0;padding-left:16px;font-size:12px;color:#d6d3d1;line-height:1.55;">
+            <li><strong>IG (1 → 3.000+ seg):</strong> Piloto automático + Bot DM <code>AFRO</code>. Ao bater 1.000 seg → ligar <strong>Reels de Teste (<code>--trial</code>)</strong> com 10 variações/vídeo.</li>
+            <li><strong>Portal SEO:</strong> +36 artigos (total 52) + AdSense aprovado → <strong>Ezoic</strong> + 10 artigos em Inglês (<code>/en/</code>).</li>
+            <li><strong>Receita Imediata:</strong> Groover + SubmitHub (04/01) + Amazon/Splice/Beatport + 2–5 pacotes Partner/Spotlight.</li>
+          </ul>
+        </div>
+        <div style="background:var(--card);border:1px solid rgba(56,189,248,.4);border-radius:12px;padding:15px;">
+          <div style="font-size:11px;font-weight:900;color:#38bdf8;letter-spacing:.08em;margin-bottom:4px;">📈 FASE 2 • 180 DIAS (ABR – JUN 2027)</div>
+          <strong style="font-size:14px;display:block;margin-bottom:8px;">Escala Multiplataforma &amp; 1º Produto Digital</strong>
+          <ul style="margin:0;padding-left:16px;font-size:12px;color:#d6d3d1;line-height:1.55;">
+            <li><strong>Alcance (15k–25k seg):</strong> Escalar Reels de Teste + TikTok/Shorts + série semanal de DJ Mixes no YouTube (YPP).</li>
+            <li><strong>Portal (10k+ sessões/mês):</strong> 100+ artigos SEO (PT-BR + EN) → aplicar na <strong>Journey by Mediavine</strong>.</li>
+            <li><strong>Produto Digital (~95% margem):</strong> Lançar <strong>Diretório Afro House PRO 2027</strong> + Playbook de Lançamento ($0/mês Kiwify/Gumroad).</li>
+          </ul>
+        </div>
+        <div style="background:var(--card);border:1px solid rgba(34,197,94,.45);border-radius:12px;padding:15px;">
+          <div style="font-size:11px;font-weight:900;color:#22c55e;letter-spacing:.08em;margin-bottom:4px;">🏆 FASE 3 • 365 DIAS (JUL – DEZ 2027)</div>
+          <strong style="font-size:14px;display:block;margin-bottom:8px;">Autoridade #1 LATAM &amp; 6 Pilares de Receita</strong>
+          <ul style="margin:0;padding-left:16px;font-size:12px;color:#d6d3d1;line-height:1.55;">
+            <li><strong>Marca (50k–100k+ seg | 50k+ sessões/mês):</strong> Referência #1 de mídia &amp; inteligência Afro House na América Latina.</li>
+            <li><strong>Upgrade Mediavine (50k sessões):</strong> RPM US$ 20–45 com tráfego internacional.</li>
+            <li><strong>6 Pilares Ativos:</strong> Ads + Patrocínios/Naming Rights + Groover/SubmitHub + Afiliados + Produtos Digitais + <strong>AfroHouseMundo Sessions</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BASTIDORES AUTOMATIZADOS (OCULTOS POR PADRÃO — EXPANDA SÓ SE PRECISAR!) -->
+    <details id="ops-drawer" style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-top:8px;">
+      <summary style="cursor:pointer;font-size:14px;font-weight:800;color:var(--muted);list-style:none;display:flex;justify-content:space-between;align-items:center;">
+        <span>⚙️ Bastidores Automatizados — Oculto por padrão (45 Packs · 310 Posts Janeiro · Destaques ZIP · 6 Automações)</span>
+        <span class="pill blue">Expandir ▾</span>
+      </summary>
+      <div style="margin-top:18px;">
+
+    <!-- FILA AUTOMATIZADA (DENTRO DOS BASTIDORES) -->
     <section class="sec" id="aprovacao">
-      <div class="pill green" id="live-heartbeat" style="margin-bottom:12px;display:inline-flex;align-items:center;gap:8px;font-size:11.5px;">🟢 LIVE • Piloto Automático Ativo (atualiza a cada 60s)</div>
-      <div id="live-alerts-bar" style="display:none;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.45);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:#fecaca;"></div>
       <div class="sec-head">
         <div>
           <h3>🚀 Piloto Automático Semanal — Fila Pré-Aprovada (Todas as Semanas)</h3>
@@ -425,102 +503,8 @@
         </div>
       </div>
     </section>
-
-    <!-- 4. VARREDURA EXECUTIVA + ESCADA ADSENSE + MASTER ROADMAP 2027 (90 / 180 / 365 DIAS) -->
-    <section class="sec" id="roadmap-2027">
-      <div class="sec-head">
-        <div>
-          <h3>🗺️ Varredura Executiva &amp; Master Roadmap 2027 (90 · 180 · 365 Dias)</h3>
-          <p style="font-size:12px;color:var(--muted);">Visão executiva do que já roda 100% no piloto automático, os únicos 4 itens pendentes, escada de monetização estilo AdSense e plano anual 2027.</p>
-        </div>
-        <span class="pill green">🚀 Piloto Automático Total • $0/mês</span>
       </div>
-
-      <!-- VARREDURA: PENDÊNCIAS RÁPIDAS -->
-      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <strong style="font-size:13px;color:var(--gold);">🔎 Varredura — Únicos 4 Itens Que Ainda Dependem de 1 Ação Sua</strong>
-          <span class="pill blue">Todo o resto roda 24/7 sozinho</span>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
-          <div style="background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;padding:11px;">
-            <div style="font-size:11px;font-weight:800;color:var(--gold);">1. ATIVAR GROOVER (30 seg)</div>
-            <div style="font-size:12px;color:#d6d3d1;margin-top:4px;">Clicar no link do e-mail <em>"Let's activate your Groover account"</em> no Gmail para liberar demos pagas em EUR/USD.</div>
-          </div>
-          <div style="background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;padding:11px;">
-            <div style="font-size:11px;font-weight:800;color:#22c55e;">2. FIXAR 5 DESTAQUES NO IG (3 min)</div>
-            <div style="font-size:12px;color:#d6d3d1;margin-top:4px;">Subir os 5 Destaques (SOBRE · PLAYLIST · ENVIAR SOM · EVENTOS · PARCERIAS) pelo celular com os Stickers de Link.</div>
-          </div>
-          <div style="background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;padding:11px;">
-            <div style="font-size:11px;font-weight:800;color:#38bdf8;">3. SUBMITHUB CURADOR (04/01)</div>
-            <div style="font-size:12px;color:#d6d3d1;margin-top:4px;">Reabre após recesso em 04/01 — lembrete automático já agendado às 10h.</div>
-          </div>
-          <div style="background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;padding:11px;">
-            <div style="font-size:11px;font-weight:800;color:#f59e0b;">4. EZOIC ACCESS NOW (5 min)</div>
-            <div style="font-size:12px;color:#d6d3d1;margin-top:4px;">Sem mínimo de tráfego — aplicar após aprovação do AdSense para multiplicar o RPM do portal.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ESCADA DE MONETIZAÇÃO (ADSENSE & ALTERNATIVAS) -->
-      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px;">
-        <strong style="font-size:13px;color:var(--gold);display:block;margin-bottom:10px;">💸 Escada de Redes de Anúncios (AdSense &amp; Alternativas por Faixa de Tráfego)</strong>
-        <div style="overflow-x:auto;">
-          <table style="width:100%;border-collapse:collapse;font-size:12px;">
-            <thead>
-              <tr style="text-align:left;color:var(--muted);border-bottom:1px solid var(--border);">
-                <th style="padding:7px 9px;">Tráfego/Mês</th>
-                <th style="padding:7px 9px;">Plataforma</th>
-                <th style="padding:7px 9px;">Requisito</th>
-                <th style="padding:7px 9px;">RPM Estimado</th>
-                <th style="padding:7px 9px;">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="border-bottom:1px solid rgba(255,255,255,.06);"><td style="padding:7px 9px;">0 → 10k</td><td style="padding:7px 9px;font-weight:700;">Google AdSense</td><td style="padding:7px 9px;color:#d6d3d1;">Site + <code>ads.txt</code></td><td style="padding:7px 9px;color:var(--gold);">US$ 1 – 4</td><td style="padding:7px 9px;"><span class="pill gold">Em Análise (10h)</span></td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,.06);"><td style="padding:7px 9px;">0 → 10k</td><td style="padding:7px 9px;font-weight:700;">Ezoic (Access Now)</td><td style="padding:7px 9px;color:#d6d3d1;">Sem mínimo · Integra c/ AdSense</td><td style="padding:7px 9px;color:var(--gold);">US$ 6 – 14</td><td style="padding:7px 9px;"><span class="pill blue">Aplicar Fase 1</span></td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,.06);"><td style="padding:7px 9px;">10k → 50k</td><td style="padding:7px 9px;font-weight:700;">Journey by Mediavine</td><td style="padding:7px 9px;color:#d6d3d1;">10.000 sessões/mês</td><td style="padding:7px 9px;color:#22c55e;font-weight:700;">US$ 12 – 22</td><td style="padding:7px 9px;"><span class="pill blue">Meta 180 Dias</span></td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,.06);"><td style="padding:7px 9px;">50k → 100k+</td><td style="padding:7px 9px;font-weight:700;">Mediavine / Raptive</td><td style="padding:7px 9px;color:#d6d3d1;">50k sessões / 100k views</td><td style="padding:7px 9px;color:#22c55e;font-weight:800;">US$ 20 – 45</td><td style="padding:7px 9px;"><span class="pill green">Meta 365 Dias</span></td></tr>
-              <tr><td style="padding:7px 9px;">Paralelo</td><td style="padding:7px 9px;font-weight:700;">Beehiiv Ads + YouTube YPP + MGID</td><td style="padding:7px 9px;color:#d6d3d1;">Newsletter + DJ Mixes YouTube</td><td style="padding:7px 9px;color:var(--gold);">USD recorrente</td><td style="padding:7px 9px;"><span class="pill blue">Escala 2027</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div style="font-size:11.5px;color:#fde68a;margin-top:8px;">💡 <strong>Dica de RPM Alto:</strong> Abrir a pasta <code>/en/</code> com artigos pilares em Inglês (Black Coffee, Keinemusik, 3-Step, Hï Ibiza) paga <strong>3× a 5× mais por clique</strong> em dólar!</div>
-      </div>
-
-      <!-- ROADMAP 90 / 180 / 365 DIAS -->
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
-        <div style="background:var(--card);border:1px solid rgba(245,158,11,.45);border-radius:12px;padding:15px;">
-          <div style="font-size:11px;font-weight:900;color:var(--gold);letter-spacing:.08em;margin-bottom:4px;">🚀 FASE 1 • 90 DIAS (JAN – MAR 2027)</div>
-          <strong style="font-size:14px;display:block;margin-bottom:8px;">Tração, 1.000+ Seguidores &amp; 1ª Receita</strong>
-          <ul style="margin:0;padding-left:16px;font-size:12px;color:#d6d3d1;line-height:1.55;">
-            <li><strong>IG (1 → 3.000+ seg):</strong> Piloto automático diário + Bot DM <code>AFRO</code>. Ao bater 1.000 seg → ligar <strong>Reels de Teste (<code>--trial</code>)</strong> com 10 variações/vídeo.</li>
-            <li><strong>Portal SEO:</strong> +36 artigos profundos (total 52) + aprovação AdSense → ativar <strong>Ezoic</strong> + abrir 10 artigos em Inglês (<code>/en/</code>).</li>
-            <li><strong>Receita Imediata:</strong> Groover + SubmitHub (04/01) + Amazon/Splice/Beatport + 2 a 5 pacotes Partner/Spotlight.</li>
-            <li><strong>Newsletter &amp; Spotify:</strong> 12 edições Beehiiv (500+ inscritos) + 1.000+ saves na playlist.</li>
-          </ul>
-        </div>
-        <div style="background:var(--card);border:1px solid rgba(56,189,248,.4);border-radius:12px;padding:15px;">
-          <div style="font-size:11px;font-weight:900;color:#38bdf8;letter-spacing:.08em;margin-bottom:4px;">📈 FASE 2 • 180 DIAS (ABR – JUN 2027)</div>
-          <strong style="font-size:14px;display:block;margin-bottom:8px;">Escala Multiplataforma &amp; 1º Produto Digital</strong>
-          <ul style="margin:0;padding-left:16px;font-size:12px;color:#d6d3d1;line-height:1.55;">
-            <li><strong>Alcance (15k–25k seg):</strong> Escalar Reels de Teste + replicação no TikTok/Shorts + série semanal de DJ Mixes no YouTube (rumo ao YPP).</li>
-            <li><strong>Portal (10k+ sessões/mês):</strong> 100+ artigos SEO (PT-BR + EN) → aplicar na <strong>Journey by Mediavine</strong> (RPM 2–3× maior).</li>
-            <li><strong>Produto Digital (margem ~95%):</strong> Lançar <strong>Diretório Afro House PRO 2027</strong> + Playbook de Lançamento (Kiwify/Gumroad $0/mês).</li>
-            <li><strong>Newsletter (2.500+ inscritos):</strong> Ativar Beehiiv Ad Network &amp; Boosts + patrocínio fixo.</li>
-          </ul>
-        </div>
-        <div style="background:var(--card);border:1px solid rgba(34,197,94,.45);border-radius:12px;padding:15px;">
-          <div style="font-size:11px;font-weight:900;color:#22c55e;letter-spacing:.08em;margin-bottom:4px;">🏆 FASE 3 • 365 DIAS (JUL – DEZ 2027)</div>
-          <strong style="font-size:14px;display:block;margin-bottom:8px;">Autoridade #1 LATAM &amp; 6 Pilares de Receita</strong>
-          <ul style="margin:0;padding-left:16px;font-size:12px;color:#d6d3d1;line-height:1.55;">
-            <li><strong>Marca (50k–100k+ seg | 50k+ sessões/mês):</strong> Referência #1 de mídia e inteligência Afro House na América Latina.</li>
-            <li><strong>Upgrade Mediavine (50k sessões):</strong> RPM de US$ 20–45 com tráfego internacional.</li>
-            <li><strong>6 Pilares Ativos:</strong> Ads Programáticos + Patrocínios/Naming Rights + Groover/SubmitHub + Afiliados USD/BRL + Produtos Digitais/Sample Packs + <strong>AfroHouseMundo Sessions</strong> (eventos próprios).</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+    </details>
 
   </main>
 
@@ -914,6 +898,18 @@
     pollLiveStatus();
     setInterval(() => { pollLiveStatus(); hydrateQueue(); }, 60000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) { pollLiveStatus(); hydrateQueue(); } });
+
+    // Persist founder decisions checklist
+    const DEC_KEY = "ahm_founder_decisions_v1";
+    const decState = JSON.parse(localStorage.getItem(DEC_KEY) || "{}");
+    ["dec-groover","dec-highlights","dec-submithub","dec-ezoic"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.checked = !!decState[id];
+    });
+    window.toggleDecision = (id, val) => {
+      decState[id] = val;
+      localStorage.setItem(DEC_KEY, JSON.stringify(decState));
+    };
 
     function render() {
       const allCount = ITEMS.length + EDITORIAL_ITEMS.length;
