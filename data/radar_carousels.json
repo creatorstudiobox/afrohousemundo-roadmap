@@ -1,0 +1,40 @@
+[
+  {
+    "id": "rad-01",
+    "title": "Kitty Amor: Como manter o Afro House fiel às raízes no topo global",
+    "source": "Beatportal • 🟢 VERIFICADO",
+    "ctaStatus": "🟢 PRONTO • CTA Blog / Portal",
+    "slides": [
+      "previews/radar_carousels/radar_01_kitty_amor/slide_01.jpg",
+      "previews/radar_carousels/radar_01_kitty_amor/slide_02.jpg",
+      "previews/radar_carousels/radar_01_kitty_amor/slide_03.jpg",
+      "previews/radar_carousels/radar_01_kitty_amor/slide_04.jpg",
+      "previews/radar_carousels/radar_01_kitty_amor/slide_05.jpg"
+    ]
+  },
+  {
+    "id": "rad-02",
+    "title": "Black Coffee confirmado como headliner do 'THIS IS ME' em Lagos",
+    "source": "Complex • 🟢 VERIFICADO",
+    "ctaStatus": "🟢 PRONTO • CTA Spotify",
+    "slides": [
+      "previews/radar_carousels/radar_02_black_coffee_lagos/slide_01.jpg",
+      "previews/radar_carousels/radar_02_black_coffee_lagos/slide_02.jpg",
+      "previews/radar_carousels/radar_02_black_coffee_lagos/slide_03.jpg",
+      "previews/radar_carousels/radar_02_black_coffee_lagos/slide_04.jpg",
+      "previews/radar_carousels/radar_02_black_coffee_lagos/slide_05.jpg"
+    ]
+  },
+  {
+    "id": "rad-03",
+    "title": "Zakes Bantwini lança vinil exclusivo + Blanka Mazimela volta à Get Physical",
+    "source": "Music In Africa + Beatportal • 🟢 VERIFICADO",
+    "ctaStatus": "🟢 PRONTO • CTA Newsletter Beehiiv",
+    "slides": [
+      "previews/radar_carousels/radar_03_zakes_vinyl_blanka/slide_01.jpg",
+      "previews/radar_carousels/radar_03_zakes_vinyl_blanka/slide_02.jpg",
+      "previews/radar_carousels/radar_03_zakes_vinyl_blanka/slide_03.jpg",
+      "previews/radar_carousels/radar_03_zakes_vinyl_blanka/slide_04.jpg"
+    ]
+  }
+]
