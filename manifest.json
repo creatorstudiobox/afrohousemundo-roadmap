@@ -1,0 +1,15 @@
+{
+  "name": "AfroHouseMundo — Monitor 360°",
+  "short_name": "AHM 360°",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#f59e0b",
+  "icons": [
+    {
+      "src": "covers/logo_ahm.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

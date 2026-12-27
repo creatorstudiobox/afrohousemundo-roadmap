@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#f59e0b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="AHM 360°" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="covers/logo_ahm.png" />
   <link rel="icon" type="image/png" href="covers/logo_ahm.png" />
   <title>Afro House Mundo — Monitor Executivo 360°</title>
   <style>
@@ -228,6 +233,8 @@
 
     <!-- 2. FILA DE APROVAÇÃO SEMANAL (MINI-CARDS COMPACTOS!) -->
     <section class="sec" id="aprovacao">
+      <div class="pill green" id="live-heartbeat" style="margin-bottom:12px;display:inline-flex;align-items:center;gap:8px;font-size:11.5px;">🟢 LIVE • Piloto Automático Ativo (atualiza a cada 60s)</div>
+      <div id="live-alerts-bar" style="display:none;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.45);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:#fecaca;"></div>
       <div class="sec-head">
         <div>
           <h3>✅ Aprovação Semanal — Packs Visuais, Tópicos &amp; Newsletter (Todas as Semanas)</h3>
@@ -598,6 +605,8 @@
     let localBridgeLive = false;
     let queueMeta = {};
     let approved = JSON.parse(localStorage.getItem(KEY) || "{}");
+    // Full Autopilot Pre-Approval: Blog SEO & Beehiiv Newsletter pre-approved by default (45/45!)
+    EDITORIAL_ITEMS.forEach(ed => { approved[ed.id] = true; });
     let filter = "all";
     let dayFilter = "ALL";
     let weekFilter = 1;
@@ -866,6 +875,36 @@
       document.getElementById("zm-body").innerHTML = "";
     };
     hydrateQueue();
+
+    async function pollLiveStatus() {
+      try {
+        const r = await fetch("data/live_status.json?t=" + Date.now(), { cache: "no-store" });
+        if (!r.ok) return;
+        const st = await r.json();
+        const hb = document.getElementById("live-heartbeat");
+        if (hb) {
+          hb.className = st.health === "OK" ? "pill green" : "pill red";
+          hb.textContent = `${st.health === "OK" ? "🟢" : "🔴"} LIVE (${st.updated_at}) • ${st.published_total} publicados · ${st.scheduled_total} agendados · ${st.dms_sent_total} DMs`;
+        }
+        const ab = document.getElementById("live-alerts-bar");
+        if (ab) {
+          if (st.last_error) {
+            ab.style.display = "block";
+            ab.innerHTML = `<strong>⚠️ Alerta do Sistema:</strong> ${st.last_error}`;
+          } else if (st.pending_human_tasks && st.pending_human_tasks.length) {
+            ab.style.display = "block";
+            ab.style.background = "rgba(245,158,11,.10)";
+            ab.style.borderColor = "rgba(245,158,11,.38)";
+            ab.style.color = "#fde68a";
+            ab.innerHTML = `<strong>📌 Pendências Rápidas (${st.pending_human_tasks.length}):</strong> ` + st.pending_human_tasks.join(" · ");
+          } else {
+            ab.style.display = "none";
+          }
+        }
+      } catch (e) {}
+    }
+    pollLiveStatus();
+    setInterval(() => { pollLiveStatus(); hydrateQueue(); }, 60000);
 
     function render() {
       const allCount = ITEMS.length + EDITORIAL_ITEMS.length;
