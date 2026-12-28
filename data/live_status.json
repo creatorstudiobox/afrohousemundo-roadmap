@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28 00:12:37 BRT",
+  "updated_at": "2026-12-28 00:34:52 BRT",
   "autopilot_mode": "ACTIVE_FULL_PREAPPROVED",
   "health": "OK",
   "published_total": 7,
@@ -10,8 +10,9 @@
     "Colocar a Logo Oficial na foto de perfil do @afrohousemundo + arquivar 3 duplicados de novembro",
     "Fixar os 5 Destaques no Instagram pelo celular (3 min)"
   ],
-  "app_version": "v9-viral-batch-02-live",
-  "youtube_shorts_scheduled": 13,
-  "tiktok_scheduled": 13,
-  "spotify_tracks": 26
+  "app_version": "v10-all-channels-live",
+  "deezer_tracks": 13,
+  "soundcloud_playlist": "https://soundcloud.com/afro-house-mundo/sets/afro-house-essencial",
+  "x_live_post": "https://x.com/afrohousemundo/status/2137389049992077769",
+  "linkedin_live_post": "https://www.linkedin.com/feed/update/urn:li:share:7543154976504856576/"
 }
