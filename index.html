@@ -166,6 +166,7 @@
       <a href="#monitor" class="active"><span>📊 Visão Executiva</span><span class="nb green">LIVE</span></a>
       <a href="#decisoes"><span>🎯 Decisões</span><span class="nb">4</span></a>
       <a href="#roadmap-2027"><span>🗺️ Roadmap 2027</span><span class="nb green">90/180/365</span></a>
+      <a href="#weekly-report"><span>📊 Relatório Semanal</span><span class="nb gold">Q1–Q4</span></a>
       <a href="#ops-drawer" onclick="document.getElementById('ops-drawer').open=true;"><span>⚙️ Bastidores Auto</span><span class="nb green" id="side-pending">45/45</span></a>
     </nav>
 
@@ -304,6 +305,25 @@
     </section>
 
     <!-- 3. BASTIDORES AUTOMATIZADOS (OCULTOS POR PADRÃO — EXPANDA SÓ SE PRECISAR!) -->
+    <!-- 2.2 RELATÓRIO SEMANAL EXECUTIVO + LAB ESTRATÉGICO Q1–Q4 -->
+    <section class="sec" id="weekly-report">
+      <div class="sec-h">
+        <div>
+          <h3>📊 Relatório Semanal &amp; Lab Estratégico (Q1 · Q2 · Q3 · Q4)</h3>
+          <div class="sub" id="wr-week">Atualizado automaticamente todo domingo às 18h — o que melhorar, remover, adicionar, mudar, implementar e testar</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn" style="padding:4px 10px;font-size:11px;" onclick="filterWR('ALL')">Todos</button>
+          <button class="btn" style="padding:4px 10px;font-size:11px;" onclick="filterWR('Q1')">Q1</button>
+          <button class="btn" style="padding:4px 10px;font-size:11px;" onclick="filterWR('Q2')">Q2</button>
+          <button class="btn" style="padding:4px 10px;font-size:11px;" onclick="filterWR('Q3')">Q3</button>
+          <button class="btn" style="padding:4px 10px;font-size:11px;" onclick="filterWR('Q4')">Q4</button>
+        </div>
+      </div>
+      <div id="wr-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin-bottom:12px;"></div>
+      <div id="wr-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;"></div>
+    </section>
+
     <details id="ops-drawer" style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-top:8px;">
       <summary style="cursor:pointer;font-size:14px;font-weight:800;color:var(--muted);list-style:none;display:flex;justify-content:space-between;align-items:center;">
         <span>⚙️ Bastidores Automatizados — Oculto por padrão (45 Packs · 310 Posts Janeiro · Destaques ZIP · 6 Automações)</span>
@@ -1097,6 +1117,43 @@
     }
 
     render();
+
+    // --- WEEKLY EXECUTIVE REPORT (Q1–Q4) LOADER ---
+    let WR_DATA = null;
+    function renderWR(qFilter = "ALL") {
+      if (!WR_DATA) return;
+      const wEl = document.getElementById("wr-week");
+      if (wEl) wEl.textContent = `${WR_DATA.week_label} · Atualizado: ${WR_DATA.updated_at}`;
+      const sumEl = document.getElementById("wr-summary");
+      if (sumEl && WR_DATA.summary) {
+        const s = WR_DATA.summary;
+        const cards = [
+          ["Canais Ativos", s.channels_live],
+          ["Vídeos Agendados", s.videos_scheduled],
+          ["Fila Instagram", s.ig_queue],
+          ["Playlists", s.playlists],
+          ["Portal SEO", s.portal_seo],
+        ];
+        sumEl.innerHTML = cards.map(([k, v]) => `<div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:9px 11px;"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;">${k}</div><div style="font-size:12px;font-weight:800;margin-top:3px;color:#fff;">${v}</div></div>`).join("");
+      }
+      const grid = document.getElementById("wr-grid");
+      if (!grid) return;
+      const colors = { improve:"#38bdf8", remove:"#f87171", add:"#22c55e", change:"#f59e0b", implement:"#a78bfa", test:"#fb7185" };
+      const rows = (WR_DATA.actions || []).filter(a => qFilter === "ALL" || a.quarter === qFilter);
+      grid.innerHTML = rows.map(a => {
+        const c = colors[a.type] || "#e2e8f0";
+        return `<div style="background:rgba(255,255,255,0.025);border:1px solid var(--border);border-left:3px solid ${c};border-radius:11px;padding:11px 13px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+            <span style="font-size:10.5px;font-weight:900;color:${c};letter-spacing:.04em;">${a.label}</span>
+            <span style="font-size:10px;font-weight:900;background:rgba(255,255,255,0.08);color:#fff;padding:2px 7px;border-radius:999px;">${a.quarter} 2027</span>
+          </div>
+          <div style="font-size:13px;font-weight:800;color:#fff;margin-bottom:4px;">${a.title}</div>
+          <div style="font-size:11.5px;color:var(--muted);line-height:1.45;">${a.detail}</div>
+        </div>`;
+      }).join("");
+    }
+    window.filterWR = function(q) { renderWR(q); };
+    fetch("data/weekly_report.json?t=" + Date.now()).then(r => r.json()).then(d => { WR_DATA = d; renderWR("ALL"); }).catch(() => {});
 
     // --- FULL JANUARY 2027 (310 DATED POSTS, ZERO HASHTAGS) LOADER ---
     let JAN = null;

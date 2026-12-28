@@ -1,0 +1,90 @@
+{
+  "week_label": "Semana 52 · 28/12/2026 – 03/01/2027",
+  "updated_at": "2026-12-28 00:48 BRT",
+  "summary": {
+    "channels_live": "8 / 8 (IG, TikTok, YT Shorts, X, LinkedIn, Spotify, Deezer, SoundCloud)",
+    "videos_scheduled": "13 YT Shorts + 13 TikToks (28/12 → 08/01)",
+    "ig_queue": "48 itens (7 publicados + 41 pré-aprovados)",
+    "playlists": "Spotify 26 · Deezer 13 · SoundCloud 7",
+    "portal_seo": "32 artigos (28 PT-BR + 4 /en/) · Canonical + 301 ativos"
+  },
+  "actions": [
+    {
+      "type": "improve",
+      "label": "🔧 Melhorar (Improve)",
+      "quarter": "Q1",
+      "title": "Taxa de retenção nos primeiros 3s dos Reels",
+      "detail": "Subir ganchos visuais com movimento real/artista no frame 0 e cortes a cada 2,5s para levar o IG de 2 → 1.000 seguidores e destravar Trial Reels oficiais."
+    },
+    {
+      "type": "improve",
+      "label": "🔧 Melhorar (Improve)",
+      "quarter": "Q2",
+      "title": "Profundidade da Newsletter Beehiiv (Fontes + Dados)",
+      "detail": "Incluir tabela de charts Beatport/Traxsource + biblioteca clicável de referências para preparar a transição do plano Free para Assinatura Pro."
+    },
+    {
+      "type": "remove",
+      "label": "🗑️ Remover (Remove)",
+      "quarter": "Q1",
+      "title": "Zero pautas acadêmicas ('estilo TCC') e zero links soltos sem contexto",
+      "detail": "Manter 100% do calendário nos 6 Motores Virais (Track ID, Sample vs. Remix, Salve Agora, Curiosidades, Debates, Radar) — já aplicado em Janeiro 2027."
+    },
+    {
+      "type": "add",
+      "label": "➕ Adicionar (Add)",
+      "quarter": "Q1",
+      "title": "Automação de Stories diários no IG (+ espelhamento automático p/ Facebook)",
+      "detail": "Adicionar rotina de 1–2 Stories/dia via Meta Graph API (media_type=STORIES) anunciando o post do dia + radar de lançamentos."
+    },
+    {
+      "type": "add",
+      "label": "➕ Adicionar (Add)",
+      "quarter": "Q3",
+      "title": "Playlists temáticas no TikTok ('Destaques') + Séries de DJ Mixes no YouTube",
+      "detail": "Assim que o TikTok liberar Playlists no perfil, organizar abas (Track IDs, Top 5 Sets, Curiosidades) e subir 1 DJ Mix longo/semana no YouTube via yt_publish.py."
+    },
+    {
+      "type": "change",
+      "label": "🔄 Mudar (Change)",
+      "quarter": "Q1",
+      "title": "Proporção de formato no IG: priorizar 70–80% Reels até bater 1.000 seguidores",
+      "detail": "Reels alcançam não-seguidores no Explore/Reels muito mais rápido que carrosséis estáticos em contas novas (já comprovado pelo Reel r-05 quebrando o zero em 51 min)."
+    },
+    {
+      "type": "change",
+      "label": "🔄 Mudar (Change)",
+      "quarter": "Q2",
+      "title": "Virada de CTA Fase 1 → Fase 2 após aprovação do Google AdSense",
+      "detail": "Assim que o AdSense aprovar, migrar parte dos CTAs do Linktree direto para artigos Money-SEO (/en/ e PT-BR) e capturar RPM em USD + afiliados."
+    },
+    {
+      "type": "implement",
+      "label": "🚀 Implementar (Implement)",
+      "quarter": "Q2",
+      "title": "Escada de Monetização: AdSense → Ezoic / Journey by Mediavine",
+      "detail": "Dobrar artigos em inglês (/en/) focados em Tracklists, Festivais (Ibiza/Tulum/Zamna) e Gear de DJ para atingir 10k sessões/mês e multiplicar o RPM por 3–5×."
+    },
+    {
+      "type": "implement",
+      "label": "🚀 Implementar (Implement)",
+      "quarter": "Q4",
+      "title": "Produto Digital & Mídia Kit B2B (Diretório Afro House PRO + Patrocínios)",
+      "detail": "Lançar produto digital de margem ~95% + pacotes recorrentes de divulgação para selos, festivais e artistas via Fillout + WhatsApp."
+    },
+    {
+      "type": "test",
+      "label": "🧪 Testar (Test Out)",
+      "quarter": "Q1",
+      "title": "Teste A/B de ganchos Track ID vs. Debate Quente + Trial Reels (após 1k)",
+      "detail": "Medir qual motor viral gera mais comentários 'AFRO' e DMs entregues; ao bater 1.000 seguidores, ativar 5–10 variações de gancho via --trial na API."
+    },
+    {
+      "type": "test",
+      "label": "🧪 Testar (Test Out)",
+      "quarter": "Q3",
+      "title": "Testar cross-promo de playlists (Spotify + Deezer + SoundCloud) via SubmitHub & Groover",
+      "detail": "Usar os perfis de Curador (Groover em análise + SubmitHub reabre 04/01) para gerar receita direta de curadoria enquanto alimenta o radar editorial."
+    }
+  ]
+}
