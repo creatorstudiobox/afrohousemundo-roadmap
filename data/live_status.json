@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-27 22:01 BRT",
+  "app_version": "2026.12.27-v8-yt-api-live",
+  "updated_at": "2026-12-27 22:43 BRT",
   "autopilot_mode": "ACTIVE_FULL_PREAPPROVED",
   "health": "OK",
-  "published_total": 7,
-  "scheduled_total": 36,
+  "published_total": 6,
+  "scheduled_total": 53,
   "dms_sent_total": 1,
   "last_error": "",
   "pending_human_tasks": [
     "Colocar a Logo Oficial na foto de perfil do @afrohousemundo + arquivar 3 duplicados de novembro",
-    "Arrastar os 8 Shorts de outputs/youtube_shorts_lote_01/ na janela aberta do YouTube Studio",
     "Fixar os 5 Destaques no Instagram pelo celular (3 min)"
   ]
 }
