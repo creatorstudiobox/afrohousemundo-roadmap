@@ -1,7 +1,7 @@
 {
   "timezone": "America/Sao_Paulo (BRT)",
   "phase": "FASE 1 (CTA Linktree + Comente AFRO)",
-  "total": 43,
+  "total": 48,
   "items": [
     {
       "id": "st-01",
@@ -21,9 +21,13 @@
       "local_media": "outputs/reels/story_formats/story_01_4act_3d.mp4",
       "caption": "De Durban e Soweto para o topo do mercado eletrônico global: a demanda por samples de Afro House saltou +778% segundo a Splice e a cena já movimenta bilhões.\n\nO groove africano deixou de ser tendência e virou o coração das maiores pistas do planeta. 🌍🥁\n\n💬 Comente \"AFRO\" aqui embaixo que eu te envio agora no Direct o link oficial da playlist Afro House - Essencial + nossas novidades da cena!\n\n🔗 Link também na bio: linkme.bio/portifoliodeman\n📲 Salva esse post e manda pra quem vive a pista.",
       "approved": true,
-      "status": "APPROVED_SCHEDULED",
-      "ig_permalink": "",
-      "public_media_url": "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/story_formats/story_01_4act_3d.mp4"
+      "status": "PUBLISHED",
+      "ig_permalink": "https://www.instagram.com/reel/DhgAVJYhqhQ/",
+      "public_media_url": "https://creatorstudiobox.github.io/afrohousemundo-roadmap/previews/story_formats/story_01_4act_3d.mp4",
+      "ig_media_id": "18081176642782628",
+      "published_at": "2026-12-28 14:09",
+      "story_media_id": "18229196224339208",
+      "story_published_at": "2026-12-28 14:09"
     },
     {
       "id": "v3-01",
@@ -1389,6 +1393,56 @@
       "download_zip": "downloads/jan_w1_14.zip",
       "ig_media_id": "18009532509040038",
       "published_at": "2026-12-27 22:01"
+    },
+    {
+      "id": "viral_01",
+      "type": "reel",
+      "title": "Qual é Essa Track ID da Keinemusik no Nascer do Sol?",
+      "media_path": "outputs/reels/viral_batch_02/viral_01_track_id_keinemusik.mp4",
+      "caption": "Você já ficou travado procurando aquela faixa sem nome que a Keinemusik tocou no nascer do sol?\n\nOs edits exclusivos de Adam Port, Rampa e &ME viraram o maior combustível viral do Afro House — antes mesmo de sair no Spotify, uma Track ID certa já acumula milhões de buscas.\n\nComente AFRO aqui embaixo para receber nossas Track IDs e a playlist oficial na DM!\n\nLink direto: https://linkme.bio/portifoliodeman",
+      "scheduled_for": "2026-12-28T18:30:00-03:00",
+      "status": "APPROVED_SCHEDULED",
+      "engine": "viral_batch_02"
+    },
+    {
+      "id": "viral_02",
+      "type": "reel",
+      "title": "Original vs. Afro House Remix: Por Que Clássicos dos Anos 90 Explodem em 120 BPM",
+      "media_path": "outputs/reels/viral_batch_02/viral_02_sample_original_vs_remix.mp4",
+      "caption": "Por que um clássico dos anos 90 explode na pista quando vira Afro House?\n\nO segredo está em manter a memória emocional do vocal original e trocar a base por percussão orgânica em 120 BPM — exatamente como Hugel, Francis Mercier e Black Coffee transformam nostalgia em hino global.\n\nComente AFRO para receber a playlist com os melhores remixes na DM!\n\nLink direto: https://linkme.bio/portifoliodeman",
+      "scheduled_for": "2026-12-29T18:30:00-03:00",
+      "status": "APPROVED_SCHEDULED",
+      "engine": "viral_batch_02"
+    },
+    {
+      "id": "viral_03",
+      "type": "reel",
+      "title": "Salve Agora: 5 Faixas de Afro House e 3-Step Pro Pico da Pista às 3h da Manhã",
+      "media_path": "outputs/reels/viral_batch_02/viral_03_top5_salve_agora.mp4",
+      "caption": "Salve este vídeo agora para o seu próximo set às 3h da manhã:\n\n01. Thakzin — The Magnificent Dance (118 BPM · 3-Step)\n02. Caiiro — The Akan (120 BPM)\n03. Shimza — Darling (121 BPM)\n04. Zakes Bantwini — Osama (120 BPM)\n05. Da Capo — Found You (119 BPM)\n\nComente AFRO aqui embaixo para receber todas na nossa playlist oficial do Spotify!\n\nLink direto: https://linkme.bio/portifoliodeman",
+      "scheduled_for": "2026-12-30T18:30:00-03:00",
+      "status": "APPROVED_SCHEDULED",
+      "engine": "viral_batch_02"
+    },
+    {
+      "id": "viral_04",
+      "type": "reel",
+      "title": "Como Black Coffee Toca com 1 Mão Só e Venceu o Grammy no Afro House",
+      "media_path": "outputs/reels/viral_batch_02/viral_04_curiosidade_black_coffee.mp4",
+      "caption": "Muita gente não sabe, mas Black Coffee perdeu o movimento do braço esquerdo aos 13 anos de idade.\n\nEm vez de desistir, ele desenvolveu uma técnica única de mixagem com uma mão só, venceu o Grammy e lotou o Madison Square Garden. Disciplina e identidade sempre falam mais alto.\n\nComente AFRO aqui embaixo para receber nossa playlist oficial na DM!\n\nLink direto: https://linkme.bio/portifoliodeman",
+      "scheduled_for": "2026-12-31T18:30:00-03:00",
+      "status": "APPROVED_SCHEDULED",
+      "engine": "viral_batch_02"
+    },
+    {
+      "id": "viral_05",
+      "type": "reel",
+      "title": "Set de Afro House: Percussão ao Vivo ou 100% CDJ? O Debate Que Divide os DJs",
+      "media_path": "outputs/reels/viral_batch_02/viral_05_debate_percussao_vs_cdj.mp4",
+      "caption": "Debate aberto para quem vive a pista: set de Afro House fica melhor com percussão ao vivo ou 100% no CDJ?\n\nDe um lado, quem defende a energia orgânica do atabaque e da conga no palco. Do outro, quem prefere a precisão cirúrgica da mixagem limpa. De que lado você está? Conta nos comentários!\n\nE comente AFRO para receber nossa playlist oficial na DM!\n\nLink direto: https://linkme.bio/portifoliodeman",
+      "scheduled_for": "2027-01-01T18:30:00-03:00",
+      "status": "APPROVED_SCHEDULED",
+      "engine": "viral_batch_02"
     }
   ],
   "hashtags": false
