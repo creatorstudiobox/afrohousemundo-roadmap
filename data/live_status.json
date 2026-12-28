@@ -1,10 +1,9 @@
 {
-  "app_version": "2026.12.27-v7-tiktok-live",
-  "updated_at": "2026-12-27 21:33 BRT",
+  "updated_at": "2026-12-27 22:01 BRT",
   "autopilot_mode": "ACTIVE_FULL_PREAPPROVED",
   "health": "OK",
-  "published_total": 6,
-  "scheduled_total": 45,
+  "published_total": 7,
+  "scheduled_total": 36,
   "dms_sent_total": 1,
   "last_error": "",
   "pending_human_tasks": [
