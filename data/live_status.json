@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-28 14:11 BRT",
+  "updated_at": "2026-12-28 16:15 BRT",
   "autopilot_mode": "ACTIVE_FULL_PREAPPROVED",
   "health": "OK",
-  "published_total": 8,
-  "scheduled_total": 35,
+  "published_total": 9,
+  "scheduled_total": 34,
   "dms_sent_total": 1,
   "last_error": "",
   "pending_human_tasks": [
