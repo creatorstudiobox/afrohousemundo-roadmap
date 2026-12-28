@@ -1,14 +1,17 @@
 {
-  "app_version": "2026.12.27-v8-yt-api-live",
-  "updated_at": "2026-12-27 22:43 BRT",
+  "updated_at": "2026-12-28 00:12:37 BRT",
   "autopilot_mode": "ACTIVE_FULL_PREAPPROVED",
   "health": "OK",
-  "published_total": 6,
-  "scheduled_total": 53,
+  "published_total": 7,
+  "scheduled_total": 36,
   "dms_sent_total": 1,
   "last_error": "",
   "pending_human_tasks": [
     "Colocar a Logo Oficial na foto de perfil do @afrohousemundo + arquivar 3 duplicados de novembro",
     "Fixar os 5 Destaques no Instagram pelo celular (3 min)"
-  ]
+  ],
+  "app_version": "v9-viral-batch-02-live",
+  "youtube_shorts_scheduled": 13,
+  "tiktok_scheduled": 13,
+  "spotify_tracks": 26
 }
